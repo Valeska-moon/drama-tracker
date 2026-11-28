@@ -16,10 +16,10 @@ function report(label, html) {
     const subs = Object.keys(e.sub || {}), nexts = Object.keys(e.next || {});
     console.log(`\n=== ${s.title}: SUB ${subs.join(',')} NEXT ${nexts.join(',')} ${link}`);
     let page; try { page = await get(link); } catch (x) { console.log('страница не открылась', x.message); continue; }
-    const re = /href="([^"]*\/ep\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi; const eps = [];
-    for (const m of page[1].matchAll(re)) { const t = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (/Episode\s+\d+/i.test(t)) eps.push([t, m[1]]); }
-    console.log('  список:', eps.slice(0, 4).map(x => x[0]).join(' || '));
-    const pick = []; const last = eps.find(x => /^SUB/i.test(x[0])); const nx = eps.filter(x => /^NEXT/i.test(x[0])).slice(0, 2);
+    const sl = s.title.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]/g, ''); const eps = [];
+    for (const m of page[1].matchAll(/<a\b[^>]*?href=["']([^"']*\/ep\/([^"'\/?#]+)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)) { const nm = m[2].match(/^(.*?)-episode-\d+/); if (!nm || nm[1].replace(/-(?:19|20)\d{2}(?:-[a-z]{1,2})?$/, '').replace(/[^a-z0-9]/g, '') !== sl) continue; const t = m[3].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (/Episode\s+\d+/i.test(t)) eps.push([t, m[1]]); }
+    console.log('  список:', eps.slice(0, 5).map(x => x[0] + ' -> ' + x[1]).join(' || '));
+    const pick = []; const last = eps.find(x => /^SUB/i.test(x[0])); const first = eps[0]; const nx = eps.filter(x => /^NEXT/i.test(x[0])).slice(0, 2);
     if (last) pick.push(['последняя SUB', last[1]]); nx.forEach(n => pick.push(['NEXT', n[1]]));
     for (const [lab, href] of pick) { const u = new URL(href, 'https://ww19.myasiantv.es/').href; try { const [c, h] = await get(u); console.log(`  ${lab} ${u} → ${c}`); report(lab, h); } catch (x) { console.log('  не открылась', u, x.message); } }
   }

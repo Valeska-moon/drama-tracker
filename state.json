@@ -12,7 +12,8 @@
     "its-just-business-2026|4|английские субтитры": "2026-11-25T23:39:29.465Z",
     "double-shuffle-2026|2|английские субтитры": "2026-11-25T23:39:29.465Z",
     "fool-in-love-2026|15|английские субтитры": "2026-11-26T13:08:15.887Z",
-    "fool-in-love-2026|16|английские субтитры": "2026-11-28T16:22:10.091Z"
+    "fool-in-love-2026|16|английские субтитры": "2026-11-28T16:22:10.091Z",
+    "the-scent-of-karma-2026|5|английские субтитры": "2026-11-28T17:42:24.005Z"
   },
   "started": true,
   "shows": {
@@ -86,10 +87,10 @@
       }
     },
     "smwqp6vy0": {
-      "sub": [],
-      "next": {
-        "1": "Nov. 28, 2026"
-      }
+      "sub": [
+        1
+      ],
+      "next": {}
     },
     "smwqonc4m": {
       "sub": [
@@ -149,8 +150,8 @@
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love/",
     "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends/",
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
-    "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
-    "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
+    "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma-2026/",
+    "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover-2026/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",

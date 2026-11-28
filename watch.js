@@ -185,6 +185,33 @@ async function main() {
     const f = await findShowPage(t.slug, [...new Set(mine.filter(e => matches(e.name, t.slug)).map(e => e.name))]);
     info[t.s.id] = f ? { on: true, url: f.url, ...parseShowPage(f.html, t.slug) } : { on: false };
   }
+  // Плашка SUB/NEXT в списке серий иногда врёт: то отстаёт (серия уже вышла), то бежит вперёд. Решает страница самой серии:
+  // у вышедшей есть выбор сервера плеера (playeroptionsul), у анонса — картинка «coming soon». Если страницу прочитать не удалось, верим плашке.
+  const epReady = async (url) => {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; drama-tracker)' }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) return null;
+      const t = await r.text();
+      if (/playeroptionsul|choose-server/.test(t)) return true;
+      if (/coming\.jpg|coming soon/i.test(t)) return false;
+      return null;
+    } catch { return null; }
+  };
+  for (const t of tracked) {
+    const i = info[t.s.id]; if (!i || !i.on) continue;
+    const prevSub = (state.eps[t.s.id] && state.eps[t.s.id].sub) || [];
+    i.demoted = [];
+    for (const n of Object.keys(i.sub)) {
+      if (prevSub.includes(+n)) continue; // уже известна и проверена раньше
+      if (await epReady(i.sub[n].url) === false) { console.log(`${t.s.title}: серия ${n} помечена SUB, но страница серии пока «coming soon» — жду`); i.next[n] = i.sub[n].date; i.demoted.push(+n); delete i.sub[n]; }
+    }
+    for (const n of Object.keys(i.next)) {
+      if (!i.nextUrl[n] || i.sub[n]) continue;
+      const when = Date.parse(String(i.next[n]).replace('.', '') + ' 00:00 UTC');
+      if (!(when <= Date.now() + 36 * 3600e3)) continue;
+      if (await epReady(i.nextUrl[n]) === true) { console.log(`${t.s.title}: серия ${n} в списке NEXT, но на странице серии уже есть плеер — считаю вышедшей`); i.sub[n] = { url: i.nextUrl[n], date: i.next[n] }; delete i.next[n]; }
+    }
+  }
   state.countries = state.countries || {}; state.links = state.links || {};
   for (const t of tracked) { const i = info[t.s.id]; if (i && i.on && i.url) state.links[t.s.id] = i.url; }
   for (const t of tracked) { const i = info[t.s.id]; if (i && i.country && CCODE[i.country]) state.countries[t.s.id] = CCODE[i.country]; }
@@ -214,7 +241,7 @@ async function main() {
       if (prev && !base) {
         for (const n of nums(i.sub)) if (!prev.sub.includes(n)) await tg(`✅ <b>Серия ${n}</b> · ${h(t.s.title)}${i.country ? ` · ${h(i.country)}` : ''}\nАнглийские субтитры\n<a href="${h(i.sub[n].url)}">Субтитры</a>${t.s.mkvUrl ? ` · <a href="${h(t.s.mkvUrl)}">Скачать видео</a>` : ''}`, true);
         for (const n of nums(i.next)) {
-          if (prev.sub.includes(n)) continue;
+          if (prev.sub.includes(n) || (i.demoted || []).includes(n)) continue;
           if (!(n in prev.next)) await tg(`🗓 <b>Анонс · серия ${n}</b> · ${h(t.s.title)}\n${h(dateRu(i.next[n]))}, видео пока нет\n<a href="${h(i.url)}">Страница сериала</a>`, true);
           else if (prev.next[n] !== i.next[n]) await tg(`🗓 <b>Дата изменилась · серия ${n}</b> · ${h(t.s.title)}\nбыло: ${h(dateRu(prev.next[n]))}\nстало: ${h(dateRu(i.next[n]))}`, true);
         }

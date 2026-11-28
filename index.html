@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261126-1245">
+<meta name="build" content="20261128-1920">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -442,6 +442,10 @@
     .row { flex-wrap: wrap; row-gap: 10px; } .row .n { flex: 1 1 calc(100% - 66px); } .row .t { order: 3; margin-left: 60px; font-size: 16px; gap: 10px; } .row .ra { order: 4; margin-left: auto; }
     .savebar { border-radius: 24px; flex-direction: column; align-items: stretch; text-align: center; padding: 12px; }
   }
+  .qrow { cursor: pointer; }
+  .qgrid { display: grid; gap: 10px; margin-top: 16px; padding: 0 26px; }
+  .qgrid .btn { text-align: center; justify-content: center; }
+  #qdlg .dlg h2, #qdlg .hint { padding: 0 26px; }
 </style>
 </head>
 <body>
@@ -551,6 +555,14 @@
   </form>
 </dialog>
 
+<dialog id="qdlg">
+  <form class="dlg" method="dialog">
+    <h2 id="qdTitle"></h2>
+    <p class="hint" id="qdSub"></p>
+    <div class="qgrid" id="qdBody"></div>
+    <div class="dlg-foot"><button class="btn ghost" type="button" id="qdClose">Закрыть</button></div>
+  </form>
+</dialog>
 <dialog id="mv">
   <form id="mvf" class="dlg">
     <h2 id="mvTitle">Перенести серию</h2>
@@ -601,9 +613,10 @@ let autoL = {};
 const okUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 const matvUrl = (s) => okUrl(s.matvUrl) || okUrl(autoL[s.id]);
 const mkvUrl = (s) => okUrl(s.mkvUrl);
-let caps = [];
+let caps = [], casts = [], allNotes = [];
 const nrm = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
 const capOf = (s) => { const ks = [s.ruTitle, s.title].map(nrm).filter(k => k.length >= 4); return caps.find(c => { const t = nrm(c.title); return ks.some(k => t === k || t.includes(k) || k.includes(t)); }); };
+const castOf = (s) => { const ks = [s.ruTitle, s.title].map(nrm).filter(k => k.length >= 4); return casts.find(c => { const t = nrm(c.title); return ks.some(k => t === k || t.includes(k) || k.includes(t)); }); };
 const capLink = (s, full) => { const c = capOf(s); return c ? `<a class="sl cap" href="notes.html?note=${esc(c.id)}" title="Подпись к видео">${full ? 'Подпись к видео' : '✎'}</a>` : ''; };
 const linkBtns = (s, cls = 'sl') => [[matvUrl(s), 'Субтитры'], [mkvUrl(s), 'Скачать видео']].filter(l => l[0]).map(l => `<a class="${cls}" href="${esc(l[0])}" target="_blank" rel="noopener noreferrer">${l[1]}<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`).join('');
 const cname = (s) => (COUNTRIES[countryOf(s)] || [''])[0];
@@ -662,11 +675,35 @@ function renderQueue() {
   shows.forEach(s => { const t = trOf(s); generateEpisodes(s).forEach(e => { if (epMs(s, e) <= now && !t.has(+e.n)) q.push({ s, e, ms: epMs(s, e) }); }); });
   q.sort((a, b) => a.ms - b.ms);
   $('trSec').hidden = !q.length; $('trN').textContent = q.length ? '· ' + q.length : '';
-  $('trq').innerHTML = q.map(x => `<div class="row q">${thumb(x.s, x.e.n)}
+  $('trq').innerHTML = q.map(x => `<div class="row q qrow" data-qs="${x.s.id}" data-qn="${x.e.n}">${thumb(x.s, x.e.n)}
     <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span>
     <span class="t"><span class="qd">${relDay(x.e.date)}</span><i class="tsep"></i><b class="te">серия ${x.e.n}</b></span><span class="ra"><button type="button" class="btn small main" data-trd="${x.s.id}|${x.e.n}" title="Отметить как переведённое">Готово</button></span></div>`).join('');
 }
-$('trq').addEventListener('click', (ev) => { const b = ev.target.closest('[data-trd]'); if (b) { const [id, n] = b.dataset.trd.split('|'); markTranslated(id, n); } });
+$('trq').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-trd]'); if (b) { const [id, n] = b.dataset.trd.split('|'); markTranslated(id, n); return; }
+  if (ev.target.closest('a, button')) return;
+  const r = ev.target.closest('[data-qs]'); if (r) openQuick(r.dataset.qs, r.dataset.qn);
+});
+async function copyText(t, msg) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(msg, 'ok', 1800); }
+function openQuick(id, n) {
+  const sh = shows.find(x => x.id === id); if (!sh) return;
+  const cap = capOf(sh), cs = castOf(sh), folder = String(sh.title).replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ');
+  const capText = cap ? cap.body.replace(/^(.*?)\d+ серия/, `$1${n} серия`) : '', i = capText.indexOf('\n\n');
+  $('qdTitle').textContent = mainName(sh); $('qdSub').textContent = `серия ${n}`;
+  $('qdBody').innerHTML = [
+    cap ? `<button type="button" class="btn" data-q="t">Скопировать название подписи</button><button type="button" class="btn" data-q="r">Скопировать описание подписи</button>` : `<p class="hint">Подписи для этого сериала ещё нет. Создай её в заметках.</p>`,
+    `<button type="button" class="btn" data-q="f">Открыть папку (скопирует команду для Терминала)</button>`,
+    cs ? `<a class="btn" href="notes.html?note=${esc(cs.id)}">Персонажи</a>` : '',
+    cap ? `<a class="btn" href="notes.html?note=${esc(cap.id)}">Подпись в заметках</a>` : '',
+    [[matvUrl(sh), 'Субтитры'], [mkvUrl(sh), 'Скачать видео']].filter(l => l[0]).map(l => `<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener noreferrer">${l[1]}</a>`).join('')
+  ].join('');
+  $('qdBody').onclick = (e) => { const k = e.target.closest('[data-q]'); if (!k) return; const q = k.dataset.q;
+    if (q === 't') copyText(i < 0 ? capText : capText.slice(0, i), 'Название скопировано');
+    else if (q === 'r') copyText(i < 0 ? '' : capText.slice(i + 2), 'Описание скопировано');
+    else copyText(`open "$HOME/Desktop/LUMERA/${folder}"`, 'Команда скопирована: вставь в Терминал'); };
+  $('qdlg').showModal();
+}
+$('qdClose').onclick = () => $('qdlg').close(); $('qdlg').addEventListener('click', (e) => { if (e.target === $('qdlg')) $('qdlg').close(); });
 
 function allEpisodes() {
   const out = [];
@@ -1129,7 +1166,7 @@ $('logoRef').addEventListener('click', (e) => { e.preventDefault(); if (dirty &&
   try { const r = await fetch('shows.json?' + Date.now()); if (r.ok) shows = (await r.json()).shows || []; } catch {}
   // GitHub Pages обновляется с задержкой ~1–2 мин: сразу после сохранения берём свою свежую копию, чтобы не потерять отметки
   try { const L = JSON.parse(ls.get('lastSave') || 'null'); if (L && Date.now() - L.t < 20 * 60e3 && Array.isArray(L.shows)) shows = L.shows; } catch {}
-  try { const r = await fetch('notes.json?' + Date.now()); if (r.ok) caps = ((await r.json()).notes || []).filter(n => n.section === 'Подписи' && n.kind === 'text'); } catch {}
+  try { const r = await fetch('notes.json?' + Date.now()); if (r.ok) { allNotes = (await r.json()).notes || []; caps = allNotes.filter(n => n.kind === 'text' && /\|\s*Русские субтитры/.test((n.body || '').split('\n')[0])); casts = allNotes.filter(n => n.kind === 'cast'); } } catch {}
   try { const r = await fetch('state.json?' + Date.now()); if (r.ok) { const j = await r.json(); autoC = j.countries || {}; autoL = j.links || {}; } } catch {}
   const draft = ls.get('draft');
   if (draft) {

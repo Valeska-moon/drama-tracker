@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261128-2010">
+<meta name="build" content="20261128-2040">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -445,7 +445,10 @@
   .qrow { cursor: pointer; }
   .qgrid { display: grid; gap: 10px; margin-top: 16px; padding: 0 26px; }
   .qgrid .btn { text-align: center; justify-content: center; }
-  #qdlg .dlg h2, #qdlg .hint { padding: 0 26px; }
+  #qdlg .dlg h2 { padding: 28px 26px 0; } #qdlg .dlg .hint { padding: 0 26px; } .qen { display: block; margin-top: 3px; font-size: 11px; opacity: .7; }
+  .qcell { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 12px 40px 12px 14px; font-size: 14px; line-height: 1.45; cursor: pointer; white-space: pre-wrap; }
+  .qcell:hover { border-color: var(--pink); } .qcell i { position: absolute; right: 12px; top: 12px; color: var(--pink); }
+  .qcell.long span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   #stSec { margin-top: 28px; } #stSec summary { cursor: pointer; list-style: none; } #stSec summary::-webkit-details-marker { display: none; }
   .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
   .stnums div { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center; }
@@ -573,7 +576,7 @@
 <dialog id="qdlg">
   <form class="dlg" method="dialog">
     <h2 id="qdTitle"></h2>
-    <p class="hint" id="qdSub"></p>
+    <p class="hint" id="qdSub" style="margin-top:4px"></p>
     <div class="qgrid" id="qdBody"></div>
     <div class="dlg-foot"><button class="btn ghost" type="button" id="qdClose">Закрыть</button></div>
   </form>
@@ -704,18 +707,11 @@ function openQuick(id, n) {
   const sh = shows.find(x => x.id === id); if (!sh) return;
   const cap = capOf(sh), cs = castOf(sh), folder = String(sh.title).replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ');
   const capText = cap ? cap.body.replace(/^(.*?)\d+ серия/, `$1${n} серия`) : '', i = capText.indexOf('\n\n');
-  $('qdTitle').textContent = mainName(sh); $('qdSub').textContent = `серия ${n}`;
-  $('qdBody').innerHTML = [
-    cap ? `<button type="button" class="btn" data-q="t">Скопировать название подписи</button><button type="button" class="btn" data-q="r">Скопировать описание подписи</button>` : `<p class="hint">Подписи для этого сериала ещё нет. Создай её в заметках.</p>`,
-    `<button type="button" class="btn" data-q="f">Открыть папку (скопирует команду для Терминала)</button>`,
-    cs ? `<a class="btn" href="notes.html?note=${esc(cs.id)}">Персонажи</a>` : '',
-    cap ? `<a class="btn" href="notes.html?note=${esc(cap.id)}">Подпись в заметках</a>` : '',
-    [[matvUrl(sh), 'Субтитры'], [mkvUrl(sh), 'Скачать видео']].filter(l => l[0]).map(l => `<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener noreferrer">${l[1]}</a>`).join('')
-  ].join('');
+  $('qdTitle').textContent = mainName(sh); $('qdSub').innerHTML = `серия ${n}${sh.title !== mainName(sh) ? `<small class="qen">${esc(sh.title)}</small>` : ''}`;
+  const ic = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
+  $('qdBody').innerHTML = cap ? [[capText.slice(0, i < 0 ? undefined : i), 't', 'Название'], [i < 0 ? '' : capText.slice(i + 2), 'r', 'Описание']].filter(c => c[0]).map(c => `<div class="qcell${c[1] === 'r' ? ' long' : ''}" data-q="${c[1]}" title="Скопировать"><span>${esc(c[0])}</span><i>${ic}</i></div>`).join('') : `<p class="hint">Подписи для этого сериала ещё нет. Создай её в заметках.</p>`;
   $('qdBody').onclick = (e) => { const k = e.target.closest('[data-q]'); if (!k) return; const q = k.dataset.q;
-    if (q === 't') copyText(i < 0 ? capText : capText.slice(0, i), 'Название скопировано');
-    else if (q === 'r') copyText(i < 0 ? '' : capText.slice(i + 2), 'Описание скопировано');
-    else copyText(`open "$HOME/Desktop/LUMERA/${folder}"`, 'Команда скопирована: вставь в Терминал'); };
+    copyText(q === 't' ? (i < 0 ? capText : capText.slice(0, i)) : capText.slice(i + 2), q === 't' ? 'Название скопировано' : 'Описание скопировано'); };
   $('qdlg').showModal();
 }
 $('qdClose').onclick = () => $('qdlg').close(); $('qdlg').addEventListener('click', (e) => { if (e.target === $('qdlg')) $('qdlg').close(); });

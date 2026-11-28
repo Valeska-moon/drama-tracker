@@ -183,6 +183,7 @@
   .ca .pl { position:absolute; right:3px; top:1px; font-style:normal; font-size:12px; font-weight:700; color:var(--pink); }
   .ib.on { background:var(--pink); color:#111; border-color:var(--pink); }
   .shead { display:flex; align-items:center; justify-content:space-between; margin:14px 4px 0; font-family:var(--display); font-size:13px; letter-spacing:.04em; color:var(--ash,#9a9a9a); }
+  body, .acard, .row, .sr, .tile, .note, .cblock { -webkit-user-select: text; user-select: text; }
 </style>
 </head>
 <body>
@@ -558,6 +559,9 @@ $('gSave').onclick = () => {
   sec = capSec(); ls.set('notesSec', sec); $('gdlg').close(); render(); scheduleSave(); toast(ex ? 'Подпись обновлена' : 'Добавлено в «' + sec + '»', 'ok', 2000);
 };
 load();
+
+// Выделение текста для копирования не должно срабатывать как нажатие на карточку
+document.addEventListener('click', (e) => { const sel = window.getSelection(); if (sel && !sel.isCollapsed && String(sel).trim() && !e.target.closest('button, a, input, select, textarea, summary, label, [data-q]')) e.stopPropagation(); }, true);
 </script>
 </body>
 </html>

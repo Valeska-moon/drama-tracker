@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261128-2050">
+<meta name="build" content="20261128-2100">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -460,6 +460,7 @@
   .ac .ai { display: inline-block; width: 22px; height: 22px; color: #555; margin-bottom: 6px; } .ac.on .ai { color: var(--pink); } .ac .ai svg { width: 100%; height: 100%; }
   .ac b { display: block; font-size: 13px; margin-bottom: 2px; } .ac small { font-size: 11.5px; color: var(--ash, #9a9a9a); }
   @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .sp { grid-template-columns: 1fr 1fr auto; } }
+  body, .acard, .row, .sr, .tile, .note, .cblock { -webkit-user-select: text; user-select: text; }
 </style>
 </head>
 <body>
@@ -1215,6 +1216,9 @@ $('logoRef').addEventListener('click', (e) => { e.preventDefault(); if (dirty &&
   const nx = allEpisodes().find(x => x.ms > Date.now() - 3 * 3600e3); if (nx) { goDate(nx.e.date); const m0 = mondayOf(todayStr()); if (DramaLib.parseDate(nx.e.date) - DramaLib.parseDate(m0) < 14 * 864e5) calStart = m0; }
   renderAll(); renderPreview();
 })();
+
+// Выделение текста для копирования не должно срабатывать как нажатие на карточку
+document.addEventListener('click', (e) => { const sel = window.getSelection(); if (sel && !sel.isCollapsed && String(sel).trim() && !e.target.closest('button, a, input, select, textarea, summary, label, [data-q]')) e.stopPropagation(); }, true);
 </script>
 </body>
 </html>

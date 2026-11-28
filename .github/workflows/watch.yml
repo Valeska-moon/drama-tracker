@@ -22,11 +22,13 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Резервная копия (раз в неделю)
+        run: node backup.js
       - name: Сохранить состояние
         run: |
           git config user.name "drama-tracker"
           git config user.email "actions@users.noreply.github.com"
-          git add state.json
+          git add state.json backup
           git diff --cached --quiet || (git commit -m "Состояние слежки" && git pull --rebase -q && git push)
       # Расписание GitHub (cron) для этого репозитория не срабатывает, поэтому каждый запуск через 13 минут запускает следующий сам.
       # Если цепочка когда-нибудь оборвётся, достаточно один раз нажать «Run workflow».

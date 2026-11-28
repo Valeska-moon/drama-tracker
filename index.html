@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261128-1920">
+<meta name="build" content="20261128-2010">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -446,6 +446,17 @@
   .qgrid { display: grid; gap: 10px; margin-top: 16px; padding: 0 26px; }
   .qgrid .btn { text-align: center; justify-content: center; }
   #qdlg .dlg h2, #qdlg .hint { padding: 0 26px; }
+  #stSec { margin-top: 28px; } #stSec summary { cursor: pointer; list-style: none; } #stSec summary::-webkit-details-marker { display: none; }
+  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stnums div { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center; }
+  .stnums b { display: block; font-family: var(--display); font-size: 26px; color: var(--pink); } .stnums span { font-size: 12px; color: var(--ash, #9a9a9a); }
+  .stper { display: grid; gap: 8px; margin: 14px 0 18px; } .sp { display: grid; grid-template-columns: minmax(90px, 1.2fr) 2fr auto; gap: 10px; align-items: center; font-size: 13px; }
+  .sp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sp i { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; } .sp u { display: block; height: 100%; background: var(--pink); border-radius: 99px; } .sp em { font-style: normal; color: var(--ash, #9a9a9a); font-size: 12px; }
+  .ach { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .ac { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 12px; opacity: .45; } .ac.on { opacity: 1; border-color: var(--pink); }
+  .ac .ai { display: inline-block; width: 22px; height: 22px; color: #555; margin-bottom: 6px; } .ac.on .ai { color: var(--pink); } .ac .ai svg { width: 100%; height: 100%; }
+  .ac b { display: block; font-size: 13px; margin-bottom: 2px; } .ac small { font-size: 11.5px; color: var(--ash, #9a9a9a); }
+  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .sp { grid-template-columns: 1fr 1fr auto; } }
 </style>
 </head>
 <body>
@@ -475,6 +486,10 @@
     <div class="lbar"><label class="lsearch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="lq" type="search" placeholder="Найти сериал" autocomplete="off"></label>
       <div class="seg" id="lf" role="group" aria-label="Фильтр"><button type="button" data-f="run">Выходят</button><button type="button" data-f="done">Вышли</button><button type="button" data-f="all">Все</button></div></div>
     <div class="srgrid" id="list"></div>
+  </section>
+
+  <section id="stSec">
+    <details id="stDet"><summary class="sech"><h2>Статистика и достижения</h2></summary><div id="stBody"></div></details>
   </section>
 
   <footer>
@@ -663,7 +678,7 @@ function migrateTr(s) { // у сериала ещё нет отметок: вс�
 const trOf = (s) => new Set((s.translated || []).map(Number));
 function setTr(id, n, on) {
   const s = shows.find(x => x.id === id); if (!s) return; const t = trOf(s); on ? t.add(+n) : t.delete(+n);
-  s.translated = [...t].sort((a, b) => a - b); markDirty(); renderAll();
+  s.translated = [...t].sort((a, b) => a - b); s.tlog = s.tlog || {}; if (on) s.tlog[n] = todayStr(); else delete s.tlog[n]; markDirty(); renderAll();
 }
 function markTranslated(id, n) {
   const s = shows.find(x => x.id === id); setTr(id, n, true); undoActive = true;
@@ -914,7 +929,30 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
-function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); }
+function renderStats() {
+  const days = {}, per = [];
+  let total = 0, onDay = 0, queueLen = $('trq').children.length;
+  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; total += t.size; per.push({ s, n: t.size, of: s.totalEpisodes || 0 });
+    const air = {}; generateEpisodes(s).forEach(e => { air[e.n] = e.date; });
+    t.forEach(n => { const d = log[n]; if (d) { days[d] = (days[d] || 0) + 1; if (air[n] === d) onDay++; } }); });
+  const today = todayStr(), dn = (d) => Math.round((DramaLib.parseDate(today) - DramaLib.parseDate(d)) / 864e5);
+  const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
+  const w = inLast(7), m = inLast(30);
+  let streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) streak++;
+  const bestDay = Math.max(0, ...Object.values(days));
+  const closed = per.filter(p => p.of && p.n >= p.of).length, bestShow = Math.max(0, ...per.map(p => (p.of ? p.n / p.of : 0)));
+  const A = [
+    ['Первая серия', 'Перевести первую серию', total, 1], ['Десяточка', '10 серий', total, 10], ['Четвертак', '25 серий', total, 25], ['Полтинник', '50 серий', total, 50], ['Сотня', '100 серий', total, 100],
+    ['Сериал закрыт', 'Перевести все серии сериала', closed, 1], ['В день выхода', 'Отметить серию в день её выхода', onDay, 1],
+    ['Три дня подряд', 'Переводить 3 дня подряд', streak, 3], ['Неделя без пропусков', '7 дней подряд', streak, 7],
+    ['Горячий день', '3 серии за один день', bestDay, 3], ['Марафон', '10 серий за 30 дней', m, 10], ['Чистая очередь', 'Нет серий в «Ждут перевода»', total > 0 && !queueLen ? 1 : 0, 1]
+  ];
+  const star = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L58 38 L96 50 L58 62 L50 96 L42 62 L4 50 L42 38Z" fill="currentColor"/></svg>';
+  $('stBody').innerHTML = `<div class="stnums"><div><b>${w}</b><span>за 7 дней</span></div><div><b>${m}</b><span>за 30 дней</span></div><div><b>${total}</b><span>всего серий</span></div><div><b>${streak}</b><span>дней подряд</span></div></div>
+  <div class="stper">${per.filter(p => p.n || p.of).map(p => `<div class="sp"><span>${esc(mainName(p.s))}</span><i><u style="width:${p.of ? Math.min(100, Math.round(p.n * 100 / p.of)) : 0}%"></u></i><em>${p.n}${p.of ? ' / ' + p.of : ''}</em></div>`).join('')}</div>
+  <div class="ach">${A.map(([t, d, v, g]) => `<div class="ac ${v >= g ? 'on' : ''}" title="${esc(d)}"><span class="ai">${star}</span><b>${esc(t)}</b><small>${esc(d)}${v < g ? ` · ${Math.min(v, g)}/${g}` : ''}</small></div>`).join('')}</div>`;
+}
+function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
 setInterval(renderHero, 60000);
 
 // ---------- форма ----------
@@ -1062,7 +1100,7 @@ function startEdit(id) {
 $('f').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const s = readForm(), i = shows.findIndex(x => x.id === s.id), old = shows[i];
-  if (old) { ['cover', 'coverV', '_coverData', '_coverNew', 'translated'].forEach(k => { if (old[k] !== undefined) s[k] = old[k]; }); }
+  if (old) { ['cover', 'coverV', '_coverData', '_coverNew', 'translated', 'tlog'].forEach(k => { if (old[k] !== undefined) s[k] = old[k]; }); }
   migrateTr(s);
   if (pendingCover === 'remove') ['cover', 'coverV', '_coverData', '_coverNew'].forEach(k => delete s[k]);
   else if (pendingCover) { s.cover = 'covers/' + s.id + '.jpg'; s.coverV = Date.now(); s._coverData = pendingCover; s._coverNew = true; }

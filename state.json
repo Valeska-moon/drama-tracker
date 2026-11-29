@@ -80,12 +80,11 @@
       "sub": [
         1,
         2,
-        3
+        3,
+        4,
+        5
       ],
-      "next": {
-        "4": "Nov. 22, 2026",
-        "5": "Nov. 29, 2026"
-      }
+      "next": {}
     },
     "smwqp6vy0": {
       "sub": [
@@ -150,7 +149,7 @@
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love/",
     "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends/",
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
-    "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
+    "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma-2026/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover-2026/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",

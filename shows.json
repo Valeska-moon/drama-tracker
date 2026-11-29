@@ -183,7 +183,12 @@
       "overrides": {},
       "cover": "covers/smwqp6vy0.jpg",
       "coverV": 1795283077176,
-      "translated": []
+      "translated": [
+        1
+      ],
+      "tlog": {
+        "1": "2026-11-29"
+      }
     },
     {
       "id": "smwqp9ciq",

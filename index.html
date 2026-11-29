@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261128-2100">
+<meta name="build" content="20261129-2045">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -461,6 +461,9 @@
   .ac b { display: block; font-size: 13px; margin-bottom: 2px; } .ac small { font-size: 11.5px; color: var(--ash, #9a9a9a); }
   @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .sp { grid-template-columns: 1fr 1fr auto; } }
   body, .acard, .row, .sr, .tile, .note, .cblock { -webkit-user-select: text; user-select: text; }
+  .skipx { background: none; border: 0; color: var(--ash, #8d8d8d); font: inherit; font-size: 10.5px; opacity: .65; cursor: pointer; padding: 2px 4px; margin-left: 6px; text-decoration: underline; text-underline-offset: 2px; } .skipx:hover { opacity: 1; color: var(--pink); }
+  .row.q .ra { display: flex; align-items: center; }
+  .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -679,6 +682,7 @@ function migrateTr(s) { // у сериала ещё нет отметок: вс�
   if (Array.isArray(s.translated)) return false;
   const y = yday(); s.translated = generateEpisodes(s).filter(e => e.date < y).map(e => +e.n); return true;
 }
+const skOf = (s) => new Set((s.noTr || []).map(Number));
 const trOf = (s) => new Set((s.translated || []).map(Number));
 function setTr(id, n, on) {
   const s = shows.find(x => x.id === id); if (!s) return; const t = trOf(s); on ? t.add(+n) : t.delete(+n);
@@ -690,16 +694,21 @@ function markTranslated(id, n) {
 }
 function relDay(ds) { const d = Math.round((DramaLib.parseDate(todayStr()) - DramaLib.parseDate(ds)) / 864e5); return d <= 0 ? 'вышла сегодня' : d === 1 ? 'вышла вчера' : `вышла ${d} дн. назад`; }
 function renderQueue() {
-  const now = Date.now(), q = [];
-  shows.forEach(s => { const t = trOf(s); generateEpisodes(s).forEach(e => { if (epMs(s, e) <= now && !t.has(+e.n)) q.push({ s, e, ms: epMs(s, e) }); }); });
+  const now = Date.now(), q = [], skipped = [];
+  shows.forEach(s => { const t = trOf(s), sk = skOf(s); generateEpisodes(s).forEach(e => { if (epMs(s, e) <= now && !t.has(+e.n)) { if (sk.has(+e.n)) skipped.push({ s, e }); else q.push({ s, e, ms: epMs(s, e) }); } }); });
   q.sort((a, b) => a.ms - b.ms);
-  $('trSec').hidden = !q.length; $('trN').textContent = q.length ? '· ' + q.length : '';
+  $('trSec').hidden = !q.length && !skipped.length; $('trN').textContent = q.length ? '· ' + q.length : '';
   $('trq').innerHTML = q.map(x => `<div class="row q qrow" data-qs="${x.s.id}" data-qn="${x.e.n}">${thumb(x.s, x.e.n)}
     <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span>
-    <span class="t"><span class="qd">${relDay(x.e.date)}</span><i class="tsep"></i><b class="te">серия ${x.e.n}</b></span><span class="ra"><button type="button" class="btn small main" data-trd="${x.s.id}|${x.e.n}" title="Отметить как переведённое">Готово</button></span></div>`).join('');
+    <span class="t"><span class="qd">${relDay(x.e.date)}</span><i class="tsep"></i><b class="te">серия ${x.e.n}</b></span><span class="ra"><button type="button" class="btn small main" data-trd="${x.s.id}|${x.e.n}" title="Отметить как переведённое">Готово</button><button type="button" class="skipx" data-trs="${x.s.id}|${x.e.n}" title="Не буду переводить эту серию">не буду</button></span></div>`).join('') +
+    (skipped.length ? `<details class="skd"><summary>Не буду переводить · ${skipped.length}</summary>${skipped.map(x => `<div class="skr"><span>${esc(mainName(x.s))}, серия ${x.e.n}</span><button type="button" class="skipx" data-trb="${x.s.id}|${x.e.n}">вернуть</button></div>`).join('')}</details>` : '');
 }
 $('trq').addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-trd]'); if (b) { const [id, n] = b.dataset.trd.split('|'); markTranslated(id, n); return; }
+  const sx = ev.target.closest('[data-trs],[data-trb]');
+  if (sx) { const on = !!sx.dataset.trs, [id, n] = (sx.dataset.trs || sx.dataset.trb).split('|'), s = shows.find(x => x.id === id); if (!s) return;
+    const set = (v) => { const k = skOf(s); v ? k.add(+n) : k.delete(+n); s.noTr = [...k].sort((a, b) => a - b); markDirty(); renderAll(); };
+    set(on); if (on) toast(`«${mainName(s)}», серия ${n}: не буду переводить`, 'ok', 6000, 'Отменить', () => set(false)); return; }
   if (ev.target.closest('a, button')) return;
   if (String(window.getSelection()).trim()) return; // выделяет текст, чтобы скопировать, — не открываем окно
   const r = ev.target.closest('[data-qs]'); if (r) openQuick(r.dataset.qs, r.dataset.qn);
@@ -1098,7 +1107,7 @@ function startEdit(id) {
 $('f').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const s = readForm(), i = shows.findIndex(x => x.id === s.id), old = shows[i];
-  if (old) { ['cover', 'coverV', '_coverData', '_coverNew', 'translated', 'tlog'].forEach(k => { if (old[k] !== undefined) s[k] = old[k]; }); }
+  if (old) { ['cover', 'coverV', '_coverData', '_coverNew', 'translated', 'tlog', 'noTr'].forEach(k => { if (old[k] !== undefined) s[k] = old[k]; }); }
   migrateTr(s);
   if (pendingCover === 'remove') ['cover', 'coverV', '_coverData', '_coverNew'].forEach(k => delete s[k]);
   else if (pendingCover) { s.cover = 'covers/' + s.id + '.jpg'; s.coverV = Date.now(); s._coverData = pendingCover; s._coverNew = true; }

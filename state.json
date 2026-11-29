@@ -13,13 +13,14 @@
     "double-shuffle-2026|2|английские субтитры": "2026-11-25T23:39:29.465Z",
     "fool-in-love-2026|15|английские субтитры": "2026-11-26T13:08:15.887Z",
     "fool-in-love-2026|16|английские субтитры": "2026-11-28T16:22:10.091Z",
-    "the-scent-of-karma-2026|5|английские субтитры": "2026-11-28T17:42:24.005Z"
+    "the-scent-of-karma-2026|5|английские субтитры": "2026-11-28T17:42:24.005Z",
+    "gun-shot-2026|2|английские субтитры": "2026-11-29T15:40:58.678Z"
   },
   "started": true,
   "shows": {
     "smwqoeznv": true,
     "smwqoisuc": true,
-    "smwqonc4m": false,
+    "smwqonc4m": true,
     "smwqopgtl": true,
     "smwqorxej": true,
     "smwqp3byh": true,
@@ -151,7 +152,7 @@
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma-2026/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover-2026/",
-    "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot/",
+    "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"

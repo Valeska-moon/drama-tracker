@@ -76,8 +76,12 @@
       "cover": "covers/smwqonc4m.jpg",
       "coverV": 1795282165030,
       "translated": [
-        1
-      ]
+        1,
+        2
+      ],
+      "tlog": {
+        "2": "2026-11-30"
+      }
     },
     {
       "id": "smwqopgtl",

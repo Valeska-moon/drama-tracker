@@ -152,10 +152,12 @@ UID:smwqoisuc-ep1@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261117T140000Z
 DTEND:20261117T150000Z
-SUMMARY:Love Game with My Enemy — серия 1/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 1
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 1
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -164,10 +166,12 @@ UID:smwqoisuc-ep2@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261124T140000Z
 DTEND:20261124T150000Z
-SUMMARY:Love Game with My Enemy — серия 2/14
+SUMMARY:Игра в любовь с моим врагом — серия 2
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 2
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 2
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -176,10 +180,12 @@ UID:smwqoisuc-ep3@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261201T140000Z
 DTEND:20261201T150000Z
-SUMMARY:Love Game with My Enemy — серия 3/14
+SUMMARY:Игра в любовь с моим врагом — серия 3
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 3
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 3
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -188,10 +194,12 @@ UID:smwqoisuc-ep4@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261208T140000Z
 DTEND:20261208T150000Z
-SUMMARY:Love Game with My Enemy — серия 4/14
+SUMMARY:Игра в любовь с моим врагом — серия 4
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 4
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 4
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -200,10 +208,12 @@ UID:smwqoisuc-ep5@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261215T140000Z
 DTEND:20261215T150000Z
-SUMMARY:Love Game with My Enemy — серия 5/14
+SUMMARY:Игра в любовь с моим врагом — серия 5
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 5
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 5
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -212,10 +222,12 @@ UID:smwqoisuc-ep6@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261222T140000Z
 DTEND:20261222T150000Z
-SUMMARY:Love Game with My Enemy — серия 6/14
+SUMMARY:Игра в любовь с моим врагом — серия 6
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 6
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 6
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -224,10 +236,12 @@ UID:smwqoisuc-ep7@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20261229T140000Z
 DTEND:20261229T150000Z
-SUMMARY:Love Game with My Enemy — серия 7/14
+SUMMARY:Игра в любовь с моим врагом — серия 7
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 7
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 7
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -236,10 +250,12 @@ UID:smwqoisuc-ep8@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270105T140000Z
 DTEND:20270105T150000Z
-SUMMARY:Love Game with My Enemy — серия 8/14
+SUMMARY:Игра в любовь с моим врагом — серия 8
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 8
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 8
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -248,10 +264,12 @@ UID:smwqoisuc-ep9@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270112T140000Z
 DTEND:20270112T150000Z
-SUMMARY:Love Game with My Enemy — серия 9/14
+SUMMARY:Игра в любовь с моим врагом — серия 9
+ /14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 9
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 9
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -260,10 +278,12 @@ UID:smwqoisuc-ep10@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270119T140000Z
 DTEND:20270119T150000Z
-SUMMARY:Love Game with My Enemy — серия 10/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ 0/14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 10
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 10
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -272,10 +292,12 @@ UID:smwqoisuc-ep11@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270126T140000Z
 DTEND:20270126T150000Z
-SUMMARY:Love Game with My Enemy — серия 11/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ 1/14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 11
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 11
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -284,10 +306,12 @@ UID:smwqoisuc-ep12@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270202T140000Z
 DTEND:20270202T150000Z
-SUMMARY:Love Game with My Enemy — серия 12/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ 2/14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 12
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 12
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -296,10 +320,12 @@ UID:smwqoisuc-ep13@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270209T140000Z
 DTEND:20270209T150000Z
-SUMMARY:Love Game with My Enemy — серия 13/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ 3/14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 13
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 13
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -308,10 +334,12 @@ UID:smwqoisuc-ep14@drama-tracker
 DTSTAMP:20261130T090000Z
 DTSTART:20270216T140000Z
 DTEND:20270216T150000Z
-SUMMARY:Love Game with My Enemy — серия 14/14
+SUMMARY:Игра в любовь с моим врагом — серия 1
+ 4/14
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Love Game with My Enemy\, серия 14
+DESCRIPTION:Через час: Игра в любовь с моим вра
+ гом\, серия 14
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT

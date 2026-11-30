@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261201-0330">
+<meta name="build" content="20261201-0355">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -454,6 +454,13 @@
   .row.q .ra { display: flex; align-items: center; }
   .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
+  /* главный баннер: маленький кружок в углу, текст на всю ширину */
+  .hero, .hero { display: block !important; text-align: left !important; padding: 26px 30px 28px !important; }
+  .hero .orb { position: absolute; top: 16px; right: 18px; width: 82px; height: 82px; margin: 0 !important; }
+  .hero .htext::before { content: ''; float: right; width: 96px; height: 70px; }
+  .hero .name { max-width: none; margin: 0; text-wrap: pretty; }
+  .hero .meta2 { justify-content: flex-start; } .hero .mc:first-child { padding-left: 0; }
+  @media (max-width: 640px) { .hero { padding: 20px 18px 22px !important; } .hero .orb { width: 62px; height: 62px; top: 14px; right: 14px; } .hero .htext::before { width: 72px; height: 54px; } }
   .topgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
   .topgrid .hero { margin-bottom: 0; }
   #stTop { margin: 0 !important; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; min-height: 0; }
@@ -465,12 +472,13 @@
   .ach::-webkit-scrollbar { display: none; }
   @media (min-width: 900px) { .ach { -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); padding-bottom: 14px; } }
   .ac { width: 62px; background: none; border: 0; padding: 2px 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
-  .ac .ai { display: block; font-size: 23px; line-height: 1.2; margin-bottom: 1px; transition: transform .25s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .ac .ai { display: block; width: 34px; height: 34px; margin: 0 auto 3px; transition: transform .25s; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+  .ac .ai svg { width: 100%; height: 100%; display: block; }
   .ac:hover .ai { transform: translateY(-3px) scale(1.12) rotate(-6deg); }
   .ac b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.2; }
-  .ac.lock { cursor: default; opacity: .5; } .ac.lock .ai { filter: grayscale(1); }
+  .ac.lock { cursor: default; opacity: .5; } .ac.lock .ai { filter: none; }
   @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) 290px; align-items: stretch; } #stTop { overflow: hidden; } #stTop #stBody { position: absolute; inset: 16px 16px; } }
-  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 14px; border-radius: 22px; } .ac .ai { font-size: 26px; } .ac b { font-size: 10px; } }
+  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 14px; border-radius: 22px; } .ac .ai { width: 36px; height: 36px; } .ac b { font-size: 10px; } }
 </style>
 </head>
 <body>
@@ -938,36 +946,76 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
+// Милые значки: заливка пастельным цветом, тёмный контур, мордочка с румянцем
+const KPAL = { pink: '#ff9ccd', lilac: '#c9b1ff', peach: '#ffc9a3', butter: '#ffe08a', mint: '#a8efd0', sky: '#a9d6ff', red: '#ff7a93', cream: '#fff1d6' };
+const INK = '#3a1a2e';
+const face = (x, y, m = 'smile') => {
+  const eyes = m === 'sleep' ? `<path d="M${x - 4.6} ${y}q1.3 1.4 2.6 0M${x + 2} ${y}q1.3 1.4 2.6 0" stroke="${INK}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+    : m === 'cool' ? `<path d="M${x - 6} ${y - 1.6}h12v2.8a1.6 1.6 0 0 1-1.6 1.6h-2.6a1.6 1.6 0 0 1-1.6-1.6h-1.2a1.6 1.6 0 0 1-1.6 1.6h-.2a1.6 1.6 0 0 1-1.6-1.6z" fill="${INK}"/>`
+    : m === 'wow' ? `<circle cx="${x - 3.3}" cy="${y}" r="1.5" fill="${INK}"/><circle cx="${x + 3.3}" cy="${y}" r="1.5" fill="${INK}"/>`
+    : `<circle cx="${x - 3.3}" cy="${y}" r="1.2" fill="${INK}"/><circle cx="${x + 3.3}" cy="${y}" r="1.2" fill="${INK}"/>`;
+  const mouth = m === 'wow' ? `<ellipse cx="${x}" cy="${y + 3.2}" rx="1.1" ry="1.4" fill="${INK}"/>` : m === 'cool' ? `<path d="M${x - 1.8} ${y + 3.4}q1.8 1.2 3.6 0" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>` : `<path d="M${x - 1.4} ${y + 2.2}q1.4 1.4 2.8 0" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  return eyes + mouth + `<ellipse cx="${x - 5.8}" cy="${y + 2.6}" rx="1.9" ry="1.1" fill="#ff5d9c" opacity=".5"/><ellipse cx="${x + 5.8}" cy="${y + 2.6}" rx="1.9" ry="1.1" fill="#ff5d9c" opacity=".5"/>`;
+};
+const SH = {
+  star: (c, m) => `<path d="M16 3.5l3.6 7.6 8.3 1-6.1 5.8 1.6 8.3L16 21.9l-7.4 4.3 1.6-8.3L4.1 12.1l8.3-1z" fill="${c}"/>${face(16, 15.5, m)}`,
+  heart: (c, m) => `<path d="M16 27C7 20.5 4.5 15 4.5 11a6 6 0 0 1 11.5-2.4A6 6 0 0 1 27.5 11c0 4-2.5 9.5-11.5 16z" fill="${c}"/>${face(16, 14, m)}`,
+  moon: (c, m) => `<path d="M24 25A12.5 12.5 0 0 1 10.5 4.5a12.5 12.5 0 1 0 13.5 20.5z" fill="${c}"/>${face(12.6, 17, m || 'sleep')}`,
+  sun: (c, m) => `<g stroke="${INK}" stroke-width="1.3" stroke-linecap="round"><path d="M16 2.5v3M16 26.5v3M2.5 16h3M26.5 16h3M6.5 6.5l2 2M23.5 23.5l2 2M25.5 6.5l-2 2M8.5 23.5l-2 2"/></g><circle cx="16" cy="16" r="8.5" fill="${c}"/>${face(16, 15.5, m)}`,
+  flower: (c, m) => `<g fill="${c}">${[[16, 7.5], [24, 13.3], [21, 22.7], [11, 22.7], [8, 13.3]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5.4"/>`).join('')}</g><circle cx="16" cy="16" r="6.2" fill="${KPAL.butter}"/>${face(16, 15.5, m)}`,
+  cat: (c, m) => `<path d="M5.5 14.5V5l6 4.2h9L26.5 5v9.5c0 6.4-5 10.5-10.5 10.5S5.5 20.9 5.5 14.5z" fill="${c}"/><path d="M2.5 16.5l4 .8M2.8 20l3.8-1.2M29.5 16.5l-4 .8M29.2 20l-3.8-1.2" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>${face(16, 16, m)}`,
+  cloud: (c, m) => `<path d="M9 25a5.8 5.8 0 0 1-.9-11.5A8.5 8.5 0 0 1 24.3 12.3 6.3 6.3 0 0 1 23 25z" fill="${c}"/>${face(16, 18.5, m)}`,
+  crown: (c, m) => `<path d="M4.5 26l-1.5-15 6.8 5.3L16 6l6.2 10.3L29 11l-1.5 15z" fill="${c}"/>${face(16, 20.5, m)}`,
+  key: (c, m) => `<path d="M17 17l10 10M23 23l3.2-3.2M26 26l2.6-2.6" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M17 17l10 10M23 23l3.2-3.2M26 26l2.6-2.6" stroke="${c}" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="11.5" cy="11.5" r="8" fill="${c}"/>${face(11.5, 11, m)}`,
+  gem: (c, m) => `<path d="M8.5 5h15l5 7L16 28 3.5 12z" fill="${c}"/><path d="M3.5 12h25M12 5L10 12l6 16 6-16-2-7" stroke="${INK}" stroke-width=".9" fill="none" opacity=".45"/>${face(16, 14.5, m)}`,
+  cherry: (c, m) => `<path d="M10 19.5C10.8 13 14 7.5 21 4.5M22.5 19C22 13 21.5 8 21 4.5" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M21 4.5c3-1.8 6-1 7.5 1-3 1.8-6 1.4-7.5-1z" fill="${KPAL.mint}"/><circle cx="9.5" cy="22" r="6.3" fill="${c}"/><circle cx="22.5" cy="21.5" r="6.3" fill="${c}"/>${face(9.5, 21.5, m)}${face(22.5, 21, m).replace(/<ellipse[^>]+>/g, '')}`,
+  bolt: (c, m) => `<path d="M19 2.5L6.5 18.5h8L12.5 29.5l13-17.5h-8.5z" fill="${c}"/>${face(16.3, 17, m)}`,
+  bow: (c, m) => `<path d="M16 16L3.5 8v16zM16 16l12.5-8v16z" fill="${c}"/><circle cx="16" cy="16" r="5.4" fill="${c}"/>${face(16, 15.5, m)}`,
+  book: (c, m) => `<path d="M7 5.5h16a2 2 0 0 1 2 2V26H9a2 2 0 0 1-2-2z" fill="${c}"/><path d="M7 24a2 2 0 0 1 2-2h16" stroke="${INK}" stroke-width="1.1" fill="none"/>${face(16, 13.5, m)}`,
+  rocket: (c, m) => `<path d="M11 21l-4.5 5.5 6-1.2M21 21l4.5 5.5-6-1.2" fill="${KPAL.red}"/><path d="M16 2.5c5.4 3.2 7.8 9 7.8 14.5l-3.4 5H11.6l-3.4-5C8.2 11.5 10.6 5.7 16 2.5z" fill="${c}"/>${face(16, 14.5, m)}`,
+  clock: (c, m) => `<circle cx="16" cy="16" r="12" fill="${c}"/><path d="M16 16V9.5M16 16l4.2 2.6" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" fill="none"/>${face(16, 21.5, m).replace(/<ellipse[^>]+>/g, '')}`,
+  flame: (c, m) => `<path d="M16 3c1.7 5.5 8.5 8 8.5 15.5a8.5 8.5 0 0 1-17 0c0-3.2 1.6-5.4 3.2-7 .3 2.7 1.5 4.1 2.9 4.3C13.7 11.5 13.8 7 16 3z" fill="${c}"/>${face(16, 20.5, m)}`,
+  cup: (c, m) => `<path d="M22 12h2.6a3.4 3.4 0 0 1 0 6.8H22" stroke="${INK}" stroke-width="1.4" fill="none"/><path d="M6 10h16v8a7.5 7.5 0 0 1-7.5 7.5h-1A7.5 7.5 0 0 1 6 18z" fill="${c}"/><path d="M10 3.5v3M14 3.5v3M18 3.5v3" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>${face(14, 16.5, m)}`,
+  paw: (c, m) => `<g fill="${c}"><circle cx="6.5" cy="13" r="3.2"/><circle cx="12" cy="7" r="3.2"/><circle cx="20" cy="7" r="3.2"/><circle cx="25.5" cy="13" r="3.2"/><path d="M16 14c-5 0-8.5 5-6.5 9 1.6 3 4 2.2 6.5 2.2s4.9.8 6.5-2.2c2-4-1.5-9-6.5-9z"/></g>${face(16, 19, m)}`,
+  note: (c, m) => `<path d="M12 22V6.5l14-3V19" stroke="${INK}" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M12 22V6.5l14-3V19" stroke="${c}" stroke-width="1.2" fill="none" stroke-linejoin="round"/><circle cx="8.5" cy="23" r="5.6" fill="${c}"/><circle cx="22.5" cy="20" r="5.6" fill="${c}"/>${face(8.5, 22.5, m).replace(/<ellipse[^>]+>/g, '')}`,
+  cake: (c, m) => `<path d="M15.5 4.5c-1.4-1.4 0-3.5.5-3.5s1.9 2.1.5 3.5z" fill="${KPAL.butter}"/><path d="M16 5v5" stroke="${INK}" stroke-width="1.2"/><path d="M4.5 28V14.5a2.5 2.5 0 0 1 2.5-2.5h18a2.5 2.5 0 0 1 2.5 2.5V28z" fill="${c}"/><path d="M4.5 16.5c2.5 2.5 5 2.5 7.5 0s5-2.5 7.5 0 5 2.5 8 0" stroke="${INK}" stroke-width="1" fill="#fff" opacity=".9"/>${face(16, 22.5, m)}`,
+  ghost: (c, m) => `<path d="M5.5 28V14a10.5 10.5 0 0 1 21 0v14l-3.5-2.8L19.5 28 16 25.2 12.5 28 9 25.2z" fill="${c}"/>${face(16, 15, m)}`,
+  drop: (c, m) => `<path d="M16 3C21.5 10.5 26 14.5 26 19.5a10 10 0 0 1-20 0C6 14.5 10.5 10.5 16 3z" fill="${c}"/>${face(16, 19, m)}`,
+  bee: (c, m) => `<ellipse cx="10" cy="9" rx="5.5" ry="4" fill="#fff" opacity=".85" transform="rotate(-25 10 9)"/><ellipse cx="22" cy="9" rx="5.5" ry="4" fill="#fff" opacity=".85" transform="rotate(25 22 9)"/><ellipse cx="16" cy="19" rx="11" ry="9" fill="${c}"/><path d="M11 11.5c1 3 1 12 0 15M21 11.5c-1 3-1 12 0 15" stroke="${INK}" stroke-width="2.2" fill="none" opacity=".8"/>${face(16, 18, m)}`,
+  lock: () => `<circle cx="16" cy="16" r="12" fill="none" stroke="#777" stroke-dasharray="3 3" stroke-width="1.5"/><path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M16 22.5h.01" stroke="#999" stroke-width="1.8" stroke-linecap="round" fill="none"/>`
+};
+const ico = (sh, col, m) => `<svg viewBox="0 0 32 32" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SH[sh](KPAL[col] || col, m)}</svg>`;
+// [название, за что, значок, цвет, мордочка, условие]
 const ACH = [
-  ['Первый лучик', 'За первую переведённую серию', '🌞', (m) => m.total >= 1],
-  ['Десять звёздочек', 'За 10 переведённых серий', '⭐', (m) => m.total >= 10],
-  ['Цветочная поляна', 'За 25 переведённых серий', '🌸', (m) => m.total >= 25],
-  ['Лунная соната', 'За 50 переведённых серий', '🌙', (m) => m.total >= 50],
-  ['Мурчащий архив', 'За 100 переведённых серий', '🐱', (m) => m.total >= 100],
-  ['Королева субтитров', 'За 150 переведённых серий', '👑', (m) => m.total >= 150],
-  ['Вечная история', 'За 250 переведённых серий', '📚', (m) => m.total >= 250],
-  ['Тёплый чай', 'Переводила 3 дня подряд', '🍵', (m) => m.streak >= 3],
-  ['Огонёк', 'Переводила 7 дней подряд', '🔥', (m) => m.streak >= 7],
-  ['Неугасимая', 'Переводила 14 дней подряд', '✨', (m) => m.streak >= 14],
-  ['Космонавтка', 'Переводила 30 дней подряд', '🚀', (m) => m.streak >= 30],
-  ['Шустрая пчёлка', '3 серии за один день', '🐝', (m) => m.bestDay >= 3],
-  ['Фея скорости', '5 серий за один день', '🦋', (m) => m.bestDay >= 5],
-  ['Уютная неделя', '5 серий за 7 дней', '💖', (m) => m.w >= 5],
-  ['Неделя-праздник', '10 серий за 7 дней', '🎂', (m) => m.w >= 10],
-  ['Вишнёвый месяц', '10 серий за 30 дней', '🍒', (m) => m.m >= 10],
-  ['Золотой месяц', '25 серий за 30 дней', '💎', (m) => m.m >= 25],
-  ['Финальный бантик', 'Закончила перевод сериала', '🎀', (m) => m.closed >= 1],
-  ['Хранительница историй', 'Закончила перевод 3 сериалов', '🗝️', (m) => m.closed >= 3],
-  ['Минутка в минутку', 'Перевела серию в день её выхода', '⏰', (m) => m.onDay >= 1],
-  ['Всегда вовремя', '5 серий в день выхода', '⏱️', (m) => m.onDay >= 5],
-  ['Вперёд паровоза', 'Перевела серию до её выхода', '🚂', (m) => m.early >= 1],
-  ['Заглядываю в завтра', '5 серий переведено до выхода', '🔮', (m) => m.early >= 5],
-  ['Чистое небо', 'Очередь «Ждут перевода» пуста', '☁️', (m) => m.total > 0 && m.queue === 0],
-  ['Выходные с чаем', '3 серии, отмеченные в выходные', '🧋', (m) => m.weekend >= 3],
-  ['На полпути', 'Половина сериала переведена', '🌗', (m) => m.half >= 1],
-  ['Три мира', 'Перевела серии в 3 разных сериалах', '🐾', (m) => m.touched >= 3],
-  ['Мастерица на все руки', 'Перевела серии в 6 разных сериалах', '🎨', (m) => m.touched >= 6],
-  ['Мелодия субтитров', '20 дней, когда ты что-то переводила', '🎵', (m) => m.activeDays >= 20]
+  ['Первая кровь', 'За первую переведённую серию', 'drop', 'red', 'wow', (m) => m.total >= 1],
+  ['Втянулась', 'За 10 переведённых серий', 'star', 'butter', '', (m) => m.total >= 10],
+  ['Это диагноз', 'За 25 переведённых серий', 'heart', 'pink', '', (m) => m.total >= 25],
+  ['Дом? Какой дом?', 'За 50 переведённых серий', 'moon', 'lilac', 'sleep', (m) => m.total >= 50],
+  ['Субтитровая мафия', 'За 100 переведённых серий', 'cat', 'peach', 'cool', (m) => m.total >= 100],
+  ['Мать субтитров', 'За 150 переведённых серий', 'crown', 'butter', 'cool', (m) => m.total >= 150],
+  ['Ходячий словарь', 'За 250 переведённых серий', 'book', 'sky', '', (m) => m.total >= 250],
+  ['Подсела', 'Переводила 3 дня подряд', 'cup', 'peach', '', (m) => m.streak >= 3],
+  ['Без выходных', 'Переводила 7 дней подряд', 'flame', 'red', 'wow', (m) => m.streak >= 7],
+  ['Режим зверя', 'Переводила 14 дней подряд', 'paw', 'lilac', 'cool', (m) => m.streak >= 14],
+  ['Железная леди', 'Переводила 30 дней подряд', 'gem', 'sky', 'cool', (m) => m.streak >= 30],
+  ['Жужжу', '3 серии за один день', 'bee', 'butter', '', (m) => m.bestDay >= 3],
+  ['Не человек', '5 серий за один день', 'rocket', 'pink', 'wow', (m) => m.bestDay >= 5],
+  ['Уют и плед', '5 серий за 7 дней', 'flower', 'pink', '', (m) => m.w >= 5],
+  ['Одержимая', '10 серий за 7 дней', 'ghost', 'lilac', 'wow', (m) => m.w >= 10],
+  ['Вишенка', '10 серий за 30 дней', 'cherry', 'red', '', (m) => m.m >= 10],
+  ['Машина', '25 серий за 30 дней', 'bolt', 'butter', 'cool', (m) => m.m >= 25],
+  ['Конец, плачу', 'Закончила перевод сериала', 'bow', 'pink', '', (m) => m.closed >= 1],
+  ['Кладбище сериалов', 'Закончила перевод 3 сериалов', 'ghost', 'mint', 'cool', (m) => m.closed >= 3],
+  ['Горяченькое', 'Перевела серию в день её выхода', 'clock', 'peach', '', (m) => m.onDay >= 1],
+  ['Ни минуты простоя', '5 серий в день выхода', 'clock', 'mint', 'cool', (m) => m.onDay >= 5],
+  ['Вперёд паровоза', 'Перевела серию до её выхода', 'rocket', 'sky', '', (m) => m.early >= 1],
+  ['Ясновидящая', '5 серий переведено до выхода', 'cloud', 'lilac', 'wow', (m) => m.early >= 5],
+  ['Нирвана', 'Очередь «Ждут перевода» пуста', 'cloud', 'cream', 'sleep', (m) => m.total > 0 && m.queue === 0],
+  ['Отдых отменяется', '3 серии, отмеченные в выходные', 'cup', 'mint', 'wow', (m) => m.weekend >= 3],
+  ['Половинка', 'Половина сериала переведена', 'moon', 'butter', '', (m) => m.half >= 1],
+  ['Не моногамна', 'Перевела серии в 3 разных сериалах', 'paw', 'pink', '', (m) => m.touched >= 3],
+  ['Гарем сериалов', 'Перевела серии в 6 разных сериалах', 'flower', 'lilac', 'cool', (m) => m.touched >= 6],
+  ['Я здесь живу', '20 дней, когда ты что-то переводила', 'cake', 'peach', '', (m) => m.activeDays >= 20]
 ];
 function renderStats() {
   const days = {}, per = [];
@@ -980,9 +1028,9 @@ function renderStats() {
   const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
   m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
   m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
-  const got = ACH.filter(a => a[3](m)), left = ACH.length - got.length;
+  const got = ACH.filter(a => a[5](m)), left = ACH.length - got.length;
   $('stBody').innerHTML = `<div class="stnums"><div><b>${m.w}</b><span>серий за 7 дней</span></div><div><b>${m.m}</b><span>серий за 30 дней</span></div><div><b>${m.total}</b><span>серий всего</span></div><div><b>${m.streak}</b><span>дней подряд</span></div></div>
-  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${a[2]}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai">❔</span><b>ещё ${left}</b></div>` : ''}</div>`;
+  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${ico(a[2], a[3], a[4])}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai">${ico('lock')}</span><b>ещё ${left}</b></div>` : ''}</div>`;
 }
 $('stBody').addEventListener('click', (e) => { const a = e.target.closest('.ac[data-tip]'); if (a) toast(`${a.querySelector('b').textContent}: ${a.dataset.tip}`, 'ok', 3500); });
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }

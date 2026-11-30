@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261201-0225">
+<meta name="build" content="20261201-0245">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -449,22 +449,22 @@
   .qcell { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; padding: 12px 40px 12px 14px; font-size: 14px; line-height: 1.45; cursor: pointer; white-space: pre-wrap; }
   .qcell:hover { border-color: var(--pink); } .qcell i { position: absolute; right: 12px; top: 12px; color: var(--pink); }
   .qcell.long span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  #stSec { margin-top: 28px; } #stSec summary { cursor: pointer; list-style: none; } #stSec summary::-webkit-details-marker { display: none; }
-  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-  .stnums div { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center; }
-  .stnums b { display: block; font-family: var(--display); font-size: 26px; color: var(--pink); } .stnums span { font-size: 12px; color: var(--ash, #9a9a9a); }
-  .stper { display: grid; gap: 8px; margin: 14px 0 18px; } .sp { display: grid; grid-template-columns: minmax(90px, 1.2fr) 2fr auto; gap: 10px; align-items: center; font-size: 13px; }
-  .sp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sp i { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; } .sp u { display: block; height: 100%; background: var(--pink); border-radius: 99px; } .sp em { font-style: normal; color: var(--ash, #9a9a9a); font-size: 12px; }
-  .ach { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .ac { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 12px; opacity: .45; } .ac.on { opacity: 1; border-color: var(--pink); }
-  .ac .ai { display: inline-block; width: 22px; height: 22px; color: #555; margin-bottom: 6px; } .ac.on .ai { color: var(--pink); } .ac .ai svg { width: 100%; height: 100%; }
-  .ac b { display: block; font-size: 13px; margin-bottom: 2px; } .ac small { font-size: 11.5px; color: var(--ash, #9a9a9a); }
-  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .sp { grid-template-columns: 1fr 1fr auto; } }
   body, .acard, .row, .sr, .tile, .note, .cblock { -webkit-user-select: text; user-select: text; }
   .skipx { background: none; border: 0; color: var(--ash, #8d8d8d); font: inherit; font-size: 10.5px; opacity: .65; cursor: pointer; padding: 2px 4px; margin-left: 6px; text-decoration: underline; text-underline-offset: 2px; } .skipx:hover { opacity: 1; color: var(--pink); }
   .row.q .ra { display: flex; align-items: center; }
   .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
+  #stTop { margin: 6px 0 26px; }
+  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stnums div { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; }
+  .stnums b { display: block; font-family: var(--display); font-size: 24px; color: var(--pink); line-height: 1.15; } .stnums span { font-size: 11.5px; color: var(--ash, #9a9a9a); }
+  .ach { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 14px; }
+  .ac { width: 86px; background: none; border: 0; padding: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
+  .ac .ai { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 5px; border-radius: 50%; color: var(--pink); background: radial-gradient(circle at 30% 25%, rgba(255,138,196,.28), rgba(255,138,196,.06)); border: 1px solid rgba(255,138,196,.4); transition: transform .2s; }
+  .ac:hover .ai { transform: translateY(-2px) rotate(-4deg); } .ac .ai svg { width: 26px; height: 26px; }
+  .ac b { display: block; font-size: 11px; font-weight: 600; line-height: 1.25; }
+  .ac.lock { cursor: default; opacity: .55; } .ac.lock .ai { background: none; border-style: dashed; color: #8d8d8d; border-color: #555; }
+  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: calc(25% - 5px); } }
 </style>
 </head>
 <body>
@@ -477,6 +477,8 @@
   <div class="hero" id="hero"></div>
 
   <div class="sub" id="subCard"></div>
+
+  <section id="stTop"><div id="stBody"></div></section>
 
   <section id="trSec" hidden>
     <div class="sechead"><h2>Ждут перевода <span class="trn" id="trN"></span></h2></div>
@@ -494,10 +496,6 @@
     <div class="lbar"><label class="lsearch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="lq" type="search" placeholder="Найти сериал" autocomplete="off"></label>
       <div class="seg" id="lf" role="group" aria-label="Фильтр"><button type="button" data-f="run">Выходят</button><button type="button" data-f="done">Вышли</button><button type="button" data-f="all">Все</button></div></div>
     <div class="srgrid" id="list"></div>
-  </section>
-
-  <section id="stSec">
-    <details id="stDet"><summary class="sech"><h2>Статистика и достижения</h2></summary><div id="stBody"></div></details>
   </section>
 
   <footer>
@@ -936,29 +934,79 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
+const GL = {
+  star: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+  flower: '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="2.8"/><circle cx="17.5" cy="10.2" r="2.8"/><circle cx="15.4" cy="16.6" r="2.8"/><circle cx="8.6" cy="16.6" r="2.8"/><circle cx="6.5" cy="10.2" r="2.8"/>',
+  cat: '<path d="M5 10V4.5l4 2.8h6l4-2.8V10a7 7 0 0 1-14 0z"/><path d="M9.5 11.5h.01M14.5 11.5h.01M11 14.5l1 .8 1-.8"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 11.2 3.4 3.4 0 0 1 17 18z"/>',
+  crown: '<path d="M4 18L3 8l5 4 4-7 4 7 5-4-1 10z"/>',
+  key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/>',
+  gem: '<path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4L7 10l5 11 5-11-2-6"/>',
+  cherry: '<circle cx="8" cy="17" r="3.5"/><circle cx="16.5" cy="16" r="3.5"/><path d="M8 13.5C9 9 12 6 15.5 4M16.5 12.5C16 9 15.5 6 15.5 4"/>',
+  bolt: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+  bow: '<path d="M12 12L5 7v10zM12 12l7-5v10z"/><circle cx="12" cy="12" r="1.6"/>',
+  book: '<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>',
+  rocket: '<path d="M12 2c3 2 5 6 5 10l-2 3H9l-2-3c0-4 2-8 5-10z"/><path d="M9 15l-3 4 4-1M15 15l3 4-4-1"/><circle cx="12" cy="9" r="1.6"/>',
+  sparkle: '<path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
+  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4 0-6 1-9z"/>',
+  butterfly: '<path d="M12 12C8 4 3 6 4 11s5 6 8 1zM12 12c4-8 9-6 8-1s-5 6-8 1z"/><path d="M12 8v9"/>',
+  cake: '<path d="M4 20h16v-6H4zM6 14v-3.5h12V14M12 10.5V7"/><path d="M12 7c-1-1 0-3.2 0-3.2s1 2.2 0 3.2z"/>',
+  cup: '<path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 9h2a2 2 0 0 1 0 4h-2M8 3v2.2M12 3v2.2"/>',
+  paw: '<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-3 0-5 3-4 5.5 1 2 2.6 1.6 4 1.6s3 .4 4-1.6c1-2.5-1-5.5-4-5.5z"/>',
+  note: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>'
+};
+const ACH = [
+  ['Первый лучик', 'За первую переведённую серию', 'sun', (m) => m.total >= 1],
+  ['Десять звёздочек', 'За 10 переведённых серий', 'star', (m) => m.total >= 10],
+  ['Цветочная поляна', 'За 25 переведённых серий', 'flower', (m) => m.total >= 25],
+  ['Лунная соната', 'За 50 переведённых серий', 'moon', (m) => m.total >= 50],
+  ['Мурчащий архив', 'За 100 переведённых серий', 'cat', (m) => m.total >= 100],
+  ['Королева субтитров', 'За 150 переведённых серий', 'crown', (m) => m.total >= 150],
+  ['Вечная история', 'За 250 переведённых серий', 'book', (m) => m.total >= 250],
+  ['Тёплый чай', 'Переводила 3 дня подряд', 'cup', (m) => m.streak >= 3],
+  ['Огонёк', 'Переводила 7 дней подряд', 'flame', (m) => m.streak >= 7],
+  ['Неугасимая', 'Переводила 14 дней подряд', 'sparkle', (m) => m.streak >= 14],
+  ['Космонавтка', 'Переводила 30 дней подряд', 'rocket', (m) => m.streak >= 30],
+  ['Шустрая пчёлка', '3 серии за один день', 'bolt', (m) => m.bestDay >= 3],
+  ['Фея скорости', '5 серий за один день', 'butterfly', (m) => m.bestDay >= 5],
+  ['Уютная неделя', '5 серий за 7 дней', 'heart', (m) => m.w >= 5],
+  ['Неделя-праздник', '10 серий за 7 дней', 'cake', (m) => m.w >= 10],
+  ['Вишнёвый месяц', '10 серий за 30 дней', 'cherry', (m) => m.m >= 10],
+  ['Золотой месяц', '25 серий за 30 дней', 'gem', (m) => m.m >= 25],
+  ['Финальный бантик', 'Закончила перевод сериала', 'bow', (m) => m.closed >= 1],
+  ['Хранительница историй', 'Закончила перевод 3 сериалов', 'key', (m) => m.closed >= 3],
+  ['Минутка в минутку', 'Перевела серию в день её выхода', 'clock', (m) => m.onDay >= 1],
+  ['Всегда вовремя', '5 серий в день выхода', 'clock', (m) => m.onDay >= 5],
+  ['Вперёд паровоза', 'Перевела серию до её выхода', 'rocket', (m) => m.early >= 1],
+  ['Заглядываю в завтра', '5 серий переведено до выхода', 'cloud', (m) => m.early >= 5],
+  ['Чистое небо', 'Очередь «Ждут перевода» пуста', 'cloud', (m) => m.total > 0 && m.queue === 0],
+  ['Выходные с чаем', '3 серии, отмеченные в выходные', 'cup', (m) => m.weekend >= 3],
+  ['На полпути', 'Половина сериала переведена', 'moon', (m) => m.half >= 1],
+  ['Три мира', 'Перевела серии в 3 разных сериалах', 'paw', (m) => m.touched >= 3],
+  ['Мастерица на все руки', 'Перевела серии в 6 разных сериалах', 'butterfly', (m) => m.touched >= 6],
+  ['Мелодия субтитров', '20 дней, когда ты что-то переводила', 'note', (m) => m.activeDays >= 20]
+];
 function renderStats() {
   const days = {}, per = [];
-  let total = 0, onDay = 0, queueLen = $('trq').children.length;
-  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; total += t.size; per.push({ s, n: t.size, of: s.totalEpisodes || 0 });
+  const m = { total: 0, onDay: 0, early: 0, weekend: 0, queue: $('trq').querySelectorAll('.qrow').length, half: 0, touched: 0, closed: 0 };
+  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; m.total += t.size; if (t.size) m.touched++;
+    if (s.totalEpisodes) { if (t.size >= s.totalEpisodes) m.closed++; if (t.size * 2 >= s.totalEpisodes) m.half++; }
     const air = {}; generateEpisodes(s).forEach(e => { air[e.n] = e.date; });
-    t.forEach(n => { const d = log[n]; if (d) { days[d] = (days[d] || 0) + 1; if (air[n] === d) onDay++; } }); });
+    t.forEach(n => { const d = log[n]; if (!d) return; days[d] = (days[d] || 0) + 1; if (air[n] === d) m.onDay++; if (air[n] && d < air[n]) m.early++; const wd = DramaLib.parseDate(d).getUTCDay(); if (wd === 0 || wd === 6) m.weekend++; }); });
   const today = todayStr(), dn = (d) => Math.round((DramaLib.parseDate(today) - DramaLib.parseDate(d)) / 864e5);
   const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
-  const w = inLast(7), m = inLast(30);
-  let streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) streak++;
-  const bestDay = Math.max(0, ...Object.values(days));
-  const closed = per.filter(p => p.of && p.n >= p.of).length, bestShow = Math.max(0, ...per.map(p => (p.of ? p.n / p.of : 0)));
-  const A = [
-    ['Первая серия', 'Перевести первую серию', total, 1], ['Десяточка', '10 серий', total, 10], ['Четвертак', '25 серий', total, 25], ['Полтинник', '50 серий', total, 50], ['Сотня', '100 серий', total, 100],
-    ['Сериал закрыт', 'Перевести все серии сериала', closed, 1], ['В день выхода', 'Отметить серию в день её выхода', onDay, 1],
-    ['Три дня подряд', 'Переводить 3 дня подряд', streak, 3], ['Неделя без пропусков', '7 дней подряд', streak, 7],
-    ['Горячий день', '3 серии за один день', bestDay, 3], ['Марафон', '10 серий за 30 дней', m, 10], ['Чистая очередь', 'Нет серий в «Ждут перевода»', total > 0 && !queueLen ? 1 : 0, 1]
-  ];
-  const star = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L58 38 L96 50 L58 62 L50 96 L42 62 L4 50 L42 38Z" fill="currentColor"/></svg>';
-  $('stBody').innerHTML = `<div class="stnums"><div><b>${w}</b><span>за 7 дней</span></div><div><b>${m}</b><span>за 30 дней</span></div><div><b>${total}</b><span>всего серий</span></div><div><b>${streak}</b><span>дней подряд</span></div></div>
-  <div class="stper">${per.filter(p => p.n || p.of).map(p => `<div class="sp"><span>${esc(mainName(p.s))}</span><i><u style="width:${p.of ? Math.min(100, Math.round(p.n * 100 / p.of)) : 0}%"></u></i><em>${p.n}${p.of ? ' / ' + p.of : ''}</em></div>`).join('')}</div>
-  <div class="ach">${A.map(([t, d, v, g]) => `<div class="ac ${v >= g ? 'on' : ''}" title="${esc(d)}"><span class="ai">${star}</span><b>${esc(t)}</b><small>${esc(d)}${v < g ? ` · ${Math.min(v, g)}/${g}` : ''}</small></div>`).join('')}</div>`;
+  m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
+  m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
+  const got = ACH.filter(a => a[3](m)), left = ACH.length - got.length;
+  const svg = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GL[g]}</svg>`;
+  $('stBody').innerHTML = `<div class="stnums"><div><b>${m.w}</b><span>серий за 7 дней</span></div><div><b>${m.m}</b><span>серий за 30 дней</span></div><div><b>${m.total}</b><span>серий всего</span></div><div><b>${m.streak}</b><span>дней подряд</span></div></div>
+  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${svg(a[2])}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><b>ещё ${left}</b></div>` : ''}</div>`;
 }
+$('stBody').addEventListener('click', (e) => { const a = e.target.closest('.ac[data-tip]'); if (a) toast(`${a.querySelector('b').textContent}: ${a.dataset.tip}`, 'ok', 3500); });
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
 setInterval(renderHero, 60000);
 

@@ -20,7 +20,7 @@
   "shows": {
     "smwqoeznv": true,
     "smwqoisuc": true,
-    "smwqonc4m": false,
+    "smwqonc4m": true,
     "smwqopgtl": true,
     "smwqorxej": true,
     "smwqp3byh": true,
@@ -95,11 +95,10 @@
     },
     "smwqonc4m": {
       "sub": [
-        1
+        1,
+        2
       ],
-      "next": {
-        "2": "Nov. 30, 2026"
-      }
+      "next": {}
     },
     "smwwf2ibc": {
       "sub": [

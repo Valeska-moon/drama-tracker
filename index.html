@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261201-0305">
+<meta name="build" content="20261201-0330">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -456,21 +456,21 @@
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
   .topgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
   .topgrid .hero { margin-bottom: 0; }
-  #stTop { margin: 0 !important; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 30px; padding: 20px 22px; display: flex; flex-direction: column; min-height: 0; }
+  #stTop { margin: 0 !important; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; min-height: 0; }
   #stBody { display: flex; flex-direction: column; gap: 14px; min-height: 0; flex: 1; }
-  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .stnums div { background: rgba(255,255,255,.04); border-radius: 14px; padding: 10px 6px; text-align: center; }
-  .stnums b { display: block; font-family: var(--display); font-size: 22px; color: var(--pink); line-height: 1.15; } .stnums span { font-size: 11px; color: var(--ash, #9a9a9a); line-height: 1.2; display: block; }
-  .ach { display: flex; flex-wrap: wrap; gap: 6px 2px; overflow-y: auto; scrollbar-width: none; min-height: 0; flex: 1; align-content: flex-start; }
+  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stnums div { background: rgba(255,255,255,.04); border-radius: 12px; padding: 7px 4px; text-align: center; }
+  .stnums b { display: block; font-family: var(--display); font-size: 17px; color: var(--pink); line-height: 1.2; } .stnums span { font-size: 9.5px; color: var(--ash, #9a9a9a); line-height: 1.2; display: block; }
+  .ach { display: flex; flex-wrap: wrap; gap: 4px 0; overflow-y: auto; scrollbar-width: none; min-height: 0; flex: 1; align-content: flex-start; }
   .ach::-webkit-scrollbar { display: none; }
   @media (min-width: 900px) { .ach { -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); padding-bottom: 14px; } }
-  .ac { width: 74px; background: none; border: 0; padding: 2px 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
-  .ac .ai { display: block; font-size: 34px; line-height: 1.15; margin-bottom: 2px; transition: transform .25s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .ac { width: 62px; background: none; border: 0; padding: 2px 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
+  .ac .ai { display: block; font-size: 23px; line-height: 1.2; margin-bottom: 1px; transition: transform .25s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
   .ac:hover .ai { transform: translateY(-3px) scale(1.12) rotate(-6deg); }
-  .ac b { display: block; font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+  .ac b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.2; }
   .ac.lock { cursor: default; opacity: .5; } .ac.lock .ai { filter: grayscale(1); }
-  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; } #stTop { overflow: hidden; } #stTop #stBody { position: absolute; inset: 20px 22px; } .stnums { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 16px; border-radius: 24px; } }
+  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) 290px; align-items: stretch; } #stTop { overflow: hidden; } #stTop #stBody { position: absolute; inset: 16px 16px; } }
+  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 14px; border-radius: 22px; } .ac .ai { font-size: 26px; } .ac b { font-size: 10px; } }
 </style>
 </head>
 <body>

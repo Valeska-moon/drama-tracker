@@ -1,0 +1,163 @@
+{
+  "seen": {
+    "the-scent-of-karma-2026|4|английские субтитры": "2026-11-21T18:09:44.180Z",
+    "the-scent-of-karma-2026|3|английские субтитры": "2026-11-21T18:09:44.180Z",
+    "the-scent-of-karma-2026|2|английские субтитры": "2026-11-21T18:09:44.180Z",
+    "the-scent-of-karma-2026|1|английские субтитры": "2026-11-21T18:09:44.180Z",
+    "the-last-lock-of-love-2026|3|английские субтитры": "2026-11-22T04:07:55.722Z",
+    "the-grim-lover-2026|1|английские субтитры": "2026-11-22T13:26:51.648Z",
+    "gun-shot-2026|1|английские субтитры": "2026-11-23T15:06:39.016Z",
+    "teach-me-touch-me-2026|7|английские субтитры": "2026-11-24T15:13:45.319Z",
+    "my-secret-boyfriends-2026|3|английские субтитры": "2026-11-24T15:27:01.047Z",
+    "its-just-business-2026|4|английские субтитры": "2026-11-25T23:39:29.465Z",
+    "double-shuffle-2026|2|английские субтитры": "2026-11-25T23:39:29.465Z",
+    "fool-in-love-2026|15|английские субтитры": "2026-11-26T13:08:15.887Z",
+    "fool-in-love-2026|16|английские субтитры": "2026-11-28T16:22:10.091Z",
+    "the-scent-of-karma-2026|5|английские субтитры": "2026-11-28T17:42:24.005Z",
+    "gun-shot-2026|2|английские субтитры": "2026-11-29T15:40:58.678Z"
+  },
+  "started": true,
+  "shows": {
+    "smwqoeznv": true,
+    "smwqoisuc": true,
+    "smwqonc4m": true,
+    "smwqopgtl": true,
+    "smwqorxej": true,
+    "smwqp3byh": true,
+    "smwqp6vy0": true,
+    "smwqp9ciq": true,
+    "smwwf2ibc": true,
+    "smwxclp5r": true,
+    "smwz52wsi": true
+  },
+  "mkv": {},
+  "mkvDown": true,
+  "eps": {
+    "smwqoeznv": {
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "next": {}
+    },
+    "smwqoisuc": {
+      "sub": [],
+      "next": {
+        "1": "Nov. 16, 2026"
+      }
+    },
+    "smwqopgtl": {
+      "sub": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "next": {}
+    },
+    "smwqorxej": {
+      "sub": [
+        1,
+        2,
+        3
+      ],
+      "next": {}
+    },
+    "smwqp3byh": {
+      "sub": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "next": {}
+    },
+    "smwqp9ciq": {
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "next": {}
+    },
+    "smwqp6vy0": {
+      "sub": [
+        1
+      ],
+      "next": {}
+    },
+    "smwqonc4m": {
+      "sub": [
+        1
+      ],
+      "next": {
+        "2": "Nov. 30, 2026"
+      }
+    },
+    "smwwf2ibc": {
+      "sub": [
+        1,
+        2
+      ],
+      "next": {}
+    },
+    "smwxclp5r": {
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "next": {}
+    },
+    "smwz52wsi": {
+      "sub": [],
+      "next": {}
+    }
+  },
+  "countries": {
+    "smwqoeznv": "TH",
+    "smwqoisuc": "TH",
+    "smwqopgtl": "TH",
+    "smwqorxej": "TH",
+    "smwqp3byh": "JP",
+    "smwqp9ciq": "CN",
+    "smwqp6vy0": "TH",
+    "smwqonc4m": "TH",
+    "smwxclp5r": "TH",
+    "smwz52wsi": "CN"
+  },
+  "links": {
+    "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
+    "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
+    "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love/",
+    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends/",
+    "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
+    "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma-2026/",
+    "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover-2026/",
+    "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
+    "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",
+    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
+    "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"
+  },
+  "down": false
+}

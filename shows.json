@@ -33,9 +33,12 @@
     },
     {
       "id": "smwqoisuc",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
       "title": "Love Game with My Enemy",
       "ruTitle": "Игра в любовь с моим врагом",
-      "ruMain": false,
+      "ruMain": true,
       "siteName": "",
       "startDate": "2026-11-17",
       "time": "17:00",

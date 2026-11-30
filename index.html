@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261201-0245">
+<meta name="build" content="20261201-0305">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -454,17 +454,23 @@
   .row.q .ra { display: flex; align-items: center; }
   .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
-  #stTop { margin: 6px 0 26px; }
-  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .stnums div { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; }
-  .stnums b { display: block; font-family: var(--display); font-size: 24px; color: var(--pink); line-height: 1.15; } .stnums span { font-size: 11.5px; color: var(--ash, #9a9a9a); }
-  .ach { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 14px; }
-  .ac { width: 86px; background: none; border: 0; padding: 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
-  .ac .ai { display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 5px; border-radius: 50%; color: var(--pink); background: radial-gradient(circle at 30% 25%, rgba(255,138,196,.28), rgba(255,138,196,.06)); border: 1px solid rgba(255,138,196,.4); transition: transform .2s; }
-  .ac:hover .ai { transform: translateY(-2px) rotate(-4deg); } .ac .ai svg { width: 26px; height: 26px; }
-  .ac b { display: block; font-size: 11px; font-weight: 600; line-height: 1.25; }
-  .ac.lock { cursor: default; opacity: .55; } .ac.lock .ai { background: none; border-style: dashed; color: #8d8d8d; border-color: #555; }
-  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: calc(25% - 5px); } }
+  .topgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
+  .topgrid .hero { margin-bottom: 0; }
+  #stTop { margin: 0 !important; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 30px; padding: 20px 22px; display: flex; flex-direction: column; min-height: 0; }
+  #stBody { display: flex; flex-direction: column; gap: 14px; min-height: 0; flex: 1; }
+  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stnums div { background: rgba(255,255,255,.04); border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .stnums b { display: block; font-family: var(--display); font-size: 22px; color: var(--pink); line-height: 1.15; } .stnums span { font-size: 11px; color: var(--ash, #9a9a9a); line-height: 1.2; display: block; }
+  .ach { display: flex; flex-wrap: wrap; gap: 6px 2px; overflow-y: auto; scrollbar-width: none; min-height: 0; flex: 1; align-content: flex-start; }
+  .ach::-webkit-scrollbar { display: none; }
+  @media (min-width: 900px) { .ach { -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); padding-bottom: 14px; } }
+  .ac { width: 74px; background: none; border: 0; padding: 2px 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
+  .ac .ai { display: block; font-size: 34px; line-height: 1.15; margin-bottom: 2px; transition: transform .25s; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .ac:hover .ai { transform: translateY(-3px) scale(1.12) rotate(-6deg); }
+  .ac b { display: block; font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+  .ac.lock { cursor: default; opacity: .5; } .ac.lock .ai { filter: grayscale(1); }
+  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; } #stTop { overflow: hidden; } #stTop #stBody { position: absolute; inset: 20px 22px; } .stnums { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 16px; border-radius: 24px; } }
 </style>
 </head>
 <body>
@@ -474,11 +480,9 @@
     <div class="topacts"><a class="btn nbtn" href="notes.html" aria-label="Заметки"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Заметки</span></a><button class="btn main" id="addBtn" type="button">+ Добавить<span class="lg"> сериал</span></button></div>
   </div>
 
-  <div class="hero" id="hero"></div>
+  <div class="topgrid"><div class="hero" id="hero"></div><section id="stTop"><div id="stBody"></div></section></div>
 
   <div class="sub" id="subCard"></div>
-
-  <section id="stTop"><div id="stBody"></div></section>
 
   <section id="trSec" hidden>
     <div class="sechead"><h2>Ждут перевода <span class="trn" id="trN"></span></h2></div>
@@ -934,61 +938,36 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
-const GL = {
-  star: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
-  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
-  flower: '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="2.8"/><circle cx="17.5" cy="10.2" r="2.8"/><circle cx="15.4" cy="16.6" r="2.8"/><circle cx="8.6" cy="16.6" r="2.8"/><circle cx="6.5" cy="10.2" r="2.8"/>',
-  cat: '<path d="M5 10V4.5l4 2.8h6l4-2.8V10a7 7 0 0 1-14 0z"/><path d="M9.5 11.5h.01M14.5 11.5h.01M11 14.5l1 .8 1-.8"/>',
-  cloud: '<path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 11.2 3.4 3.4 0 0 1 17 18z"/>',
-  crown: '<path d="M4 18L3 8l5 4 4-7 4 7 5-4-1 10z"/>',
-  key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/>',
-  gem: '<path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4L7 10l5 11 5-11-2-6"/>',
-  cherry: '<circle cx="8" cy="17" r="3.5"/><circle cx="16.5" cy="16" r="3.5"/><path d="M8 13.5C9 9 12 6 15.5 4M16.5 12.5C16 9 15.5 6 15.5 4"/>',
-  bolt: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
-  bow: '<path d="M12 12L5 7v10zM12 12l7-5v10z"/><circle cx="12" cy="12" r="1.6"/>',
-  book: '<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>',
-  rocket: '<path d="M12 2c3 2 5 6 5 10l-2 3H9l-2-3c0-4 2-8 5-10z"/><path d="M9 15l-3 4 4-1M15 15l3 4-4-1"/><circle cx="12" cy="9" r="1.6"/>',
-  sparkle: '<path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>',
-  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',
-  flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4 0-6 1-9z"/>',
-  butterfly: '<path d="M12 12C8 4 3 6 4 11s5 6 8 1zM12 12c4-8 9-6 8-1s-5 6-8 1z"/><path d="M12 8v9"/>',
-  cake: '<path d="M4 20h16v-6H4zM6 14v-3.5h12V14M12 10.5V7"/><path d="M12 7c-1-1 0-3.2 0-3.2s1 2.2 0 3.2z"/>',
-  cup: '<path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 9h2a2 2 0 0 1 0 4h-2M8 3v2.2M12 3v2.2"/>',
-  paw: '<circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11.5c-3 0-5 3-4 5.5 1 2 2.6 1.6 4 1.6s3 .4 4-1.6c1-2.5-1-5.5-4-5.5z"/>',
-  note: '<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>'
-};
 const ACH = [
-  ['Первый лучик', 'За первую переведённую серию', 'sun', (m) => m.total >= 1],
-  ['Десять звёздочек', 'За 10 переведённых серий', 'star', (m) => m.total >= 10],
-  ['Цветочная поляна', 'За 25 переведённых серий', 'flower', (m) => m.total >= 25],
-  ['Лунная соната', 'За 50 переведённых серий', 'moon', (m) => m.total >= 50],
-  ['Мурчащий архив', 'За 100 переведённых серий', 'cat', (m) => m.total >= 100],
-  ['Королева субтитров', 'За 150 переведённых серий', 'crown', (m) => m.total >= 150],
-  ['Вечная история', 'За 250 переведённых серий', 'book', (m) => m.total >= 250],
-  ['Тёплый чай', 'Переводила 3 дня подряд', 'cup', (m) => m.streak >= 3],
-  ['Огонёк', 'Переводила 7 дней подряд', 'flame', (m) => m.streak >= 7],
-  ['Неугасимая', 'Переводила 14 дней подряд', 'sparkle', (m) => m.streak >= 14],
-  ['Космонавтка', 'Переводила 30 дней подряд', 'rocket', (m) => m.streak >= 30],
-  ['Шустрая пчёлка', '3 серии за один день', 'bolt', (m) => m.bestDay >= 3],
-  ['Фея скорости', '5 серий за один день', 'butterfly', (m) => m.bestDay >= 5],
-  ['Уютная неделя', '5 серий за 7 дней', 'heart', (m) => m.w >= 5],
-  ['Неделя-праздник', '10 серий за 7 дней', 'cake', (m) => m.w >= 10],
-  ['Вишнёвый месяц', '10 серий за 30 дней', 'cherry', (m) => m.m >= 10],
-  ['Золотой месяц', '25 серий за 30 дней', 'gem', (m) => m.m >= 25],
-  ['Финальный бантик', 'Закончила перевод сериала', 'bow', (m) => m.closed >= 1],
-  ['Хранительница историй', 'Закончила перевод 3 сериалов', 'key', (m) => m.closed >= 3],
-  ['Минутка в минутку', 'Перевела серию в день её выхода', 'clock', (m) => m.onDay >= 1],
-  ['Всегда вовремя', '5 серий в день выхода', 'clock', (m) => m.onDay >= 5],
-  ['Вперёд паровоза', 'Перевела серию до её выхода', 'rocket', (m) => m.early >= 1],
-  ['Заглядываю в завтра', '5 серий переведено до выхода', 'cloud', (m) => m.early >= 5],
-  ['Чистое небо', 'Очередь «Ждут перевода» пуста', 'cloud', (m) => m.total > 0 && m.queue === 0],
-  ['Выходные с чаем', '3 серии, отмеченные в выходные', 'cup', (m) => m.weekend >= 3],
-  ['На полпути', 'Половина сериала переведена', 'moon', (m) => m.half >= 1],
-  ['Три мира', 'Перевела серии в 3 разных сериалах', 'paw', (m) => m.touched >= 3],
-  ['Мастерица на все руки', 'Перевела серии в 6 разных сериалах', 'butterfly', (m) => m.touched >= 6],
-  ['Мелодия субтитров', '20 дней, когда ты что-то переводила', 'note', (m) => m.activeDays >= 20]
+  ['Первый лучик', 'За первую переведённую серию', '🌞', (m) => m.total >= 1],
+  ['Десять звёздочек', 'За 10 переведённых серий', '⭐', (m) => m.total >= 10],
+  ['Цветочная поляна', 'За 25 переведённых серий', '🌸', (m) => m.total >= 25],
+  ['Лунная соната', 'За 50 переведённых серий', '🌙', (m) => m.total >= 50],
+  ['Мурчащий архив', 'За 100 переведённых серий', '🐱', (m) => m.total >= 100],
+  ['Королева субтитров', 'За 150 переведённых серий', '👑', (m) => m.total >= 150],
+  ['Вечная история', 'За 250 переведённых серий', '📚', (m) => m.total >= 250],
+  ['Тёплый чай', 'Переводила 3 дня подряд', '🍵', (m) => m.streak >= 3],
+  ['Огонёк', 'Переводила 7 дней подряд', '🔥', (m) => m.streak >= 7],
+  ['Неугасимая', 'Переводила 14 дней подряд', '✨', (m) => m.streak >= 14],
+  ['Космонавтка', 'Переводила 30 дней подряд', '🚀', (m) => m.streak >= 30],
+  ['Шустрая пчёлка', '3 серии за один день', '🐝', (m) => m.bestDay >= 3],
+  ['Фея скорости', '5 серий за один день', '🦋', (m) => m.bestDay >= 5],
+  ['Уютная неделя', '5 серий за 7 дней', '💖', (m) => m.w >= 5],
+  ['Неделя-праздник', '10 серий за 7 дней', '🎂', (m) => m.w >= 10],
+  ['Вишнёвый месяц', '10 серий за 30 дней', '🍒', (m) => m.m >= 10],
+  ['Золотой месяц', '25 серий за 30 дней', '💎', (m) => m.m >= 25],
+  ['Финальный бантик', 'Закончила перевод сериала', '🎀', (m) => m.closed >= 1],
+  ['Хранительница историй', 'Закончила перевод 3 сериалов', '🗝️', (m) => m.closed >= 3],
+  ['Минутка в минутку', 'Перевела серию в день её выхода', '⏰', (m) => m.onDay >= 1],
+  ['Всегда вовремя', '5 серий в день выхода', '⏱️', (m) => m.onDay >= 5],
+  ['Вперёд паровоза', 'Перевела серию до её выхода', '🚂', (m) => m.early >= 1],
+  ['Заглядываю в завтра', '5 серий переведено до выхода', '🔮', (m) => m.early >= 5],
+  ['Чистое небо', 'Очередь «Ждут перевода» пуста', '☁️', (m) => m.total > 0 && m.queue === 0],
+  ['Выходные с чаем', '3 серии, отмеченные в выходные', '🧋', (m) => m.weekend >= 3],
+  ['На полпути', 'Половина сериала переведена', '🌗', (m) => m.half >= 1],
+  ['Три мира', 'Перевела серии в 3 разных сериалах', '🐾', (m) => m.touched >= 3],
+  ['Мастерица на все руки', 'Перевела серии в 6 разных сериалах', '🎨', (m) => m.touched >= 6],
+  ['Мелодия субтитров', '20 дней, когда ты что-то переводила', '🎵', (m) => m.activeDays >= 20]
 ];
 function renderStats() {
   const days = {}, per = [];
@@ -1002,9 +981,8 @@ function renderStats() {
   m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
   m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
   const got = ACH.filter(a => a[3](m)), left = ACH.length - got.length;
-  const svg = (g) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GL[g]}</svg>`;
   $('stBody').innerHTML = `<div class="stnums"><div><b>${m.w}</b><span>серий за 7 дней</span></div><div><b>${m.m}</b><span>серий за 30 дней</span></div><div><b>${m.total}</b><span>серий всего</span></div><div><b>${m.streak}</b><span>дней подряд</span></div></div>
-  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${svg(a[2])}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></span><b>ещё ${left}</b></div>` : ''}</div>`;
+  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${a[2]}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai">❔</span><b>ещё ${left}</b></div>` : ''}</div>`;
 }
 $('stBody').addEventListener('click', (e) => { const a = e.target.closest('.ac[data-tip]'); if (a) toast(`${a.querySelector('b').textContent}: ${a.dataset.tip}`, 'ok', 3500); });
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }

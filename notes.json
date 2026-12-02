@@ -22,7 +22,7 @@
       "kind": "gen",
       "title": "Сохранить субтитры из буфера",
       "desc": "",
-      "body": "mkdir -p \"$HOME/Desktop/LUMERA/{{series}}/Субтитры\" && pbpaste > \"$HOME/Desktop/LUMERA/{{series}}/Субтитры/{{lang=En|Thai|Ch|Tw|Kr|Jp}}_Sub_{{name}}.vtt\""
+      "body": "mkdir -p \"$HOME/Desktop/LUMERA/{{series}}/Субтитры\" && pbpaste > \"$HOME/Desktop/LUMERA/{{series}}/Субтитры/{{lang=En|Thai|Ch_Simp|Ch_Trad|Tw|Kr|Jp}}_Sub_{{name}}.vtt\""
     },
     {
       "id": "seed1",

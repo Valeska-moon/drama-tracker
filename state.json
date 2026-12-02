@@ -17,7 +17,8 @@
     "gun-shot-2026|2|английские субтитры": "2026-11-29T15:40:58.678Z",
     "the-last-lock-of-love-2026|5|английские субтитры": "2026-11-30T15:32:24.590Z",
     "teach-me-touch-me-2026|8|английские субтитры": "2026-12-01T15:43:14.611Z",
-    "my-secret-boyfriends-2026|4|английские субтитры": "2026-12-01T15:43:14.611Z"
+    "my-secret-boyfriends-2026|4|английские субтитры": "2026-12-01T15:43:14.611Z",
+    "double-shuffle-2026|3|английские субтитры": "2026-12-02T13:56:15.642Z"
   },
   "started": true,
   "shows": {
@@ -44,11 +45,10 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
-      "next": {
-        "8": "Dec. 02, 2026"
-      }
+      "next": {}
     },
     "smwqoisuc": {
       "sub": [],
@@ -70,11 +70,10 @@
       "sub": [
         1,
         2,
-        3
+        3,
+        4
       ],
-      "next": {
-        "4": "Dec. 02, 2026"
-      }
+      "next": {}
     },
     "smwqp3byh": {
       "sub": [
@@ -154,15 +153,15 @@
     "smwz52wsi": "CN"
   },
   "links": {
-    "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
+    "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me-2026/",
     "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love-2026/",
-    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends/",
+    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends-2026/",
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
-    "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",
+    "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle-2026/",
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"
   },

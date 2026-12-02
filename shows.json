@@ -272,6 +272,7 @@
       "ruTitle": "Влюблённый глупец",
       "ruMain": true,
       "siteName": "",
+      "kissName": "Fool in Love (Uncut ver.)",
       "startDate": "2026-10-08",
       "time": "16:00",
       "totalEpisodes": 20,
@@ -283,13 +284,13 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
+      "cover": "covers/smwxclp5r.jpg",
+      "coverV": 1795685196447,
       "translated": [
         14,
         15,
         16
       ],
-      "cover": "covers/smwxclp5r.jpg",
-      "coverV": 1795685196447,
       "tlog": {
         "16": "2026-11-29"
       },

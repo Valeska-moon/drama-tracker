@@ -25,6 +25,14 @@
       "body": "mkdir -p \"$HOME/Desktop/LUMERA/{{series}}/Субтитры\" && pbpaste > \"$HOME/Desktop/LUMERA/{{series}}/Субтитры/{{lang=En|Thai|Ch_Simp|Ch_Trad|Tw|Kr|Jp}}_Sub_{{name}}.vtt\""
     },
     {
+      "id": "gen5",
+      "section": "Терминал",
+      "kind": "gen",
+      "title": "Скачать видео с kisskh ( m3u8 )",
+      "desc": "",
+      "body": "TOOLS=\"$HOME/Documents/Codex/2026-11-19/referenced-chatgpt-conversation-this-is-an/work/video-tools\"\nFF=\"$TOOLS/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0\"\nURL='{{url}}'\nNAME='{{name}}'\nSITE='{{site=https://kisskh.do|без заголовков}}'\nHEIGHT={{height=720|1080|480|360}}\nDIR=\"$HOME/Desktop/LUMERA/{{series}}/Видео\"\n\nHDR=()\nif [ \"$SITE\" != \"без заголовков\" ]; then\n  HDR=(--add-header \"Origin: $SITE\" --add-header \"Referer: $SITE/\")\nfi\n\nmkdir -p \"$DIR\" && SSL_CERT_FILE=\"$(\"$TOOLS/bin/python\" -m certifi)\" \\\n\"$TOOLS/bin/yt-dlp\" --ignore-config \\\n  --ffmpeg-location \"$FF\" \\\n  -f \"bv[height=$HEIGHT]+ba/b[height=$HEIGHT]/best\" \\\n  --merge-output-format mkv --no-overwrites --concurrent-fragments 8 \\\n  \"${HDR[@]}\" \\\n  -P \"$DIR\" -o \"${NAME}.%(ext)s\" \\\n  -- \"$URL\" && echo \"Готово: $DIR/${NAME}.mkv\""
+    },
+    {
       "id": "seed1",
       "section": "Терминал",
       "kind": "code",
@@ -44,14 +52,6 @@
           "desc": "проверить"
         }
       ]
-    },
-    {
-      "id": "gen5",
-      "section": "Терминал",
-      "kind": "gen",
-      "title": "Скачать видео с kisskh ( m3u8 )",
-      "desc": "",
-      "body": "TOOLS=\"$HOME/Documents/Codex/2026-11-19/referenced-chatgpt-conversation-this-is-an/work/video-tools\"\nFF=\"$TOOLS/lib/python3.14/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0\"\nURL='{{url}}'\nNAME='{{name}}'\nSITE='{{site=https://kisskh.do|без заголовков}}'\nHEIGHT={{height=720|1080|480|360}}\nDIR=\"$HOME/Desktop/LUMERA/{{series}}/Видео\"\n\nHDR=()\nif [ \"$SITE\" != \"без заголовков\" ]; then\n  HDR=(--add-header \"Origin: $SITE\" --add-header \"Referer: $SITE/\")\nfi\n\nmkdir -p \"$DIR\" && SSL_CERT_FILE=\"$(\"$TOOLS/bin/python\" -m certifi)\" \\\n\"$TOOLS/bin/yt-dlp\" --ignore-config \\\n  --ffmpeg-location \"$FF\" \\\n  -f \"bv[height=$HEIGHT]+ba/b[height=$HEIGHT]/best\" \\\n  --merge-output-format mkv --no-overwrites --concurrent-fragments 8 \\\n  \"${HDR[@]}\" \\\n  -P \"$DIR\" -o \"${NAME}.%(ext)s\" \\\n  -- \"$URL\" && echo \"Готово: $DIR/${NAME}.mkv\""
     },
     {
       "id": "seed3",

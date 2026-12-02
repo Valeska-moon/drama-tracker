@@ -18,7 +18,8 @@
     "the-last-lock-of-love-2026|5|английские субтитры": "2026-11-30T15:32:24.590Z",
     "teach-me-touch-me-2026|8|английские субтитры": "2026-12-01T15:43:14.611Z",
     "my-secret-boyfriends-2026|4|английские субтитры": "2026-12-01T15:43:14.611Z",
-    "double-shuffle-2026|3|английские субтитры": "2026-12-02T13:56:15.642Z"
+    "double-shuffle-2026|3|английские субтитры": "2026-12-02T13:56:15.642Z",
+    "its-just-business-2026|5|английские субтитры": "2026-12-02T14:22:59.279Z"
   },
   "started": true,
   "shows": {
@@ -157,7 +158,7 @@
     "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love-2026/",
     "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends-2026/",
-    "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
+    "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business-2026/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
@@ -165,5 +166,83 @@
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"
   },
-  "down": false
+  "down": false,
+  "kiss": {
+    "smwqoeznv": {
+      "kid": 13942,
+      "title": "Teach Me, Touch Me (2026)",
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "smwqoisuc": {
+      "kid": null
+    },
+    "smwqonc4m": {
+      "kid": 14167,
+      "title": "Gunshot (2026)",
+      "sub": [
+        1,
+        2
+      ]
+    },
+    "smwqopgtl": {
+      "kid": 14101,
+      "title": "The Last Lock of Love (2026)",
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "smwqorxej": {
+      "kid": 14125,
+      "title": "My Secret Boyfriends (2026)",
+      "sub": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "smwqp3byh": {
+      "kid": null
+    },
+    "smwqp6vy0": {
+      "kid": 13312,
+      "title": "The Grim Lover (2026)",
+      "sub": [
+        1
+      ]
+    },
+    "smwqp9ciq": {
+      "kid": 14181,
+      "title": "The Scent of Karma (2026)",
+      "sub": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "smwwf2ibc": {
+      "kid": null
+    },
+    "smwxclp5r": {
+      "kid": null
+    },
+    "smwz52wsi": {
+      "kid": null
+    }
+  }
 }

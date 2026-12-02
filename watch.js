@@ -11,6 +11,7 @@ const TOKEN = process.env.TELEGRAM_TOKEN, CHAT = process.env.TELEGRAM_CHAT_ID;
 // «Ao to Midori (2026)» -> «ao-to-midori»
 const slug = (s) => String(s || '').toLowerCase().replace(/[’‘`'"]/g, '').replace(/\(\d{4}\)/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
+const range = (a) => { const out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(j > i ? `${a[i]}–${a[j]}` : `${a[i]}`); i = j; } return out.join(', '); };
 const h = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // raw=true: текст уже размечен (<b>, <a>), динамические части экранированы через h()
 async function tg(text, raw = false) {
@@ -129,6 +130,60 @@ async function checkMkv(tracked, state) {
   for (const m of msgs) await tg(m);
 }
 
+// ---------- третий сайт: KissKH ----------
+// Открытый список сериалов: у каждой серии есть число sub — сколько субтитров к ней загружено. sub > 0 значит, что субтитры уже есть.
+const KISS = process.env.KISS_URL || 'https://kisskh.do';
+async function kissGet(p) {
+  const r = await fetch(KISS + p, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; drama-tracker)', accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error('код ' + r.status);
+  return r.json();
+}
+async function kissFind(sl, title) {
+  const q = encodeURIComponent(String(title).replace(/\(\d{4}\)/g, ' ').replace(/\s+/g, ' ').trim());
+  const list = await kissGet(`/api/DramaList/Search?q=${q}&type=0`);
+  const hit = (Array.isArray(list) ? list : []).filter(d => matches(slug(d.title), sl));
+  hit.sort((a, b) => (/\(20\d\d\)/.test(b.title) ? 1 : 0) - (/\(20\d\d\)/.test(a.title) ? 1 : 0) || b.id - a.id); // свежий сериал важнее старого одноимённого
+  return hit[0] || null;
+}
+async function checkKiss(tracked, state) {
+  state.kiss = state.kiss || {};
+  const msgs = [], foundNow = [], missingNow = [], created = [];
+  let problem = '';
+  for (const t of tracked.filter(t => t.slug)) {
+    const rec = state.kiss[t.s.id];
+    try {
+      let kid = rec && rec.kid, title = rec && rec.title;
+      if (!kid) {
+        const f = await kissFind(t.slug, t.s.siteName || t.s.title);
+        if (!f) { if (!rec) { state.kiss[t.s.id] = { kid: null }; created.push(t.s.id); missingNow.push(t); } continue; }
+        kid = f.id; title = f.title;
+      }
+      const d = await kissGet(`/api/DramaList/Drama/${kid}?isq=false`);
+      const eps = Array.isArray(d.episodes) ? d.episodes : [];
+      const sub = eps.filter(e => e.sub > 0).map(e => Math.round(e.number)).sort((a, b) => a - b);
+      const link = `${KISS}/Drama/${encodeURIComponent(String(title).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))}?id=${kid}`;
+      if (!rec) { state.kiss[t.s.id] = { kid, title, sub }; created.push(t.s.id); foundNow.push({ t, sub, link }); continue; }
+      if (!rec.kid) { state.kiss[t.s.id] = { kid, title, sub }; msgs.push(`🆕 <b>${h(t.s.title)}</b> появился на KissKH${sub.length ? `, субтитры: серии ${range(sub)}` : ''}\n<a href="${h(link)}">Открыть</a>`); continue; }
+      for (const n of sub) if (!(rec.sub || []).includes(n)) msgs.push(`⚡ <b>Серия ${n}</b> · ${h(t.s.title)}\nНа KissKH появились субтитры\n<a href="${h(link)}">Открыть на KissKH</a>`);
+      rec.sub = [...new Set([...(rec.sub || []), ...sub])].sort((a, b) => a - b);
+    } catch (e) { problem = e.message; break; }
+  }
+  if (problem) {
+    console.log('KissKH:', problem);
+    created.forEach(id => delete state.kiss[id]);
+    if (!state.kissDown) { await tg(`KissKH сейчас недоступен для слежки: ${problem}. Напишу, когда заработает.`); state.kissDown = true; }
+    return;
+  }
+  if (state.kissDown) { await tg('KissKH снова доступен.'); state.kissDown = false; }
+  if (foundNow.length || missingNow.length) {
+    let m = '<b>KissKH, слежка включена</b>';
+    if (foundNow.length) m += `\n\nНашла сериалы:\n${foundNow.map(x => `• ${h(x.t.s.title)} — ${x.sub.length ? `субтитры есть: серии ${range(x.sub)}` : 'субтитров пока нет'}`).join('\n')}`;
+    if (missingNow.length) m += `\n\nПока нет на KissKH (напишу, когда появятся):\n${missingNow.map(t => '• ' + h(t.s.title)).join('\n')}`;
+    await tg(m, true);
+  }
+  for (const m of msgs) await tg(m, true);
+}
+
 const COUNTRY = { thai: 'Таиланд', korean: 'Корея', chinese: 'Китай', japanese: 'Япония', taiwanese: 'Тайвань', 'hong kong': 'Гонконг' };
 const CCODE = { 'Таиланд': 'TH', 'Корея': 'KR', 'Китай': 'CN', 'Япония': 'JP', 'Тайвань': 'TW', 'Гонконг': 'HK' };
 // Страница сериала: серии с плашкой SUB уже вышли с английскими субтитрами, с плашкой NEXT только анонсированы (видео ещё нет).
@@ -170,6 +225,7 @@ async function main() {
     console.log('Проблема:', problem);
     if (!state.down) { await tg(`Слежка за MyAsianTV не работает: ${problem}. Напишу, когда заработает.`); state.down = true; }
     await checkMkv(tracked, state).catch(e => console.log('MKVDrama, ошибка:', e.message));
+    await checkKiss(tracked, state).catch(e => console.log('KissKH, ошибка:', e.message));
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); return;
   }
   if (state.down) { await tg('MyAsianTV снова доступен, слежка работает.'); state.down = false; }
@@ -219,7 +275,7 @@ async function main() {
   const MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'], MONRU = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const dateRu = (d) => { const m = String(d).match(/^([A-Za-z]{3})\.? (\d{1,2}), (\d{4})$/), i = m ? MON.indexOf(m[1].toLowerCase()) : -1; return i >= 0 ? `${+m[2]} ${MONRU[i]} ${m[3]}` : (d || 'дата не указана'); };
   const baseline = tracked.filter(t => t.slug && ((info[t.s.id].on && !state.eps[t.s.id]) || !(t.s.id in state.shows)));
-  const range = (a) => { const out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(j > i ? `${a[i]}–${a[j]}` : `${a[i]}`); i = j; } return out.join(', '); };
+  const _unused = (a) => { const out = []; for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; out.push(j > i ? `${a[i]}–${a[j]}` : `${a[i]}`); i = j; } return out.join(', '); };
   if (baseline.length) {
     const blocks = baseline.map(t => {
       const i = info[t.s.id], head = `<b>${h(t.s.title)}</b>${i.country ? ` · ${h(i.country)}` : ''}`;
@@ -251,6 +307,7 @@ async function main() {
     state.shows[t.s.id] = i.on;
   }
   if (process.env.CHECK_MKV) await checkMkv(tracked, state).catch(e => console.log('MKVDrama, ошибка:', e.message));
+  await checkKiss(tracked, state).catch(e => console.log('KissKH, ошибка:', e.message));
   const now = new Date().toISOString();
   for (const e of mine) state.seen[`${e.name}|${e.n}|${e.kind}`] = state.seen[`${e.name}|${e.n}|${e.kind}`] || now;
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));

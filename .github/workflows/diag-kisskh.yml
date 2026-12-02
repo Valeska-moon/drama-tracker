@@ -4,11 +4,9 @@ jobs:
   d:
     runs-on: ubuntu-latest
     steps:
-      - name: Посмотреть сайт
+      - name: Посмотреть API
         run: |
           UA='Mozilla/5.0 (compatible; drama-tracker)'
-          for u in "https://kisskh.do/" "https://kisskh.do/api/DramaList/List?page=1&type=0&sub=0&country=0&status=0&order=2&pageSize=5" "https://kisskh.do/api/DramaList/Search?q=gun%20shot&type=0"; do
-            echo "=== $u"
-            curl -sS -m 25 -A "$UA" -D - -o /tmp/b "$u" | head -15
-            echo "--- размер: $(wc -c </tmp/b)"; head -c 600 /tmp/b; echo
-          done
+          g(){ curl -sS -m 25 -A "$UA" "$1"; echo; }
+          echo "== поиск"; g "https://kisskh.do/api/DramaList/Search?q=gun%20shot&type=0" | head -c 700
+          echo "== сериал"; g "https://kisskh.do/api/DramaList/Drama/14187?isq=false" | head -c 1500

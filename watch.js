@@ -151,19 +151,20 @@ async function checkKiss(tracked, state) {
   let problem = '';
   for (const t of tracked.filter(t => t.slug)) {
     const rec = state.kiss[t.s.id];
+    if (rec && (rec.q || '') !== (t.s.kissName || '')) { rec.q = t.s.kissName || ''; rec.kid = null; } // название поменяли — ищем заново
     try {
       let kid = rec && rec.kid, title = rec && rec.title;
       if (!kid) {
-        const f = await kissFind(t.slug, t.s.siteName || t.s.title);
-        if (!f) { if (!rec) { state.kiss[t.s.id] = { kid: null }; created.push(t.s.id); missingNow.push(t); } continue; }
+        const f = await kissFind(slug(t.s.kissName) || t.slug, t.s.kissName || t.s.siteName || t.s.title);
+        if (!f) { if (!rec) { state.kiss[t.s.id] = { kid: null, q: t.s.kissName || '' }; created.push(t.s.id); missingNow.push(t); } continue; }
         kid = f.id; title = f.title;
       }
       const d = await kissGet(`/api/DramaList/Drama/${kid}?isq=false`);
       const eps = Array.isArray(d.episodes) ? d.episodes : [];
       const sub = eps.filter(e => e.sub > 0).map(e => Math.round(e.number)).sort((a, b) => a - b);
       const link = `${KISS}/Drama/${encodeURIComponent(String(title).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, ''))}?id=${kid}`;
-      if (!rec) { state.kiss[t.s.id] = { kid, title, sub }; created.push(t.s.id); foundNow.push({ t, sub, link }); continue; }
-      if (!rec.kid) { state.kiss[t.s.id] = { kid, title, sub }; msgs.push(`🆕 <b>${h(t.s.title)}</b> появился на KissKH${sub.length ? `, субтитры: серии ${range(sub)}` : ''}\n<a href="${h(link)}">Открыть</a>`); continue; }
+      if (!rec) { state.kiss[t.s.id] = { kid, title, sub, q: t.s.kissName || '' }; created.push(t.s.id); foundNow.push({ t, sub, link }); continue; }
+      if (!rec.kid) { state.kiss[t.s.id] = { kid, title, sub, q: t.s.kissName || '' }; msgs.push(`🆕 <b>${h(t.s.title)}</b> появился на KissKH${sub.length ? `, субтитры: серии ${range(sub)}` : ''}\n<a href="${h(link)}">Открыть</a>`); continue; }
       for (const n of sub) if (!(rec.sub || []).includes(n)) msgs.push(`⚡ <b>Серия ${n}</b> · ${h(t.s.title)}\nНа KissKH появились субтитры\n<a href="${h(link)}">Открыть на KissKH</a>`);
       rec.sub = [...new Set([...(rec.sub || []), ...sub])].sort((a, b) => a - b);
     } catch (e) { problem = e.message; break; }

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261201-0355">
+<meta name="build" content="20261202-1730">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -574,6 +574,9 @@
       <label>Название на MyAsianTV, если отличается</label>
       <input type="text" id="site" placeholder="Например: Ao to Midori">
       <p class="hint">По нему бот ищет серии. Если основное название русское, впишите английское.</p>
+      <label>Название на KissKH, если отличается</label>
+      <input type="text" id="kissName" placeholder="Например: Gun Shot">
+      <p class="hint">По нему бот ищет сериал на KissKH. Если пусто, берётся название выше.</p>
       <label>Ссылка на MKVDrama</label>
       <input type="url" id="mkvUrl" placeholder="https://mkvdrama.net/..." inputmode="url" autocomplete="off">
       <label>Ссылка на MyAsianTV</label>
@@ -1048,7 +1051,7 @@ function readForm() {
   });
   return {
     id: editing || 's' + Date.now().toString(36),
-    country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(),
+    country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(), kissName: $('kissName').value.trim(),
     startDate: $('start').value, time: $('time').value || '20:00', totalEpisodes: +$('total').value || 0,
     weekdays: [...document.querySelectorAll('#days input:checked')].map(i => +i.value),
     premiereBatch: +$('batch').value || 1, perDay: +$('perday').value || 1,
@@ -1168,7 +1171,7 @@ $('lq').addEventListener('input', (ev) => { lq = ev.target.value; renderList(); 
 $('lf').addEventListener('click', (ev) => { const b = ev.target.closest('[data-f]'); if (b) { lf = b.dataset.f; renderList(); } });
 function startEdit(id) {
   const s = shows.find(x => x.id === id); resetForm(); editing = id;
-  $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || '';
+  $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || ''; $('kissName').value = s.kissName || '';
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
   $('batch').value = s.premiereBatch || 1; $('perday').value = s.perDay || 1;
   document.querySelectorAll('#days input').forEach(i => i.checked = (s.weekdays || []).includes(+i.value));

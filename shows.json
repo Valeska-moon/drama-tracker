@@ -367,11 +367,10 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [
-        1
-      ],
+      "translated": [],
       "cover": "covers/smx7rzco8.jpg",
-      "coverV": 1796315689448
+      "coverV": 1796315689448,
+      "tlog": {}
     }
   ]
 }

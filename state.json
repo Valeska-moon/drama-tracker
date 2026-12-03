@@ -19,7 +19,8 @@
     "teach-me-touch-me-2026|8|английские субтитры": "2026-12-01T15:43:14.611Z",
     "my-secret-boyfriends-2026|4|английские субтитры": "2026-12-01T15:43:14.611Z",
     "double-shuffle-2026|3|английские субтитры": "2026-12-02T13:56:15.642Z",
-    "its-just-business-2026|5|английские субтитры": "2026-12-02T14:22:59.279Z"
+    "its-just-business-2026|5|английские субтитры": "2026-12-02T14:22:59.279Z",
+    "fool-in-love-2026|17|английские субтитры": "2026-12-03T13:23:02.076Z"
   },
   "started": true,
   "shows": {
@@ -134,11 +135,10 @@
         13,
         14,
         15,
-        16
+        16,
+        17
       ],
-      "next": {
-        "17": "Nov. 29, 2026"
-      }
+      "next": {}
     },
     "smwz52wsi": {
       "sub": [],
@@ -167,7 +167,7 @@
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle-2026/",
-    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
+    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"
   },
   "down": false,

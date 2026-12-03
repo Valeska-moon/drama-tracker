@@ -346,6 +346,32 @@
       "translated": [],
       "cover": "covers/smwz52wsi.jpg",
       "coverV": 1795793494915
+    },
+    {
+      "id": "smx7rzco8",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Reversed Lovers",
+      "ruTitle": "Перевёрнутая карта",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-11-25",
+      "time": "14:00",
+      "totalEpisodes": 10,
+      "weekdays": [
+        3
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1
+      ],
+      "cover": "covers/smx7rzco8.jpg",
+      "coverV": 1796315689448
     }
   ]
 }

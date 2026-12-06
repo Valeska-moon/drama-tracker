@@ -25,6 +25,17 @@ async function tg(text, raw = false) {
   if (!r.ok) console.log('Telegram error', r.status, await r.text());
 }
 
+// Сбои сайтов: пишем только если сайт не работает больше суток подряд. Короткие сбои на пару часов не показываем.
+const DOWN_HOURS = 24;
+async function siteDown(state, key, text) {
+  const since = typeof state[key] === 'string' ? state[key] : (state[key] = new Date().toISOString());
+  if (Date.now() - Date.parse(since) >= DOWN_HOURS * 3600e3 && !state[key + 'Told']) { await tg(text); state[key + 'Told'] = true; }
+}
+async function siteUp(state, key, text) {
+  if (state[key + 'Told']) await tg(text);
+  state[key] = false; state[key + 'Told'] = false;
+}
+
 // Достаёт со страницы все ссылки на серии вида /ep/название-год-episode-5-english-subbed/
 function parseEpisodes(html) {
   const out = new Map();
@@ -117,10 +128,10 @@ async function checkMkv(tracked, state) {
   if (problem) {
     console.log('MKVDrama:', problem);
     created.forEach(id => delete state.mkv[id]); // не запоминаем половину списка: сообщение отправим целиком, когда сайт заработает
-    if (!state.mkvDown) { await tg(`MKVDrama сейчас недоступен для слежки: ${problem}. Напишу, когда заработает.`); state.mkvDown = true; }
+    await siteDown(state, 'mkvDown', `MKVDrama не работает для слежки уже больше суток: ${problem}. Напишу, когда заработает.`);
     return;
   }
-  if (state.mkvDown) { await tg('MKVDrama снова доступен.'); state.mkvDown = false; }
+  await siteUp(state, 'mkvDown', 'MKVDrama снова доступен.');
   if (foundNow.length || missingNow.length) {
     let m = 'MKVDrama, слежка включена.';
     if (foundNow.length) m += `\n\nНашла страницы:\n${foundNow.map(x => `• ${x.t.s.title}${x.max ? ` (сейчас серии до ${x.max})` : ' (номер серии не распознала)'}`).join('\n')}`;
@@ -172,10 +183,10 @@ async function checkKiss(tracked, state) {
   if (problem) {
     console.log('KissKH:', problem);
     created.forEach(id => delete state.kiss[id]);
-    if (!state.kissDown) { await tg(`KissKH сейчас недоступен для слежки: ${problem}. Напишу, когда заработает.`); state.kissDown = true; }
+    await siteDown(state, 'kissDown', `KissKH не работает для слежки уже больше суток: ${problem}. Напишу, когда заработает.`);
     return;
   }
-  if (state.kissDown) { await tg('KissKH снова доступен.'); state.kissDown = false; }
+  await siteUp(state, 'kissDown', 'KissKH снова доступен.');
   if (foundNow.length || missingNow.length) {
     let m = '<b>KissKH, слежка включена</b>';
     if (foundNow.length) m += `\n\nНашла сериалы:\n${foundNow.map(x => `• ${h(x.t.s.title)} — ${x.sub.length ? `субтитры есть: серии ${range(x.sub)}` : 'субтитров пока нет'}`).join('\n')}`;
@@ -224,12 +235,12 @@ async function main() {
 
   if (problem) {
     console.log('Проблема:', problem);
-    if (!state.down) { await tg(`Слежка за MyAsianTV не работает: ${problem}. Напишу, когда заработает.`); state.down = true; }
+    await siteDown(state, 'down', `Слежка за MyAsianTV не работает уже больше суток: ${problem}. Напишу, когда заработает.`);
     await checkMkv(tracked, state).catch(e => console.log('MKVDrama, ошибка:', e.message));
     await checkKiss(tracked, state).catch(e => console.log('KissKH, ошибка:', e.message));
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); return;
   }
-  if (state.down) { await tg('MyAsianTV снова доступен, слежка работает.'); state.down = false; }
+  await siteUp(state, 'down', 'MyAsianTV снова доступен, слежка работает.');
 
   const mine = eps.filter(e => tracked.some(t => matches(e.name, t.slug)));
   const fresh = mine.filter(e => !state.seen[`${e.name}|${e.n}|${e.kind}`]);

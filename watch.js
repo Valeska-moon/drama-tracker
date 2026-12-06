@@ -128,10 +128,10 @@ async function checkMkv(tracked, state) {
   if (problem) {
     console.log('MKVDrama:', problem);
     created.forEach(id => delete state.mkv[id]); // не запоминаем половину списка: сообщение отправим целиком, когда сайт заработает
-    await siteDown(state, 'mkvDown', `MKVDrama не работает для слежки уже больше суток: ${problem}. Напишу, когда заработает.`);
+    if (!state.mkvDown) { await tg(`MKVDrama сейчас недоступен для слежки: ${problem}. Напишу, когда заработает.`); state.mkvDown = true; }
     return;
   }
-  await siteUp(state, 'mkvDown', 'MKVDrama снова доступен.');
+  if (state.mkvDown) { await tg('MKVDrama снова доступен.'); state.mkvDown = false; }
   if (foundNow.length || missingNow.length) {
     let m = 'MKVDrama, слежка включена.';
     if (foundNow.length) m += `\n\nНашла страницы:\n${foundNow.map(x => `• ${x.t.s.title}${x.max ? ` (сейчас серии до ${x.max})` : ' (номер серии не распознала)'}`).join('\n')}`;
@@ -235,12 +235,12 @@ async function main() {
 
   if (problem) {
     console.log('Проблема:', problem);
-    await siteDown(state, 'down', `Слежка за MyAsianTV не работает уже больше суток: ${problem}. Напишу, когда заработает.`);
+    if (!state.down) { await tg(`Слежка за MyAsianTV не работает: ${problem}. Напишу, когда заработает.`); state.down = true; }
     await checkMkv(tracked, state).catch(e => console.log('MKVDrama, ошибка:', e.message));
     await checkKiss(tracked, state).catch(e => console.log('KissKH, ошибка:', e.message));
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); return;
   }
-  await siteUp(state, 'down', 'MyAsianTV снова доступен, слежка работает.');
+  if (state.down) { await tg('MyAsianTV снова доступен, слежка работает.'); state.down = false; }
 
   const mine = eps.filter(e => tracked.some(t => matches(e.name, t.slug)));
   const fresh = mine.filter(e => !state.seen[`${e.name}|${e.n}|${e.kind}`]);

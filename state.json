@@ -41,7 +41,8 @@
     "smwwf2ibc": true,
     "smwxclp5r": true,
     "smwz52wsi": true,
-    "smxd66vbr": false
+    "smxd66vbr": false,
+    "smxdhe0ws": false
   },
   "mkv": {},
   "mkvDown": true,
@@ -304,6 +305,10 @@
       "kid": null
     },
     "smxd66vbr": {
+      "kid": null,
+      "q": ""
+    },
+    "smxdhe0ws": {
       "kid": null,
       "q": ""
     }

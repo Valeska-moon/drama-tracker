@@ -399,13 +399,13 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
+      "cover": "covers/smxdhe0ws.jpg",
+      "coverV": 1796660723268,
       "translated": [
         1,
         2,
         3
-      ],
-      "cover": "covers/smxdhe0ws.jpg",
-      "coverV": 1796660695324
+      ]
     }
   ]
 }

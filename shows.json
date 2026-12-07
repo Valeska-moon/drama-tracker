@@ -380,6 +380,32 @@
       "translated": [],
       "cover": "covers/smxd66vbr.jpg",
       "coverV": 1796641885719
+    },
+    {
+      "id": "smxdhe0ws",
+      "country": "TH",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Project Alpha New Clan",
+      "ruTitle": "Проект Альфа: Новый клан",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-11-18",
+      "time": "16:00",
+      "totalEpisodes": 11,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1,
+        2,
+        3
+      ],
+      "cover": "covers/smxdhe0ws.jpg",
+      "coverV": 1796660695324
     }
   ]
 }

@@ -357,6 +357,28 @@
       "translated": [],
       "cover": "covers/smwz52wsi.jpg",
       "coverV": 1795793494915
+    },
+    {
+      "id": "smxd66vbr",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Hate Me Love Me",
+      "ruTitle": "Ненавидь меня, люби меня",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-10",
+      "time": "16:00",
+      "totalEpisodes": 16,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [],
+      "cover": "covers/smxd66vbr.jpg",
+      "coverV": 1796641885719
     }
   ]
 }

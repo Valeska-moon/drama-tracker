@@ -408,6 +408,28 @@
         2,
         3
       ]
+    },
+    {
+      "id": "smxfv8k18",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/hook-your-heart-fhyon8m2",
+      "matvUrl": "",
+      "title": "Hook Your Heart",
+      "ruTitle": "Битва за сердце",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-08",
+      "time": "16:00",
+      "totalEpisodes": 8,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [],
+      "cover": "covers/smxfv8k18.jpg",
+      "coverV": 1796804887149
     }
   ]
 }

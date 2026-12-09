@@ -46,7 +46,7 @@
     "smwwf2ibc": true,
     "smwxclp5r": true,
     "smwz52wsi": true,
-    "smxd66vbr": false,
+    "smxd66vbr": true,
     "smxdhe0ws": false,
     "smxfv8k18": true
   },
@@ -174,6 +174,13 @@
         1
       ],
       "next": {}
+    },
+    "smxd66vbr": {
+      "sub": [],
+      "next": {
+        "1": "Dec. 09, 2026",
+        "2": "Dec. 09, 2026"
+      }
     }
   },
   "countries": {
@@ -187,7 +194,8 @@
     "smwqonc4m": "TH",
     "smwxclp5r": "TH",
     "smwz52wsi": "CN",
-    "smxfv8k18": "TH"
+    "smxfv8k18": "TH",
+    "smxd66vbr": "CN"
   },
   "links": {
     "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me-2026/",
@@ -201,7 +209,8 @@
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle-2026/",
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
-    "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart-2026/"
+    "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart-2026/",
+    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me/"
   },
   "down": false,
   "kiss": {

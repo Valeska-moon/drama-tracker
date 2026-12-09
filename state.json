@@ -30,7 +30,8 @@
     "my-secret-boyfriends-2026|5|английские субтитры": "2026-12-08T16:20:48.867Z",
     "teach-me-touch-me-2026|9|английские субтитры": "2026-12-08T16:34:27.834Z",
     "hook-your-heart-2026|1|английские субтитры": "2026-12-09T08:29:15.380Z",
-    "double-shuffle-2026|4|английские субтитры": "2026-12-09T13:24:45.290Z"
+    "double-shuffle-2026|4|английские субтитры": "2026-12-09T13:24:45.290Z",
+    "fool-in-love-2026|19|английские субтитры": "2026-12-09T15:12:39.476Z"
   },
   "started": true,
   "shows": {
@@ -195,7 +196,7 @@
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle-2026/",
-    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
+    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
     "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart-2026/"
   },
@@ -341,6 +342,6 @@
       "q": ""
     }
   },
-  "kissDown": false,
+  "kissDown": "2026-12-09T15:12:39.475Z",
   "kissDownTold": false
 }

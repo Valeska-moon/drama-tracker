@@ -28,7 +28,8 @@
     "gun-shot-2026|3|английские субтитры": "2026-12-06T16:27:32.375Z",
     "the-last-lock-of-love-2026|6|английские субтитры": "2026-12-07T16:05:19.248Z",
     "my-secret-boyfriends-2026|5|английские субтитры": "2026-12-08T16:20:48.867Z",
-    "teach-me-touch-me-2026|9|английские субтитры": "2026-12-08T16:34:27.834Z"
+    "teach-me-touch-me-2026|9|английские субтитры": "2026-12-08T16:34:27.834Z",
+    "hook-your-heart-2026|1|английские субтитры": "2026-12-09T08:29:15.380Z"
   },
   "started": true,
   "shows": {
@@ -44,7 +45,8 @@
     "smwxclp5r": true,
     "smwz52wsi": true,
     "smxd66vbr": false,
-    "smxdhe0ws": false
+    "smxdhe0ws": false,
+    "smxfv8k18": true
   },
   "mkv": {},
   "mkvDown": true,
@@ -163,6 +165,12 @@
     "smwz52wsi": {
       "sub": [],
       "next": {}
+    },
+    "smxfv8k18": {
+      "sub": [
+        1
+      ],
+      "next": {}
     }
   },
   "countries": {
@@ -175,7 +183,8 @@
     "smwqp6vy0": "TH",
     "smwqonc4m": "TH",
     "smwxclp5r": "TH",
-    "smwz52wsi": "CN"
+    "smwz52wsi": "CN",
+    "smxfv8k18": "TH"
   },
   "links": {
     "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
@@ -188,7 +197,8 @@
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
     "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle/",
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
-    "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/"
+    "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
+    "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart-2026/"
   },
   "down": false,
   "kiss": {
@@ -318,6 +328,14 @@
     },
     "smxdhe0ws": {
       "kid": null,
+      "q": ""
+    },
+    "smxfv8k18": {
+      "kid": 14198,
+      "title": "Hook Your Heart (2026)",
+      "sub": [
+        1
+      ],
       "q": ""
     }
   },

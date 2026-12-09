@@ -431,9 +431,14 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [],
+      "translated": [
+        1
+      ],
       "cover": "covers/smxfv8k18.jpg",
-      "coverV": 1796804887149
+      "coverV": 1796804887149,
+      "tlog": {
+        "1": "2026-12-09"
+      }
     }
   ]
 }

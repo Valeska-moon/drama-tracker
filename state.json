@@ -32,7 +32,8 @@
     "hook-your-heart-2026|1|английские субтитры": "2026-12-09T08:29:15.380Z",
     "double-shuffle-2026|4|английские субтитры": "2026-12-09T13:24:45.290Z",
     "fool-in-love-2026|19|английские субтитры": "2026-12-09T15:12:39.476Z",
-    "its-just-business-2026|6|английские субтитры": "2026-12-09T18:08:37.084Z"
+    "its-just-business-2026|6|английские субтитры": "2026-12-09T18:08:37.084Z",
+    "hate-me-love-me-2026|2|английские субтитры": "2026-12-10T12:30:34.734Z"
   },
   "started": true,
   "shows": {
@@ -178,11 +179,11 @@
       "next": {}
     },
     "smxd66vbr": {
-      "sub": [],
-      "next": {
-        "1": "Dec. 09, 2026",
-        "2": "Dec. 09, 2026"
-      }
+      "sub": [
+        1,
+        2
+      ],
+      "next": {}
     }
   },
   "countries": {
@@ -212,7 +213,7 @@
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
     "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart/",
-    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me/"
+    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me-2026/"
   },
   "down": false,
   "kiss": {
@@ -341,7 +342,13 @@
       "kid": null
     },
     "smxd66vbr": {
-      "kid": null,
+      "kid": 14204,
+      "title": "Hate Me Love Me (2026)",
+      "sub": [
+        1,
+        2,
+        3
+      ],
       "q": ""
     },
     "smxdhe0ws": {

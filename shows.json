@@ -466,7 +466,7 @@
     },
     {
       "id": "smxhnoh24",
-      "country": "",
+      "country": "KR",
       "mkvUrl": "",
       "matvUrl": "",
       "title": "Twisted Tie (Uncensored)",
@@ -482,9 +482,9 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [],
       "cover": "covers/smxhnoh24.jpg",
-      "coverV": 1796913125212
+      "coverV": 1796913125212,
+      "translated": []
     }
   ]
 }

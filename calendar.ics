@@ -2164,4 +2164,74 @@ DESCRIPTION:Через час: Битва за сердце\, серия 8
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:smxhnoh24-ep1@drama-tracker
+DTSTAMP:20261210T090000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T180000Z
+SUMMARY:Перекрученный галстук (без цензуры) 
+ — серия 1/5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Перекрученный галстук (
+ без цензуры)\, серия 1
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:smxhnoh24-ep2@drama-tracker
+DTSTAMP:20261210T090000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T180000Z
+SUMMARY:Перекрученный галстук (без цензуры) 
+ — серия 2/5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Перекрученный галстук (
+ без цензуры)\, серия 2
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:smxhnoh24-ep3@drama-tracker
+DTSTAMP:20261210T090000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T180000Z
+SUMMARY:Перекрученный галстук (без цензуры) 
+ — серия 3/5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Перекрученный галстук (
+ без цензуры)\, серия 3
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:smxhnoh24-ep4@drama-tracker
+DTSTAMP:20261210T090000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T180000Z
+SUMMARY:Перекрученный галстук (без цензуры) 
+ — серия 4/5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Перекрученный галстук (
+ без цензуры)\, серия 4
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:smxhnoh24-ep5@drama-tracker
+DTSTAMP:20261210T090000Z
+DTSTART:20261210T170000Z
+DTEND:20261210T180000Z
+SUMMARY:Перекрученный галстук (без цензуры) 
+ — серия 5/5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Перекрученный галстук (
+ без цензуры)\, серия 5
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

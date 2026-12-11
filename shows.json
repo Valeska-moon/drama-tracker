@@ -380,7 +380,7 @@
     {
       "id": "smxd66vbr",
       "country": "",
-      "mkvUrl": "",
+      "mkvUrl": "https://mkvdrama.net/hyhgn7ywb",
       "matvUrl": "",
       "title": "Hate Me Love Me",
       "ruTitle": "Ненавидь меня, люби меня",
@@ -395,9 +395,9 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [],
       "cover": "covers/smxd66vbr.jpg",
-      "coverV": 1796641885719
+      "coverV": 1796641885719,
+      "translated": []
     },
     {
       "id": "smxdhe0ws",
@@ -484,7 +484,20 @@
       "overrides": {},
       "cover": "covers/smxhnoh24.jpg",
       "coverV": 1796913125212,
-      "translated": []
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tlog": {
+        "1": "2026-12-11",
+        "2": "2026-12-11",
+        "3": "2026-12-11",
+        "4": "2026-12-11",
+        "5": "2026-12-11"
+      }
     }
   ]
 }

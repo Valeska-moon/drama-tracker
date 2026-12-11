@@ -397,7 +397,16 @@
       "overrides": {},
       "cover": "covers/smxd66vbr.jpg",
       "coverV": 1796641885719,
-      "translated": []
+      "translated": [
+        1,
+        2,
+        3
+      ],
+      "tlog": {
+        "1": "2026-12-11",
+        "2": "2026-12-11",
+        "3": "2026-12-11"
+      }
     },
     {
       "id": "smxdhe0ws",

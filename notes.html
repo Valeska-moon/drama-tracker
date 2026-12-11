@@ -245,6 +245,7 @@
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
+<script src="lib.js?v=episode-release"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -358,13 +359,16 @@ function genVars(tpl) { const out = [], seen = {}; String(tpl).replace(/\{\{\s*(
 const pad2 = (n) => String(n).padStart(2, '0');
 const showName = (s) => s.ruMain && s.ruTitle ? s.ruTitle : s.title;
 function genSt(n) {
-  if (!gState[n.id]) { const sid = ls.get('gs_' + n.id) || (shows[0] && shows[0].id) || ''; gState[n.id] = { series: sid, ep: 0, v: {} }; }
-  const st = gState[n.id], sh = shows.find(x => x.id === st.series) || shows[0];
+  if (!gState[n.id]) gState[n.id] = { series: ls.get('gs_' + n.id) || '', ep: 0, v: {} };
+  const st = gState[n.id];
+  const sh = activeShows.find(x => x.id === st.series) || activeShows[0];
+  const sid = sh?.id || '';
+  if (st.series !== sid) { st.series = sid; st.ep = 0; }
   if (!st.ep && sh) st.ep = Math.max(0, ...(sh.translated || [0])) + 1;
   if (!st.ep) st.ep = 1; return st;
 }
 function genValues(n) {
-  const st = genSt(n), sh = shows.find(x => x.id === st.series) || shows[0], v = {};
+  const st = genSt(n), sh = activeShows.find(x => x.id === st.series), v = {};
   genVars(n.body).forEach(({ k, d }) => {
     if (k === 'name' && sh) v[k] = sh.title.replace(/[’'`]/g, '').replace(/[^A-Za-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + '.E' + pad2(st.ep);
     else if (k === 'series' && sh) v[k] = sh.title.replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -376,7 +380,7 @@ function genValues(n) {
 function genOut(n) { const v = genValues(n); let miss = []; const text = String(n.body).replace(/\{\{\s*([^}=\s]+)\s*(?:=([^}]*))?\}\}/g, (m, k) => { if (v[k]) return v[k]; miss.push(GLBL[k] || k); return '{{' + k + '}}'; }); return { text, miss: [...new Set(miss)] }; }
 function genHtml(n, editBtn) {
   const st = genSt(n), ks = genVars(n.body), auto = ks.some(x => ['name', 'title', 'series'].includes(x.k)), o = genOut(n);
-  const fields = (auto ? `<div class="gf"><label>Сериал</label><select data-gsel="${n.id}">${shows.map(s => `<option value="${esc(s.id)}" ${s.id === st.series ? 'selected' : ''}>${esc(showName(s))}</option>`).join('')}</select></div><div class="gf sm"><label>Серия</label><input type="number" min="1" inputmode="numeric" data-gep="${n.id}" value="${st.ep}"></div>` : '')
+  const fields = (auto ? `<div class="gf"><label>Сериал</label><select data-gsel="${n.id}">${activeShows.map(s => `<option value="${esc(s.id)}" ${s.id === st.series ? 'selected' : ''}>${esc(showName(s))}</option>`).join('')}</select></div><div class="gf sm"><label>Серия</label><input type="number" min="1" inputmode="numeric" data-gep="${n.id}" value="${st.ep}"></div>` : '')
     + ks.filter(x => !['name', 'title', 'series'].includes(x.k)).map(x => x.d.includes('|') ? `<div class="gf sm"><label>${esc(GLBL[x.k] || x.k)}</label><select data-gopt="${n.id}|${esc(x.k)}">${x.d.split('|').map(o => `<option ${o.trim() === (st.v[x.k] ?? x.d.split('|')[0]).trim() ? 'selected' : ''}>${esc(o.trim())}</option>`).join('')}</select></div>` : `<div class="gf"><label>${esc(GLBL[x.k] || x.k)}</label><input type="text" data-gin="${n.id}|${esc(x.k)}" value="${esc(st.v[x.k] ?? x.d)}" placeholder="${esc(GLBL[x.k] || x.k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');
   return `<article class="note wide gen" data-id="${n.id}"><div class="nh"><h3>${hl(n.title)}</h3><div class="nact">${ordMode && !words().length ? `<button type="button" class="ib sm" data-mv="${n.id}|-1">←</button><button type="button" class="ib sm" data-mv="${n.id}|1">→</button>` : ''}${editBtn}</div></div>
     <div class="gfields">${fields}</div>
@@ -388,6 +392,10 @@ const openCast = new Set(), CCUT = 2;
 function capSplit(t) { const i = t.indexOf('\n\n'); return i < 0 ? [t, ''] : [t.slice(0, i), t.slice(i + 2)]; }
 const skey = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
 function showOf(n) { const k = skey(n.title), b = skey(n.body); return shows.find(s => k && (k === skey(s.ruTitle) || k === skey(s.title))) || shows.find(s => s.title && b.includes(skey(s.title) + '20')); }
+const noteVisible = (n) => {
+  const show = showOf(n);
+  return !show || !finishedShows.has(show.id);
+};
 const covHtml = (n) => { const s = showOf(n); return s && s.cover ? `<span class="ncv" style="background-image:url('${esc(s.cover)}?v=${esc(s.coverV || '')}')"></span>` : ''; };
 const capSec = () => { const c = notes.find(n => n.kind === 'text' && isCap(n)); return c ? c.section : (notes.find(n => /подпис/i.test(n.section)) || {}).section || 'Подписи'; };
 function isCap(n) { return /\|\s*Русские субтитры/.test((n.body || '').split('\n')[0]) && (n.body || '').includes('\n\n'); }
@@ -406,13 +414,14 @@ function noteHtml(n0) {
 }
 function render() {
   const secs = sections(), ws = words(), searching = ws.length > 0;
+  const visibleNotes = notes.filter(noteVisible);
   if (!secs.includes(sec)) sec = secs[0] || '';
   $('chips').classList.toggle('srch', searching);
   const IC = { ord: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4.5 7.5M8 4l3.5 3.5M16 20V4M16 20l-3.5-3.5M16 20l3.5-3.5"/></svg>', plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>', search: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>', sec: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6" rx="2"/><rect x="3.5" y="14" width="17" height="6" rx="2"/></svg>' };
   const has = !searching && sec;
-  $('chips').innerHTML = `<div class="crow"><div class="cs" id="cs">${secs.map((s, i) => `${ordMode && sec === s && !searching && i > 0 ? '<button type="button" class="ib sm" data-smv="-1" title="Раздел левее">‹</button>' : ''}<button class="chip ${sec === s ? 'on' : ''}" data-sec="${esc(s)}">${esc(s)}<b>${notes.filter(n => n.section === s).length}</b></button>${ordMode && sec === s && !searching && i < secs.length - 1 ? '<button type="button" class="ib sm" data-smv="1" title="Раздел правее">›</button>' : ''}`).join('')}</div><div class="ca">${has ? `<button type="button" class="ib ${ordMode ? 'on' : ''}" id="secOrd" aria-label="Порядок" title="Менять порядок">${IC.ord}</button><button type="button" class="ib" id="secEdit" aria-label="Переименовать раздел" title="Переименовать раздел «${esc(sec)}»">${ICON_EDIT}</button>` : ''}<button type="button" class="ib" id="qBtn" aria-label="Поиск" title="Поиск">${IC.search}</button></div></div>${has ? `<div class="shead"><span>${esc(sec)}</span><button type="button" class="ib" id="secAdd" aria-label="Новая заметка" title="Добавить заметку в раздел «${esc(sec)}»">${IC.plus}</button></div>` : ''}`;
+  $('chips').innerHTML = `<div class="crow"><div class="cs" id="cs">${secs.map((s, i) => `${ordMode && sec === s && !searching && i > 0 ? '<button type="button" class="ib sm" data-smv="-1" title="Раздел левее">‹</button>' : ''}<button class="chip ${sec === s ? 'on' : ''}" data-sec="${esc(s)}">${esc(s)}<b>${visibleNotes.filter(n => n.section === s).length}</b></button>${ordMode && sec === s && !searching && i < secs.length - 1 ? '<button type="button" class="ib sm" data-smv="1" title="Раздел правее">›</button>' : ''}`).join('')}</div><div class="ca">${has ? `<button type="button" class="ib ${ordMode ? 'on' : ''}" id="secOrd" aria-label="Порядок" title="Менять порядок">${IC.ord}</button><button type="button" class="ib" id="secEdit" aria-label="Переименовать раздел" title="Переименовать раздел «${esc(sec)}»">${ICON_EDIT}</button>` : ''}<button type="button" class="ib" id="qBtn" aria-label="Поиск" title="Поиск">${IC.search}</button></div></div>${has ? `<div class="shead"><span>${esc(sec)}</span><button type="button" class="ib" id="secAdd" aria-label="Новая заметка" title="Добавить заметку в раздел «${esc(sec)}»">${IC.plus}</button></div>` : ''}`;
   const act = $('cs').querySelector('.chip.on'); if (act) act.scrollIntoView({ block: 'nearest', inline: 'center' });
-  const base = searching ? notes : notes.filter(n => n.section === sec);
+  const base = searching ? visibleNotes : visibleNotes.filter(n => n.section === sec);
   const list = base.map(filterNote).filter(Boolean);
   if (!list.length) { $('grid').innerHTML = `<div class="empty">${notes.length ? (searching ? 'Ничего не найдено.' : 'В этом разделе пока пусто.') : 'Заметок пока нет. Нажмите «+ Заметка».'}</div>`; return; }
   let html = '', seg = [], kind = '';
@@ -426,7 +435,7 @@ function render() {
 }
 matchMedia('(min-width: 861px)').addEventListener('change', render);
 $('grid').addEventListener('input', (e) => { const t = e.target; if (t.dataset.gep) { gState[t.dataset.gep].ep = Math.max(1, +t.value || 1); genRefresh(t.dataset.gep); } else if (t.dataset.gin) { const [id, k] = t.dataset.gin.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); } });
-$('grid').addEventListener('change', (e) => { const t = e.target; if (t.dataset.gopt) { const [id, k] = t.dataset.gopt.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); return; } if (t.dataset.gsel) { const st = gState[t.dataset.gsel]; st.series = t.value; ls.set('gs_' + t.dataset.gsel, t.value); const sh = shows.find(x => x.id === t.value); st.ep = sh ? Math.max(0, ...(sh.translated || [0])) + 1 : 1; render(); } });
+$('grid').addEventListener('change', (e) => { const t = e.target; if (t.dataset.gopt) { const [id, k] = t.dataset.gopt.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); return; } if (t.dataset.gsel) { const st = gState[t.dataset.gsel]; st.series = t.value; ls.set('gs_' + t.dataset.gsel, t.value); const sh = activeShows.find(x => x.id === t.value); st.ep = sh ? Math.max(0, ...(sh.translated || [0])) + 1 : 1; render(); } });
 $('q').addEventListener('input', (e) => { q = e.target.value; render(); });
 
 $('chips').addEventListener('click', (e) => {
@@ -439,7 +448,7 @@ $('grid').addEventListener('click', (e) => {
   if (gc) { const n = notes.find(x => x.id === gc.dataset.gcopy), o = genOut(n); if (o.miss.length) { toast('Заполни: ' + o.miss.join(', '), 'bad', 2500); return; } copy(o.text); return; }
   const mvN = e.target.closest('[data-mv]'), mvB = e.target.closest('[data-bmv]'), mvG = e.target.closest('[data-gmv]');
   const swap = (a, i, d) => { const j = i + d; if (j < 0 || j >= a.length) return false; [a[i], a[j]] = [a[j], a[i]]; return true; };
-  if (mvN) { const [id, d] = mvN.dataset.mv.split('|'), ids = notes.filter(x => x.section === sec).map(x => x.id), k = ids.indexOf(id), j = k + +d; if (j >= 0 && j < ids.length) { const A = notes.findIndex(x => x.id === id), B = notes.findIndex(x => x.id === ids[j]); [notes[A], notes[B]] = [notes[B], notes[A]]; scheduleSave(); render(); const el = document.querySelector(`[data-id="${id}"], [data-tile="${id}"]`); if (el) el.classList.add('flash'); } return; }
+  if (mvN) { const [id, d] = mvN.dataset.mv.split('|'), ids = notes.filter(x => x.section === sec && noteVisible(x)).map(x => x.id), k = ids.indexOf(id), j = k + +d; if (j >= 0 && j < ids.length) { const A = notes.findIndex(x => x.id === id), B = notes.findIndex(x => x.id === ids[j]); [notes[A], notes[B]] = [notes[B], notes[A]]; scheduleSave(); render(); const el = document.querySelector(`[data-id="${id}"], [data-tile="${id}"]`); if (el) el.classList.add('flash'); } return; }
   if (mvB) { const [id, i, d] = mvB.dataset.bmv.split('|'); if (swap(notes.find(x => x.id === id).blocks, +i, +d)) { scheduleSave(); render(); } return; }
   if (mvG) { const [id, i, d] = mvG.dataset.gmv.split('|'); if (swap(notes.find(x => x.id === id).groups, +i, +d)) { scheduleSave(); render(); } return; }
   const cl = e.target.closest('pre.clamp'); if (cl) { cl.classList.toggle('open'); return; }
@@ -470,7 +479,7 @@ function secOptions(selected) {
 }
 $('nSec').onchange = () => { const nw = $('nSec').value === '__new'; $('nSecNew').hidden = !nw; if (nw) $('nSecNew').focus(); };
 function applyKind() {
-  { const k0 = $('nKind').value; if (k0 === 'cast') { $('nTitle').setAttribute('list', 'nTitleList'); $('nTitleList').innerHTML = [...new Set(shows.flatMap(x => [x.ruTitle, showName(x), x.title]).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join(''); } else $('nTitle').removeAttribute('list'); }
+  { const k0 = $('nKind').value; if (k0 === 'cast') { $('nTitle').setAttribute('list', 'nTitleList'); $('nTitleList').innerHTML = [...new Set(activeShows.flatMap(x => [x.ruTitle, showName(x), x.title]).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join(''); } else $('nTitle').removeAttribute('list'); }
   const k = $('nKind').value; $('bodyBox').hidden = k !== 'text' && k !== 'gen'; $('bodyLbl').textContent = k === 'gen' ? 'Шаблон команды' : 'Текст'; $('bodyHint').hidden = k !== 'gen'; $('codeBox').hidden = k !== 'code'; $('pairBox').hidden = k !== 'pairs' && k !== 'cast';
   if (k === 'code' && !$('blkRows').children.length) $('blkRows').appendChild(blkRow());
   if ((k === 'pairs' || k === 'cast') && !$('grpRows').children.length) $('grpRows').appendChild(grpRow());
@@ -504,7 +513,12 @@ $('f').addEventListener('submit', (e) => {
 // ---------- подпись к видео ----------
 const ADJ = { TH: 'тайский', JP: 'японская', CN: 'китайская', KR: 'корейская', TW: 'тайваньская', HK: 'гонконгская' };
 const typeText = (c) => c === 'TH' ? 'тайский лакорн / дорама' : `${ADJ[c]} дорама / лакорн`;
-let shows = [], autoC = {};
+let shows = [], activeShows = [], finishedShows = new Set(), autoC = {};
+function hasFinished(show, now) {
+  const episodes = DramaLib.generateEpisodes(show);
+  return episodes.length > 0 && episodes.length === Number(show.totalEpisodes) &&
+    episodes.every(ep => DramaLib.episodeReleaseMs(show, ep) <= now);
+}
 $('gType').innerHTML = Object.keys(ADJ).map(k => `<option value="${k}">${typeText(k)}</option>`).join('');
 (async () => {
   // Pages обновляется с задержкой 1–3 мин: только что добавленный сериал виден только в самом репозитории, поэтому читаем оттуда, если есть токен
@@ -514,13 +528,16 @@ $('gType').innerHTML = Object.keys(ADJ).map(k => `<option value="${k}">${typeTex
     const r = await fetch(f + '?' + Date.now()); return r.ok ? await r.json() : {};
   };
   try { shows = (await rawGet('shows.json')).shows || []; } catch {}
+  const now = Date.now();
+  finishedShows = new Set(shows.filter(s => hasFinished(s, now)).map(s => s.id));
+  activeShows = shows.filter(s => !finishedShows.has(s.id));
   try { autoC = (await rawGet('state.json')).countries || {}; } catch {}
   if (notes.length) render();
-  $('gShow').innerHTML = '<option value="">Выбери сериал</option>' + shows.map(s => `<option value="${esc(s.id)}">${esc(s.ruMain && s.ruTitle ? s.ruTitle : s.title)}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
+  $('gShow').innerHTML = '<option value="">Выбери сериал</option>' + activeShows.map(s => `<option value="${esc(s.id)}">${esc(s.ruMain && s.ruTitle ? s.ruTitle : s.title)}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
 })();
 $('gShow').onchange = () => {
   $('gMore').open = $('gShow').value === '__manual';
-  const s = shows.find(x => x.id === $('gShow').value); if (!s) return;
+  const s = activeShows.find(x => x.id === $('gShow').value); if (!s) return;
   $('gEp').value = Math.max(0, ...(s.translated || [0])) + 1;
   $('gRu').value = s.ruTitle || ''; $('gOrig').value = s.title; $('gYear').value = (s.startDate || '').slice(0, 4) || 2026;
   const c = s.country && s.country !== 'none' ? s.country : autoC[s.id]; if (c && ADJ[c]) $('gType').value = c; gLoadCustom(); gLastEp = $('gEp').value || '1'; prev();
@@ -542,7 +559,7 @@ $('gReset').onclick = () => { gCustom = null; gEdited = false; prev(); };
 const openGen = () => {
   const have = new Set(notes.filter(n => n.section === capSec()).map(n => n.title.toLowerCase().replace(/[^a-zа-яё0-9]+/g, '')));
   const nm = (s) => (s.ruTitle || s.title).toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
-  const fresh = shows.find(s => !have.has(nm(s))) || shows[0];
+  const fresh = activeShows.find(s => !have.has(nm(s))) || activeShows[0];
   if (fresh && !$('gShow').value) { $('gShow').value = fresh.id; $('gShow').onchange(); }
   $('gDesc').value = ''; gLoadCustom(); gLastEp = $('gEp').value || '1'; prev(); $('gdlg').showModal(); setTimeout(() => $('gDesc').focus(), 60);
 };

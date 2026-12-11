@@ -615,7 +615,7 @@
   </form>
 </dialog>
 
-<script src="lib.js"></script>
+<script src="lib.js?v=episode-release"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -665,12 +665,7 @@ const MON3 = ["янв","фев","мар","апр","мая","июн","июл","а
 const isMob = () => matchMedia('(max-width: 640px)').matches;
 let view = 'list', span = isMob() ? 'weeks' : 'month', calY, calM, calSel, calStart, agendaN = 3;
 
-// момент выхода серии (в мс, UTC)
-function epMs(show, e) {
-  const [y, m, d] = e.date.split('-').map(Number);
-  const [hh, mm] = (e.time || show.time || '20:00').split(':').map(Number);
-  return Date.UTC(y, m - 1, d, hh - TZ, mm);
-}
+const epMs = DramaLib.episodeReleaseMs;
 const minskNow = () => new Date(Date.now() + TZ * 3600e3);
 const todayStr = () => fmtDate(minskNow());
 function dayLabel(dateStr) {

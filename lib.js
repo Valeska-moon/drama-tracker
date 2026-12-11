@@ -48,6 +48,11 @@
     return eps;
   }
 
+  function episodeReleaseMs(show, episode) {
+    const [hours, minutes] = (episode.time || show.time || '20:00').split(':').map(Number);
+    return parseDate(episode.date).getTime() + ((hours - TZ_OFFSET_H) * 60 + minutes) * 60000;
+  }
+
   // --- .ics ---
   const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
@@ -121,7 +126,7 @@
     return L.map(fold).join('\r\n') + '\r\n';
   }
 
-  const api = { generateEpisodes, buildICS, fmtDate, parseDate };
+  const api = { generateEpisodes, episodeReleaseMs, buildICS, fmtDate, parseDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

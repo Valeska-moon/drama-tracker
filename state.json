@@ -350,7 +350,8 @@
         16,
         17,
         18,
-        19
+        19,
+        20
       ],
       "q": "Fool in Love (Uncut ver.)"
     },
@@ -392,6 +393,6 @@
       "q": ""
     }
   },
-  "kissDown": "2026-12-13T12:55:09.779Z",
+  "kissDown": false,
   "kissDownTold": false
 }

@@ -58,7 +58,8 @@
     "smxd66vbr": true,
     "smxdhe0ws": false,
     "smxfv8k18": true,
-    "smxhnoh24": false
+    "smxhnoh24": false,
+    "smxm910xh": true
   },
   "mkv": {},
   "mkvDown": true,
@@ -199,6 +200,12 @@
         4
       ],
       "next": {}
+    },
+    "smxm910xh": {
+      "sub": [],
+      "next": {
+        "1": "Nov. 24, 2026"
+      }
     }
   },
   "countries": {
@@ -213,7 +220,8 @@
     "smwxclp5r": "TH",
     "smwz52wsi": "CN",
     "smxfv8k18": "TH",
-    "smxd66vbr": "CN"
+    "smxd66vbr": "CN",
+    "smxm910xh": "KR"
   },
   "links": {
     "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
@@ -228,7 +236,8 @@
     "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love-2026/",
     "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
     "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart/",
-    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me/"
+    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me/",
+    "smxm910xh": "https://ww19.myasiantv.es/tv/reversed-lovers/"
   },
   "down": false,
   "kiss": {
@@ -394,8 +403,12 @@
         5
       ],
       "q": ""
+    },
+    "smxm910xh": {
+      "kid": null,
+      "q": ""
     }
   },
-  "kissDown": "2026-12-13T19:39:29.087Z",
+  "kissDown": false,
   "kissDownTold": false
 }

@@ -463,30 +463,26 @@
   @media (max-width: 640px) { .hero { padding: 20px 18px 22px !important; } .hero .orb { width: 62px; height: 62px; top: 14px; right: 14px; } .hero .htext::before { width: 72px; height: 54px; } }
   .topgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
   .topgrid .hero { margin-bottom: 0; }
-  #stTop { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
-  #stBody { display: grid; gap: 14px; }
-  .sthead { margin: 0; font-size: 15px; line-height: 1.35; }
+  #stTop { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
+  #stBody { display: grid; align-content: center; gap: 9px; height: 100%; }
   .stnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .stnums div { min-width: 0; padding: 10px 12px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
-  .stnums b { display: block; font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.15; color: var(--pink); overflow-wrap: anywhere; }
-  .stnums span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
-  .stgoal { display: grid; gap: 7px; margin: 0; font-size: 12px; line-height: 1.45; }
-  .stgoal progress { width: 100%; height: 6px; accent-color: var(--pink); }
-  .ach { padding-top: 12px; border-top: 1px solid var(--line); }
-  .ach h3 { margin: 0 0 9px; font-size: 14px; }
-  .achlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .ac { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; padding: 7px 8px; border-radius: 12px; background: rgba(255,255,255,.04); }
-  .ac .ai { width: 32px; height: 32px; }
-  .ac svg { width: 100%; height: 100%; display: block; }
-  .ac-label { min-width: 0; overflow-wrap: anywhere; }
-  .ac b, .ac small { display: block; line-height: 1.35; }
-  .ac b { font-size: 12px; }
-  .ac small { margin-top: 2px; font-size: 11px; }
-  .ach details { margin-top: 8px; }
-  .ach summary { padding: 6px 0; color: var(--pink); font-size: 12px; cursor: pointer; }
-  .ach p { margin: 0; font-size: 12px; line-height: 1.45; }
-  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(285px, 32%); } }
-  @media (max-width: 640px) { #stTop { padding: 14px; border-radius: 22px; } }
+  .stnums div { min-width: 0; padding: 6px 9px; border-radius: 12px; background: rgba(255,255,255,.05); }
+  .stnums b { display: block; font-family: var(--display); font-size: 23px; line-height: 1.15; color: var(--pink); overflow-wrap: anywhere; }
+  .stnums span { display: block; font-size: 11px; line-height: 1.35; }
+  .stgoal, .ach-empty { margin: 0; font-size: 11px; line-height: 1.35; }
+  .achlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .achlist li { min-width: 0; }
+  .ac { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .ac:hover, .ac[aria-expanded="true"] { border-color: var(--pink); background: rgba(255,138,196,.08); }
+  .ac img { width: min(100%, 55px); aspect-ratio: 1; object-fit: cover; object-position: center 27%; border-radius: 10px; background: var(--glass); }
+  .ac img[src$="gemini-fourth.jpg"] { object-position: center; }
+  .ac span { font-size: 10px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+  .ach-note { margin: 4px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(255,138,196,.10); font-size: 11px; line-height: 1.4; }
+  .ach-note a { color: var(--pink); white-space: nowrap; }
+  .ach summary { padding: 4px 0 0; color: var(--pink); font-size: 11px; cursor: pointer; }
+  .ach details .achlist { max-height: 186px; overflow-y: auto; margin-top: 5px; }
+  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(295px, 36%); } }
+  @media (max-width: 350px) { .achlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -953,85 +949,57 @@ function initTiles() {
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
 // Милые значки: заливка пастельным цветом, тёмный контур, мордочка с румянцем
-const KPAL = { pink: '#ff9ccd', lilac: '#c9b1ff', peach: '#ffc9a3', butter: '#ffe08a', mint: '#a8efd0', sky: '#a9d6ff', red: '#ff7a93', cream: '#fff1d6' };
-const INK = '#3a1a2e';
-const face = (x, y, m = 'smile') => {
-  const eyes = m === 'sleep' ? `<path d="M${x - 4.6} ${y}q1.3 1.4 2.6 0M${x + 2} ${y}q1.3 1.4 2.6 0" stroke="${INK}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
-    : m === 'cool' ? `<path d="M${x - 6} ${y - 1.6}h12v2.8a1.6 1.6 0 0 1-1.6 1.6h-2.6a1.6 1.6 0 0 1-1.6-1.6h-1.2a1.6 1.6 0 0 1-1.6 1.6h-.2a1.6 1.6 0 0 1-1.6-1.6z" fill="${INK}"/>`
-    : m === 'wow' ? `<circle cx="${x - 3.3}" cy="${y}" r="1.5" fill="${INK}"/><circle cx="${x + 3.3}" cy="${y}" r="1.5" fill="${INK}"/>`
-    : `<circle cx="${x - 3.3}" cy="${y}" r="1.2" fill="${INK}"/><circle cx="${x + 3.3}" cy="${y}" r="1.2" fill="${INK}"/>`;
-  const mouth = m === 'wow' ? `<ellipse cx="${x}" cy="${y + 3.2}" rx="1.1" ry="1.4" fill="${INK}"/>` : m === 'cool' ? `<path d="M${x - 1.8} ${y + 3.4}q1.8 1.2 3.6 0" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>` : `<path d="M${x - 1.4} ${y + 2.2}q1.4 1.4 2.8 0" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
-  return eyes + mouth + `<ellipse cx="${x - 5.8}" cy="${y + 2.6}" rx="1.9" ry="1.1" fill="#ff5d9c" opacity=".5"/><ellipse cx="${x + 5.8}" cy="${y + 2.6}" rx="1.9" ry="1.1" fill="#ff5d9c" opacity=".5"/>`;
-};
-const SH = {
-  star: (c, m) => `<path d="M16 3.5l3.6 7.6 8.3 1-6.1 5.8 1.6 8.3L16 21.9l-7.4 4.3 1.6-8.3L4.1 12.1l8.3-1z" fill="${c}"/>${face(16, 15.5, m)}`,
-  heart: (c, m) => `<path d="M16 27C7 20.5 4.5 15 4.5 11a6 6 0 0 1 11.5-2.4A6 6 0 0 1 27.5 11c0 4-2.5 9.5-11.5 16z" fill="${c}"/>${face(16, 14, m)}`,
-  moon: (c, m) => `<path d="M24 25A12.5 12.5 0 0 1 10.5 4.5a12.5 12.5 0 1 0 13.5 20.5z" fill="${c}"/>${face(12.6, 17, m || 'sleep')}`,
-  sun: (c, m) => `<g stroke="${INK}" stroke-width="1.3" stroke-linecap="round"><path d="M16 2.5v3M16 26.5v3M2.5 16h3M26.5 16h3M6.5 6.5l2 2M23.5 23.5l2 2M25.5 6.5l-2 2M8.5 23.5l-2 2"/></g><circle cx="16" cy="16" r="8.5" fill="${c}"/>${face(16, 15.5, m)}`,
-  flower: (c, m) => `<g fill="${c}">${[[16, 7.5], [24, 13.3], [21, 22.7], [11, 22.7], [8, 13.3]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5.4"/>`).join('')}</g><circle cx="16" cy="16" r="6.2" fill="${KPAL.butter}"/>${face(16, 15.5, m)}`,
-  cat: (c, m) => `<path d="M5.5 14.5V5l6 4.2h9L26.5 5v9.5c0 6.4-5 10.5-10.5 10.5S5.5 20.9 5.5 14.5z" fill="${c}"/><path d="M2.5 16.5l4 .8M2.8 20l3.8-1.2M29.5 16.5l-4 .8M29.2 20l-3.8-1.2" stroke="${INK}" stroke-width="1" stroke-linecap="round"/>${face(16, 16, m)}`,
-  cloud: (c, m) => `<path d="M9 25a5.8 5.8 0 0 1-.9-11.5A8.5 8.5 0 0 1 24.3 12.3 6.3 6.3 0 0 1 23 25z" fill="${c}"/>${face(16, 18.5, m)}`,
-  crown: (c, m) => `<path d="M4.5 26l-1.5-15 6.8 5.3L16 6l6.2 10.3L29 11l-1.5 15z" fill="${c}"/>${face(16, 20.5, m)}`,
-  key: (c, m) => `<path d="M17 17l10 10M23 23l3.2-3.2M26 26l2.6-2.6" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M17 17l10 10M23 23l3.2-3.2M26 26l2.6-2.6" stroke="${c}" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="11.5" cy="11.5" r="8" fill="${c}"/>${face(11.5, 11, m)}`,
-  gem: (c, m) => `<path d="M8.5 5h15l5 7L16 28 3.5 12z" fill="${c}"/><path d="M3.5 12h25M12 5L10 12l6 16 6-16-2-7" stroke="${INK}" stroke-width=".9" fill="none" opacity=".45"/>${face(16, 14.5, m)}`,
-  cherry: (c, m) => `<path d="M10 19.5C10.8 13 14 7.5 21 4.5M22.5 19C22 13 21.5 8 21 4.5" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M21 4.5c3-1.8 6-1 7.5 1-3 1.8-6 1.4-7.5-1z" fill="${KPAL.mint}"/><circle cx="9.5" cy="22" r="6.3" fill="${c}"/><circle cx="22.5" cy="21.5" r="6.3" fill="${c}"/>${face(9.5, 21.5, m)}${face(22.5, 21, m).replace(/<ellipse[^>]+>/g, '')}`,
-  bolt: (c, m) => `<path d="M19 2.5L6.5 18.5h8L12.5 29.5l13-17.5h-8.5z" fill="${c}"/>${face(16.3, 17, m)}`,
-  bow: (c, m) => `<path d="M16 16L3.5 8v16zM16 16l12.5-8v16z" fill="${c}"/><circle cx="16" cy="16" r="5.4" fill="${c}"/>${face(16, 15.5, m)}`,
-  book: (c, m) => `<path d="M7 5.5h16a2 2 0 0 1 2 2V26H9a2 2 0 0 1-2-2z" fill="${c}"/><path d="M7 24a2 2 0 0 1 2-2h16" stroke="${INK}" stroke-width="1.1" fill="none"/>${face(16, 13.5, m)}`,
-  rocket: (c, m) => `<path d="M11 21l-4.5 5.5 6-1.2M21 21l4.5 5.5-6-1.2" fill="${KPAL.red}"/><path d="M16 2.5c5.4 3.2 7.8 9 7.8 14.5l-3.4 5H11.6l-3.4-5C8.2 11.5 10.6 5.7 16 2.5z" fill="${c}"/>${face(16, 14.5, m)}`,
-  clock: (c, m) => `<circle cx="16" cy="16" r="12" fill="${c}"/><path d="M16 16V9.5M16 16l4.2 2.6" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" fill="none"/>${face(16, 21.5, m).replace(/<ellipse[^>]+>/g, '')}`,
-  flame: (c, m) => `<path d="M16 3c1.7 5.5 8.5 8 8.5 15.5a8.5 8.5 0 0 1-17 0c0-3.2 1.6-5.4 3.2-7 .3 2.7 1.5 4.1 2.9 4.3C13.7 11.5 13.8 7 16 3z" fill="${c}"/>${face(16, 20.5, m)}`,
-  cup: (c, m) => `<path d="M22 12h2.6a3.4 3.4 0 0 1 0 6.8H22" stroke="${INK}" stroke-width="1.4" fill="none"/><path d="M6 10h16v8a7.5 7.5 0 0 1-7.5 7.5h-1A7.5 7.5 0 0 1 6 18z" fill="${c}"/><path d="M10 3.5v3M14 3.5v3M18 3.5v3" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>${face(14, 16.5, m)}`,
-  paw: (c, m) => `<g fill="${c}"><circle cx="6.5" cy="13" r="3.2"/><circle cx="12" cy="7" r="3.2"/><circle cx="20" cy="7" r="3.2"/><circle cx="25.5" cy="13" r="3.2"/><path d="M16 14c-5 0-8.5 5-6.5 9 1.6 3 4 2.2 6.5 2.2s4.9.8 6.5-2.2c2-4-1.5-9-6.5-9z"/></g>${face(16, 19, m)}`,
-  note: (c, m) => `<path d="M12 22V6.5l14-3V19" stroke="${INK}" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M12 22V6.5l14-3V19" stroke="${c}" stroke-width="1.2" fill="none" stroke-linejoin="round"/><circle cx="8.5" cy="23" r="5.6" fill="${c}"/><circle cx="22.5" cy="20" r="5.6" fill="${c}"/>${face(8.5, 22.5, m).replace(/<ellipse[^>]+>/g, '')}`,
-  cake: (c, m) => `<path d="M15.5 4.5c-1.4-1.4 0-3.5.5-3.5s1.9 2.1.5 3.5z" fill="${KPAL.butter}"/><path d="M16 5v5" stroke="${INK}" stroke-width="1.2"/><path d="M4.5 28V14.5a2.5 2.5 0 0 1 2.5-2.5h18a2.5 2.5 0 0 1 2.5 2.5V28z" fill="${c}"/><path d="M4.5 16.5c2.5 2.5 5 2.5 7.5 0s5-2.5 7.5 0 5 2.5 8 0" stroke="${INK}" stroke-width="1" fill="#fff" opacity=".9"/>${face(16, 22.5, m)}`,
-  ghost: (c, m) => `<path d="M5.5 28V14a10.5 10.5 0 0 1 21 0v14l-3.5-2.8L19.5 28 16 25.2 12.5 28 9 25.2z" fill="${c}"/>${face(16, 15, m)}`,
-  drop: (c, m) => `<path d="M16 3C21.5 10.5 26 14.5 26 19.5a10 10 0 0 1-20 0C6 14.5 10.5 10.5 16 3z" fill="${c}"/>${face(16, 19, m)}`,
-  bee: (c, m) => `<ellipse cx="10" cy="9" rx="5.5" ry="4" fill="#fff" opacity=".85" transform="rotate(-25 10 9)"/><ellipse cx="22" cy="9" rx="5.5" ry="4" fill="#fff" opacity=".85" transform="rotate(25 22 9)"/><ellipse cx="16" cy="19" rx="11" ry="9" fill="${c}"/><path d="M11 11.5c1 3 1 12 0 15M21 11.5c-1 3-1 12 0 15" stroke="${INK}" stroke-width="2.2" fill="none" opacity=".8"/>${face(16, 18, m)}`,
-  lock: () => `<circle cx="16" cy="16" r="12" fill="none" stroke="#777" stroke-dasharray="3 3" stroke-width="1.5"/><path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M16 22.5h.01" stroke="#999" stroke-width="1.8" stroke-linecap="round" fill="none"/>`
-};
-const ico = (sh, col, m) => `<svg viewBox="0 0 32 32" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SH[sh](KPAL[col] || col, m)}</svg>`;
 const TOTAL_ACH = [
-  [1, 'Сабы вышли из чата 🐣', 'За первую переведённую серию', 'drop', 'red', 'wow'],
-  [10, 'Я только попробовать 😏', 'За 10 переведённых серий', 'star', 'butter', ''],
-  [25, 'Запятые под контролем 🫡', 'За 25 переведённых серий', 'heart', 'pink', ''],
-  [50, 'Кот уже знает сюжет 🐈', 'За 50 переведённых серий', 'moon', 'lilac', 'sleep'],
-  [100, 'Донна Субтитрони 😎', 'За 100 переведённых серий', 'cat', 'peach', 'cool'],
-  [150, 'Корона из таймкодов 👑', 'За 150 переведённых серий', 'crown', 'butter', 'cool'],
-  [250, 'Словарь просит автограф ✍️', 'За 250 переведённых серий', 'book', 'sky', '']
+  [1, 'Ньюшечка бы оценил', 'За первую переведённую серию', 'nunew'],
+  [10, 'Джефф в обмороке', 'За 10 переведённых серий', 'jeff'],
+  [25, 'Зи, держи Ньюшечку', 'За 25 переведённых серий', 'nunew-gdh'],
+  [50, 'Джемини потерял дар речи', 'За 50 переведённых серий', 'gemini-fourth'],
+  [100, 'Джефф, это всё сабы', 'За 100 переведённых серий', 'jeff-tour'],
+  [150, 'Ньюшечка требует оваций', 'За 150 переведённых серий', 'nunew'],
+  [250, 'Джефф зовёт на бис', 'За 250 переведённых серий', 'jeff-tour']
 ];
-// [название, условие, значок, цвет, мордочка, проверка]
+// [название, условие, фотография, проверка]
 const ACH = [
   ...TOTAL_ACH.map(([target, ...badge]) => [...badge, (m) => m.total >= target]),
-  ['Чай снова остыл ☕', 'Переводила 3 дня подряд', 'cup', 'peach', '', (m) => m.streak >= 3],
-  ['Суббота? Знакомы? 🫢', 'Переводила 7 дней подряд', 'flame', 'red', 'wow', (m) => m.streak >= 7],
-  ['Лапки на клавиатуре 🐾', 'Переводила 14 дней подряд', 'paw', 'lilac', 'cool', (m) => m.streak >= 14],
-  ['Это мой клавиатурный месяц 💅', 'Переводила 30 дней подряд', 'gem', 'sky', 'cool', (m) => m.streak >= 30],
-  ['Жжж, серия готова 🐝', '3 серии за один день', 'bee', 'butter', '', (m) => m.bestDay >= 3],
-  ['Клавиатура дымится 🚀', '5 серий за один день', 'rocket', 'pink', 'wow', (m) => m.bestDay >= 5],
-  ['Плед с таймкодами 🛋️', '5 серий за 7 дней', 'flower', 'pink', '', (m) => m.w >= 5],
-  ['Призрак дедлайна 👻', '10 серий за 7 дней', 'ghost', 'lilac', 'wow', (m) => m.w >= 10],
-  ['Вишенка на сабах 🍒', '10 серий за 30 дней', 'cherry', 'red', '', (m) => m.m >= 10],
-  ['Месяц с турбокнопкой ⚡', '25 серий за 30 дней', 'bolt', 'butter', 'cool', (m) => m.m >= 25],
-  ['Финал, несите салфетки 🥹', 'Закончила перевод сериала', 'bow', 'pink', '', (m) => m.closed >= 1],
-  ['Три финала пережили 🍿', 'Закончила перевод 3 сериалов', 'ghost', 'mint', 'cool', (m) => m.closed >= 3],
-  ['Пока титры горячие ♨️', 'Перевела серию в день её выхода', 'clock', 'peach', '', (m) => m.onDay >= 1],
-  ['Сабы уже на пороге 🛎️', '5 серий переведено в день их выхода', 'clock', 'mint', 'cool', (m) => m.onDay >= 5],
-  ['Спойлер: сабы готовы 🤫', 'Перевела серию до её выхода', 'rocket', 'sky', '', (m) => m.early >= 1],
-  ['Субтитры из будущего 🔮', '5 серий переведено до выхода', 'cloud', 'lilac', 'wow', (m) => m.early >= 5],
-  ['Тихо. Подозрительно тихо 🧘', 'Очередь «Ждут перевода» пуста', 'cloud', 'cream', 'sleep', (m) => m.total > 0 && m.queue === 0],
-  ['Сабы в пижаме 🧦', '3 серии, отмеченные в выходные', 'cup', 'mint', 'wow', (m) => m.weekend >= 3],
-  ['Полсериала за плечами 🌗', 'Половина сериала переведена', 'moon', 'butter', '', (m) => m.half >= 1],
-  ['Три сериала в отношениях 💌', 'Перевела серии в 3 разных сериалах', 'paw', 'pink', '', (m) => m.touched >= 3],
-  ['У каждого свой таймкод 💞', 'Перевела серии в 6 разных сериалах', 'flower', 'lilac', 'cool', (m) => m.touched >= 6],
-  ['Сабы прописались 🪴', '20 дней, когда ты что-то переводила', 'cake', 'peach', '', (m) => m.activeDays >= 20]
+  ['Ньюшечка, чай остыл', 'Переводила 3 дня подряд', 'nunew-gdh', (m) => m.streak >= 3],
+  ['Форт, сегодня суббота?', 'Переводила 7 дней подряд', 'gemini-fourth', (m) => m.streak >= 7],
+  ['Джемини ищет кнопку паузы', 'Переводила 14 дней подряд', 'gemini-fourth', (m) => m.streak >= 14],
+  ['Джефф забыл, какой сегодня день', 'Переводила 30 дней подряд', 'jeff', (m) => m.streak >= 30],
+  ['Ньюшечка аж прищурился', '3 серии за один день', 'nunew-gdh', (m) => m.bestDay >= 3],
+  ['Джефф зовёт пожарных', '5 серий за один день', 'jeff-tour', (m) => m.bestDay >= 5],
+  ['Ньюшечка принёс плед', '5 серий за 7 дней', 'nunew', (m) => m.w >= 5],
+  ['Форт зовёт на марафон', '10 серий за 7 дней', 'gemini-fourth', (m) => m.w >= 10],
+  ['Ньюшечка заказал тортик', '10 серий за 30 дней', 'nunew', (m) => m.m >= 10],
+  ['Джефф не успел моргнуть', '25 серий за 30 дней', 'jeff', (m) => m.m >= 25],
+  ['Джефф, где салфетки?', 'Закончила перевод сериала', 'jeff-tour', (m) => m.closed >= 1],
+  ['Форт пережил три финала', 'Закончила перевод 3 сериалов', 'gemini-fourth', (m) => m.closed >= 3],
+  ['Ньюшечка, не обожгись', 'Перевела серию в день её выхода', 'nunew-gdh', (m) => m.onDay >= 1],
+  ['Джемини, сабы уже пришли', '5 серий переведено в день их выхода', 'gemini-fourth', (m) => m.onDay >= 5],
+  ['Джефф, без спойлеров', 'Перевела серию до её выхода', 'jeff', (m) => m.early >= 1],
+  ['Джефф прибыл из будущего', '5 серий переведено до выхода', 'jeff-tour', (m) => m.early >= 5],
+  ['Зи проверяет, не сломалось ли что', 'Очередь «Ждут перевода» пуста', 'nunew-gdh', (m) => m.total > 0 && m.queue === 0],
+  ['Ньюшечка в пижамке', '3 серии, отмеченные в выходные', 'nunew', (m) => m.weekend >= 3],
+  ['Джемини уже на середине', 'Половина сериала переведена', 'gemini-fourth', (m) => m.half >= 1],
+  ['Джефф, тут любовный треугольник', 'Перевела серии в 3 разных сериалах', 'jeff-tour', (m) => m.touched >= 3],
+  ['Форт, а кто все эти парни?', 'Перевела серии в 6 разных сериалах', 'gemini-fourth', (m) => m.touched >= 6],
+  ['Ньюшечка, мы тут живём', '20 дней, когда ты что-то переводила', 'nunew-gdh', (m) => m.activeDays >= 20]
 ];
 const seriesPlural = new Intl.PluralRules('ru');
 const seriesWord = (count) => ({ one: 'серия', few: 'серии', many: 'серий' }[seriesPlural.select(count)] || 'серии');
+const ACH_PHOTOS = {
+  "nunew": "NuNew at Thailand Music Countdown press conference, May 9, 2024 02.png",
+  "nunew-gdh": "NuNew Chawarin at GDH LINEUP 2025 LOOK FORWARD, July 17, 2024 01.png",
+  "jeff": "Jeff Satur announces release of new single \"Highway\" (2021).png",
+  "jeff-tour": "Jeff Satur presents \"Jeff Satur - Space Shuttle No.8 Asia Tour”, November 2023 01.png",
+  "gemini-fourth": "Gemini - Fourth @ GMMTV 2024.png"
+};
 function achievementList(badges) {
-  return `<ul class="achlist">${badges.map(([title, condition, shape, color, mood]) =>
-    `<li class="ac"><span class="ai">${ico(shape, color, mood)}</span><div class="ac-label"><b>${esc(title)}</b><small>${esc(condition)}</small></div></li>`
-  ).join('')}</ul>`;
+  return `<div class="ach-group"><ul class="achlist">${badges.map(([title, condition, photo]) =>
+    `<li><button type="button" class="ac" data-photo="${photo}" data-condition="${esc(condition)}" aria-expanded="false">
+      <img src="achievements/${photo}.jpg" alt="" width="55" height="55" loading="lazy">
+      <span>${esc(title)}</span>
+    </button></li>`
+  ).join('')}</ul><p class="ach-note" aria-live="polite" hidden></p></div>`;
 }
 function renderStats() {
   const days = {};
@@ -1044,26 +1012,36 @@ function renderStats() {
   const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
   m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
   m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
-  const earned = ACH.filter(badge => badge[5](m));
+  const earned = ACH.filter(([, , , isEarned]) => isEarned(m));
   const next = TOTAL_ACH.find(([target]) => target > m.total);
   const remaining = next ? next[0] - m.total : 0;
-  const goal = next
-    ? `<p class="stgoal"><span>🎯 До «${esc(next[1])}» ещё ${remaining} ${seriesWord(remaining)}</span><progress aria-label="Прогресс до следующей цели" value="${m.total}" max="${next[0]}"></progress></p>`
-    : '<p class="stgoal">🎉 Все цели по числу серий пройдены!</p>';
   const collectionOpen = $('stBody').querySelector('details')?.open;
   $('stBody').innerHTML = `
-    <h2 class="sthead">Переводы <span aria-hidden="true">🫶</span></h2>
     <div class="stnums">
       <div><b>${m.total}</b><span>Серий переведено всего</span></div>
       <div><b>${m.m}</b><span>Серий за 30 дней</span></div>
     </div>
-    ${goal}
     <div class="ach">
-      <h3>Ачивки <span aria-hidden="true">😼</span></h3>
-      ${earned.length ? achievementList(earned.slice(-2).reverse()) : '<p>Первая ачивка ждёт первую серию 🐣</p>'}
-      ${earned.length > 2 ? `<details${collectionOpen ? ' open' : ''}><summary>Остальные ачивки</summary>${achievementList(earned.slice(0, -2).reverse())}</details>` : ''}
-    </div>`;
+      ${earned.length ? achievementList(earned.slice(0, 4)) : '<p class="ach-empty">Первая ачивка ждёт первую серию 🐣</p>'}
+      ${earned.length > 4 ? `<details${collectionOpen ? ' open' : ''}><summary>Вся коллекция</summary>${achievementList(earned.slice(4))}</details>` : ''}
+    </div>
+    ${next ? `<p class="stgoal">До «${esc(next[1])}» ещё ${remaining} ${seriesWord(remaining)}</p>` : ''}`;
 }
+$('stBody').addEventListener('click', (event) => {
+  const button = event.target.closest('.ac');
+  if (!button) return;
+  const group = button.closest('.ach-group');
+  const note = group.querySelector('.ach-note');
+  const wasOpen = button.getAttribute('aria-expanded') === 'true';
+  group.querySelector('[aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
+  note.hidden = wasOpen;
+  if (wasOpen) return;
+
+  const file = ACH_PHOTOS[button.dataset.photo];
+  const source = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replaceAll(' ', '_'));
+  button.setAttribute('aria-expanded', 'true');
+  note.innerHTML = `${esc(button.dataset.condition)} · <a href="${esc(source)}" target="_blank" rel="noopener">Фото: THHeadline</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>`;
+});
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
 setInterval(renderHero, 60000);
 

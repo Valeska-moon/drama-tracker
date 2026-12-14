@@ -267,7 +267,8 @@
       "sub": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "q": "Gunshot"
     },
@@ -411,6 +412,6 @@
       "q": ""
     }
   },
-  "kissDown": "2026-12-14T15:12:30.067Z",
+  "kissDown": false,
   "kissDownTold": false
 }

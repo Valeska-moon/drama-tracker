@@ -463,22 +463,30 @@
   @media (max-width: 640px) { .hero { padding: 20px 18px 22px !important; } .hero .orb { width: 62px; height: 62px; top: 14px; right: 14px; } .hero .htext::before { width: 72px; height: 54px; } }
   .topgrid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px; }
   .topgrid .hero { margin-bottom: 0; }
-  #stTop { margin: 0 !important; position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; min-height: 0; }
-  #stBody { display: flex; flex-direction: column; gap: 14px; min-height: 0; flex: 1; }
-  .stnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .stnums div { background: rgba(255,255,255,.04); border-radius: 12px; padding: 7px 4px; text-align: center; }
-  .stnums b { display: block; font-family: var(--display); font-size: 17px; color: var(--pink); line-height: 1.2; } .stnums span { font-size: 9.5px; color: var(--ash, #9a9a9a); line-height: 1.2; display: block; }
-  .ach { display: flex; flex-wrap: wrap; gap: 4px 0; overflow-y: auto; scrollbar-width: none; min-height: 0; flex: 1; align-content: flex-start; }
-  .ach::-webkit-scrollbar { display: none; }
-  @media (min-width: 900px) { .ach { -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); padding-bottom: 14px; } }
-  .ac { width: 62px; background: none; border: 0; padding: 2px 0; text-align: center; color: inherit; font: inherit; cursor: pointer; }
-  .ac .ai { display: block; width: 34px; height: 34px; margin: 0 auto 3px; transition: transform .25s; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
-  .ac .ai svg { width: 100%; height: 100%; display: block; }
-  .ac:hover .ai { transform: translateY(-3px) scale(1.12) rotate(-6deg); }
-  .ac b { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.2; }
-  .ac.lock { cursor: default; opacity: .5; } .ac.lock .ai { filter: none; }
-  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) 290px; align-items: stretch; } #stTop { overflow: hidden; } #stTop #stBody { position: absolute; inset: 16px 16px; } }
-  @media (max-width: 640px) { .stnums { grid-template-columns: repeat(2, 1fr); } .ac { width: 25%; } #stTop { padding: 14px; border-radius: 22px; } .ac .ai { width: 36px; height: 36px; } .ac b { font-size: 10px; } }
+  #stTop { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
+  #stBody { display: grid; gap: 14px; }
+  .sthead { margin: 0; font-size: 15px; line-height: 1.35; }
+  .stnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stnums div { min-width: 0; padding: 10px 12px; border-radius: 15px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+  .stnums b { display: block; font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.15; color: var(--pink); overflow-wrap: anywhere; }
+  .stnums span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
+  .stgoal { display: grid; gap: 7px; margin: 0; font-size: 12px; line-height: 1.45; }
+  .stgoal progress { width: 100%; height: 6px; accent-color: var(--pink); }
+  .ach { padding-top: 12px; border-top: 1px solid var(--line); }
+  .ach h3 { margin: 0 0 9px; font-size: 14px; }
+  .achlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .ac { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; padding: 7px 8px; border-radius: 12px; background: rgba(255,255,255,.04); }
+  .ac .ai { width: 32px; height: 32px; }
+  .ac svg { width: 100%; height: 100%; display: block; }
+  .ac-label { min-width: 0; overflow-wrap: anywhere; }
+  .ac b, .ac small { display: block; line-height: 1.35; }
+  .ac b { font-size: 12px; }
+  .ac small { margin-top: 2px; font-size: 11px; }
+  .ach details { margin-top: 8px; }
+  .ach summary { padding: 6px 0; color: var(--pink); font-size: 12px; cursor: pointer; }
+  .ach p { margin: 0; font-size: 12px; line-height: 1.45; }
+  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(285px, 32%); } }
+  @media (max-width: 640px) { #stTop { padding: 14px; border-radius: 22px; } }
 </style>
 </head>
 <body>
@@ -983,40 +991,50 @@ const SH = {
   lock: () => `<circle cx="16" cy="16" r="12" fill="none" stroke="#777" stroke-dasharray="3 3" stroke-width="1.5"/><path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M16 22.5h.01" stroke="#999" stroke-width="1.8" stroke-linecap="round" fill="none"/>`
 };
 const ico = (sh, col, m) => `<svg viewBox="0 0 32 32" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SH[sh](KPAL[col] || col, m)}</svg>`;
-// [название, за что, значок, цвет, мордочка, условие]
-const ACH = [
-  ['Первая кровь', 'За первую переведённую серию', 'drop', 'red', 'wow', (m) => m.total >= 1],
-  ['Втянулась', 'За 10 переведённых серий', 'star', 'butter', '', (m) => m.total >= 10],
-  ['Это диагноз', 'За 25 переведённых серий', 'heart', 'pink', '', (m) => m.total >= 25],
-  ['Дом? Какой дом?', 'За 50 переведённых серий', 'moon', 'lilac', 'sleep', (m) => m.total >= 50],
-  ['Субтитровая мафия', 'За 100 переведённых серий', 'cat', 'peach', 'cool', (m) => m.total >= 100],
-  ['Мать субтитров', 'За 150 переведённых серий', 'crown', 'butter', 'cool', (m) => m.total >= 150],
-  ['Ходячий словарь', 'За 250 переведённых серий', 'book', 'sky', '', (m) => m.total >= 250],
-  ['Подсела', 'Переводила 3 дня подряд', 'cup', 'peach', '', (m) => m.streak >= 3],
-  ['Без выходных', 'Переводила 7 дней подряд', 'flame', 'red', 'wow', (m) => m.streak >= 7],
-  ['Режим зверя', 'Переводила 14 дней подряд', 'paw', 'lilac', 'cool', (m) => m.streak >= 14],
-  ['Железная леди', 'Переводила 30 дней подряд', 'gem', 'sky', 'cool', (m) => m.streak >= 30],
-  ['Жужжу', '3 серии за один день', 'bee', 'butter', '', (m) => m.bestDay >= 3],
-  ['Не человек', '5 серий за один день', 'rocket', 'pink', 'wow', (m) => m.bestDay >= 5],
-  ['Уют и плед', '5 серий за 7 дней', 'flower', 'pink', '', (m) => m.w >= 5],
-  ['Одержимая', '10 серий за 7 дней', 'ghost', 'lilac', 'wow', (m) => m.w >= 10],
-  ['Вишенка', '10 серий за 30 дней', 'cherry', 'red', '', (m) => m.m >= 10],
-  ['Машина', '25 серий за 30 дней', 'bolt', 'butter', 'cool', (m) => m.m >= 25],
-  ['Конец, плачу', 'Закончила перевод сериала', 'bow', 'pink', '', (m) => m.closed >= 1],
-  ['Кладбище сериалов', 'Закончила перевод 3 сериалов', 'ghost', 'mint', 'cool', (m) => m.closed >= 3],
-  ['Горяченькое', 'Перевела серию в день её выхода', 'clock', 'peach', '', (m) => m.onDay >= 1],
-  ['Ни минуты простоя', '5 серий в день выхода', 'clock', 'mint', 'cool', (m) => m.onDay >= 5],
-  ['Вперёд паровоза', 'Перевела серию до её выхода', 'rocket', 'sky', '', (m) => m.early >= 1],
-  ['Ясновидящая', '5 серий переведено до выхода', 'cloud', 'lilac', 'wow', (m) => m.early >= 5],
-  ['Нирвана', 'Очередь «Ждут перевода» пуста', 'cloud', 'cream', 'sleep', (m) => m.total > 0 && m.queue === 0],
-  ['Отдых отменяется', '3 серии, отмеченные в выходные', 'cup', 'mint', 'wow', (m) => m.weekend >= 3],
-  ['Половинка', 'Половина сериала переведена', 'moon', 'butter', '', (m) => m.half >= 1],
-  ['Не моногамна', 'Перевела серии в 3 разных сериалах', 'paw', 'pink', '', (m) => m.touched >= 3],
-  ['Гарем сериалов', 'Перевела серии в 6 разных сериалах', 'flower', 'lilac', 'cool', (m) => m.touched >= 6],
-  ['Я здесь живу', '20 дней, когда ты что-то переводила', 'cake', 'peach', '', (m) => m.activeDays >= 20]
+const TOTAL_ACH = [
+  [1, 'Сабы вышли из чата 🐣', 'За первую переведённую серию', 'drop', 'red', 'wow'],
+  [10, 'Я только попробовать 😏', 'За 10 переведённых серий', 'star', 'butter', ''],
+  [25, 'Запятые под контролем 🫡', 'За 25 переведённых серий', 'heart', 'pink', ''],
+  [50, 'Кот уже знает сюжет 🐈', 'За 50 переведённых серий', 'moon', 'lilac', 'sleep'],
+  [100, 'Донна Субтитрони 😎', 'За 100 переведённых серий', 'cat', 'peach', 'cool'],
+  [150, 'Корона из таймкодов 👑', 'За 150 переведённых серий', 'crown', 'butter', 'cool'],
+  [250, 'Словарь просит автограф ✍️', 'За 250 переведённых серий', 'book', 'sky', '']
 ];
+// [название, условие, значок, цвет, мордочка, проверка]
+const ACH = [
+  ...TOTAL_ACH.map(([target, ...badge]) => [...badge, (m) => m.total >= target]),
+  ['Чай снова остыл ☕', 'Переводила 3 дня подряд', 'cup', 'peach', '', (m) => m.streak >= 3],
+  ['Суббота? Знакомы? 🫢', 'Переводила 7 дней подряд', 'flame', 'red', 'wow', (m) => m.streak >= 7],
+  ['Лапки на клавиатуре 🐾', 'Переводила 14 дней подряд', 'paw', 'lilac', 'cool', (m) => m.streak >= 14],
+  ['Это мой клавиатурный месяц 💅', 'Переводила 30 дней подряд', 'gem', 'sky', 'cool', (m) => m.streak >= 30],
+  ['Жжж, серия готова 🐝', '3 серии за один день', 'bee', 'butter', '', (m) => m.bestDay >= 3],
+  ['Клавиатура дымится 🚀', '5 серий за один день', 'rocket', 'pink', 'wow', (m) => m.bestDay >= 5],
+  ['Плед с таймкодами 🛋️', '5 серий за 7 дней', 'flower', 'pink', '', (m) => m.w >= 5],
+  ['Призрак дедлайна 👻', '10 серий за 7 дней', 'ghost', 'lilac', 'wow', (m) => m.w >= 10],
+  ['Вишенка на сабах 🍒', '10 серий за 30 дней', 'cherry', 'red', '', (m) => m.m >= 10],
+  ['Месяц с турбокнопкой ⚡', '25 серий за 30 дней', 'bolt', 'butter', 'cool', (m) => m.m >= 25],
+  ['Финал, несите салфетки 🥹', 'Закончила перевод сериала', 'bow', 'pink', '', (m) => m.closed >= 1],
+  ['Три финала пережили 🍿', 'Закончила перевод 3 сериалов', 'ghost', 'mint', 'cool', (m) => m.closed >= 3],
+  ['Пока титры горячие ♨️', 'Перевела серию в день её выхода', 'clock', 'peach', '', (m) => m.onDay >= 1],
+  ['Сабы уже на пороге 🛎️', '5 серий переведено в день их выхода', 'clock', 'mint', 'cool', (m) => m.onDay >= 5],
+  ['Спойлер: сабы готовы 🤫', 'Перевела серию до её выхода', 'rocket', 'sky', '', (m) => m.early >= 1],
+  ['Субтитры из будущего 🔮', '5 серий переведено до выхода', 'cloud', 'lilac', 'wow', (m) => m.early >= 5],
+  ['Тихо. Подозрительно тихо 🧘', 'Очередь «Ждут перевода» пуста', 'cloud', 'cream', 'sleep', (m) => m.total > 0 && m.queue === 0],
+  ['Сабы в пижаме 🧦', '3 серии, отмеченные в выходные', 'cup', 'mint', 'wow', (m) => m.weekend >= 3],
+  ['Полсериала за плечами 🌗', 'Половина сериала переведена', 'moon', 'butter', '', (m) => m.half >= 1],
+  ['Три сериала в отношениях 💌', 'Перевела серии в 3 разных сериалах', 'paw', 'pink', '', (m) => m.touched >= 3],
+  ['У каждого свой таймкод 💞', 'Перевела серии в 6 разных сериалах', 'flower', 'lilac', 'cool', (m) => m.touched >= 6],
+  ['Сабы прописались 🪴', '20 дней, когда ты что-то переводила', 'cake', 'peach', '', (m) => m.activeDays >= 20]
+];
+const seriesPlural = new Intl.PluralRules('ru');
+const seriesWord = (count) => ({ one: 'серия', few: 'серии', many: 'серий' }[seriesPlural.select(count)] || 'серии');
+function achievementList(badges) {
+  return `<ul class="achlist">${badges.map(([title, condition, shape, color, mood]) =>
+    `<li class="ac"><span class="ai">${ico(shape, color, mood)}</span><div class="ac-label"><b>${esc(title)}</b><small>${esc(condition)}</small></div></li>`
+  ).join('')}</ul>`;
+}
 function renderStats() {
-  const days = {}, per = [];
+  const days = {};
   const m = { total: 0, onDay: 0, early: 0, weekend: 0, queue: $('trq').querySelectorAll('.qrow').length, half: 0, touched: 0, closed: 0 };
   shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; m.total += t.size; if (t.size) m.touched++;
     if (s.totalEpisodes) { if (t.size >= s.totalEpisodes) m.closed++; if (t.size * 2 >= s.totalEpisodes) m.half++; }
@@ -1026,11 +1044,26 @@ function renderStats() {
   const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
   m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
   m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
-  const got = ACH.filter(a => a[5](m)), left = ACH.length - got.length;
-  $('stBody').innerHTML = `<div class="stnums"><div><b>${m.w}</b><span>серий за 7 дней</span></div><div><b>${m.m}</b><span>серий за 30 дней</span></div><div><b>${m.total}</b><span>серий всего</span></div><div><b>${m.streak}</b><span>дней подряд</span></div></div>
-  <div class="ach">${got.map(a => `<button type="button" class="ac" data-tip="${esc(a[1])}" title="${esc(a[1])}"><span class="ai">${ico(a[2], a[3], a[4])}</span><b>${esc(a[0])}</b></button>`).join('')}${left ? `<div class="ac lock" title="Секретные достижения: узнаешь, когда получишь"><span class="ai">${ico('lock')}</span><b>ещё ${left}</b></div>` : ''}</div>`;
+  const earned = ACH.filter(badge => badge[5](m));
+  const next = TOTAL_ACH.find(([target]) => target > m.total);
+  const remaining = next ? next[0] - m.total : 0;
+  const goal = next
+    ? `<p class="stgoal"><span>🎯 До «${esc(next[1])}» ещё ${remaining} ${seriesWord(remaining)}</span><progress aria-label="Прогресс до следующей цели" value="${m.total}" max="${next[0]}"></progress></p>`
+    : '<p class="stgoal">🎉 Все цели по числу серий пройдены!</p>';
+  const collectionOpen = $('stBody').querySelector('details')?.open;
+  $('stBody').innerHTML = `
+    <h2 class="sthead">Переводы <span aria-hidden="true">🫶</span></h2>
+    <div class="stnums">
+      <div><b>${m.total}</b><span>Серий переведено всего</span></div>
+      <div><b>${m.m}</b><span>Серий за 30 дней</span></div>
+    </div>
+    ${goal}
+    <div class="ach">
+      <h3>Ачивки <span aria-hidden="true">😼</span></h3>
+      ${earned.length ? achievementList(earned.slice(-2).reverse()) : '<p>Первая ачивка ждёт первую серию 🐣</p>'}
+      ${earned.length > 2 ? `<details${collectionOpen ? ' open' : ''}><summary>Остальные ачивки</summary>${achievementList(earned.slice(0, -2).reverse())}</details>` : ''}
+    </div>`;
 }
-$('stBody').addEventListener('click', (e) => { const a = e.target.closest('.ac[data-tip]'); if (a) toast(`${a.querySelector('b').textContent}: ${a.dataset.tip}`, 'ok', 3500); });
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
 setInterval(renderHero, 60000);
 

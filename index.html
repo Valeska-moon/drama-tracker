@@ -474,11 +474,14 @@
   .achlist li { min-width: 0; }
   .ac { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   .ac:hover, .ac[aria-expanded="true"] { border-color: var(--pink); background: rgba(255,138,196,.08); }
-  .ac img { width: min(100%, 55px); aspect-ratio: 1; object-fit: cover; object-position: center 27%; border-radius: 10px; background: var(--glass); }
-  .ac img[src$="gemini-fourth.jpg"] { object-position: center; }
-  .ac span { font-size: 10px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+  .ac .ac-emoji { display: grid; place-items: center; width: min(100%, 42px); aspect-ratio: 1; border-radius: 12px; background: rgba(255,255,255,.06); font: 26px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .ac .ac-name { font-size: 10px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
   .ach-note { margin: 4px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(255,138,196,.10); font-size: 11px; line-height: 1.4; }
-  .ach-note a { color: var(--pink); white-space: nowrap; }
+  .stgoal { display: grid; gap: 5px; }
+  .stgoal progress { width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; background: var(--glass); accent-color: var(--pink); }
+  .stgoal progress::-webkit-progress-bar { background: rgba(255,255,255,.10); }
+  .stgoal progress::-webkit-progress-value { background: var(--pink); border-radius: 999px; }
+  .stgoal progress::-moz-progress-bar { background: var(--pink); border-radius: 999px; }
   .ach summary { padding: 4px 0 0; color: var(--pink); font-size: 11px; cursor: pointer; }
   .ach details .achlist { max-height: 186px; overflow-y: auto; margin-top: 5px; }
   @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(295px, 36%); } }
@@ -948,71 +951,90 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
-// Милые значки: заливка пастельным цветом, тёмный контур, мордочка с румянцем
 const TOTAL_ACH = [
-  [1, 'Ньюшечка бы оценил', 'За первую переведённую серию', 'nunew'],
-  [10, 'Джефф в обмороке', 'За 10 переведённых серий', 'jeff'],
-  [25, 'Зи, держи Ньюшечку', 'За 25 переведённых серий', 'nunew-gdh'],
-  [50, 'Джемини потерял дар речи', 'За 50 переведённых серий', 'gemini-fourth'],
-  [100, 'Джефф, это всё сабы', 'За 100 переведённых серий', 'jeff-tour'],
-  [150, 'Ньюшечка требует оваций', 'За 150 переведённых серий', 'nunew'],
-  [250, 'Джефф зовёт на бис', 'За 250 переведённых серий', 'jeff-tour']
+  [1, 'Сабы вылупились', 'За первую переведённую серию', '🐣'],
+  [10, 'Я только попробовать', 'За 10 переведённых серий', '🍬'],
+  [25, 'Мама, я в титрах', 'За 25 переведённых серий', '🎬'],
+  [50, 'Пульт, живи', 'За 50 переведённых серий', '🍿'],
+  [100, 'Сабам слово не давали', 'За 100 переведённых серий', '😼'],
+  [150, 'Корона из таймкодов', 'За 150 переведённых серий', '👑'],
+  [250, 'Словарь просит автограф', 'За 250 переведённых серий', '📚']
 ];
-// [название, условие, фотография, проверка]
+// [название, условие, эмоджи, проверка]
 const ACH = [
   ...TOTAL_ACH.map(([target, ...badge]) => [...badge, (m) => m.total >= target]),
-  ['Ньюшечка, чай остыл', 'Переводила 3 дня подряд', 'nunew-gdh', (m) => m.streak >= 3],
-  ['Форт, сегодня суббота?', 'Переводила 7 дней подряд', 'gemini-fourth', (m) => m.streak >= 7],
-  ['Джемини ищет кнопку паузы', 'Переводила 14 дней подряд', 'gemini-fourth', (m) => m.streak >= 14],
-  ['Джефф забыл, какой сегодня день', 'Переводила 30 дней подряд', 'jeff', (m) => m.streak >= 30],
-  ['Ньюшечка аж прищурился', '3 серии за один день', 'nunew-gdh', (m) => m.bestDay >= 3],
-  ['Джефф зовёт пожарных', '5 серий за один день', 'jeff-tour', (m) => m.bestDay >= 5],
-  ['Ньюшечка принёс плед', '5 серий за 7 дней', 'nunew', (m) => m.w >= 5],
-  ['Форт зовёт на марафон', '10 серий за 7 дней', 'gemini-fourth', (m) => m.w >= 10],
-  ['Ньюшечка заказал тортик', '10 серий за 30 дней', 'nunew', (m) => m.m >= 10],
-  ['Джефф не успел моргнуть', '25 серий за 30 дней', 'jeff', (m) => m.m >= 25],
-  ['Джефф, где салфетки?', 'Закончила перевод сериала', 'jeff-tour', (m) => m.closed >= 1],
-  ['Форт пережил три финала', 'Закончила перевод 3 сериалов', 'gemini-fourth', (m) => m.closed >= 3],
-  ['Ньюшечка, не обожгись', 'Перевела серию в день её выхода', 'nunew-gdh', (m) => m.onDay >= 1],
-  ['Джемини, сабы уже пришли', '5 серий переведено в день их выхода', 'gemini-fourth', (m) => m.onDay >= 5],
-  ['Джефф, без спойлеров', 'Перевела серию до её выхода', 'jeff', (m) => m.early >= 1],
-  ['Джефф прибыл из будущего', '5 серий переведено до выхода', 'jeff-tour', (m) => m.early >= 5],
-  ['Зи проверяет, не сломалось ли что', 'Очередь «Ждут перевода» пуста', 'nunew-gdh', (m) => m.total > 0 && m.queue === 0],
-  ['Ньюшечка в пижамке', '3 серии, отмеченные в выходные', 'nunew', (m) => m.weekend >= 3],
-  ['Джемини уже на середине', 'Половина сериала переведена', 'gemini-fourth', (m) => m.half >= 1],
-  ['Джефф, тут любовный треугольник', 'Перевела серии в 3 разных сериалах', 'jeff-tour', (m) => m.touched >= 3],
-  ['Форт, а кто все эти парни?', 'Перевела серии в 6 разных сериалах', 'gemini-fourth', (m) => m.touched >= 6],
-  ['Ньюшечка, мы тут живём', '20 дней, когда ты что-то переводила', 'nunew-gdh', (m) => m.activeDays >= 20]
+  ['Чай опять остыл', 'Переводила 3 дня подряд', '☕', (m) => m.streak >= 3],
+  ['Суббота? Знакомы?', 'Переводила 7 дней подряд', '🫢', (m) => m.streak >= 7],
+  ['Лапки на клавиатуре', 'Переводила 14 дней подряд', '🐾', (m) => m.streak >= 14],
+  ['Клавиатура зовёт мамой', 'Переводила 30 дней подряд', '💅', (m) => m.streak >= 30],
+  ['Жжж, сабы готовы', '3 серии за один день', '🐝', (m) => m.bestDay >= 3],
+  ['Клавиатура дымится', '5 серий за один день', '🚀', (m) => m.bestDay >= 5],
+  ['Плед с таймкодами', '5 серий за 7 дней', '🧸', (m) => m.w >= 5],
+  ['Призрак дедлайна', '10 серий за 7 дней', '👻', (m) => m.w >= 10],
+  ['Вишенка на сабах', '10 серий за 30 дней', '🍒', (m) => m.m >= 10],
+  ['Режим турбопупс', '25 серий за 30 дней', '⚡', (m) => m.m >= 25],
+  ['Несите салфетки', 'Закончила перевод сериала', '🥹', (m) => m.closed >= 1],
+  ['Три финала, я держусь', 'Закончила перевод 3 сериалов', '🍿', (m) => m.closed >= 3],
+  ['Пока титры горячие', 'Перевела серию в день её выхода', '🌶️', (m) => m.onDay >= 1],
+  ['Сабы уже на пороге', '5 серий переведено в день их выхода', '🛎️', (m) => m.onDay >= 5],
+  ['Молчу про спойлеры', 'Перевела серию до её выхода', '🤫', (m) => m.early >= 1],
+  ['Субтитры из будущего', '5 серий переведено до выхода', '🔮', (m) => m.early >= 5],
+  ['Тихо. Подозрительно.', 'Очередь «Ждут перевода» пуста', '🧘', (m) => m.total > 0 && m.queue === 0],
+  ['Сабы в пижамке', '3 серии, отмеченные в выходные', '🧦', (m) => m.weekend >= 3],
+  ['Половинка пирожка', 'Половина сериала переведена', '🥐', (m) => m.half >= 1],
+  ['У меня их трое', 'Перевела серии в 3 разных сериалах', '💌', (m) => m.touched >= 3],
+  ['У каждого свой таймкод', 'Перевела серии в 6 разных сериалах', '💞', (m) => m.touched >= 6],
+  ['Сабы прописались', '20 дней, когда ты что-то переводила', '🪴', (m) => m.activeDays >= 20],
+  ['Паспорт в запятых', 'Перевела серии из четырёх разных стран', '🧳', (m) => m.countries >= 4],
+  ['Вернулась с печеньками', 'Вернулась к переводу после недели без отметок', '🍪', (m) => m.backAfterBreak],
+  ['Плед был в деле', 'Переводила в субботу и в следующее за ней воскресенье', '🛋️', (m) => m.fullWeekend],
+  ['Многосабочность', 'В один день перевела серии трёх разных сериалов', '🐙', (m) => m.bestMix >= 3]
 ];
 const seriesPlural = new Intl.PluralRules('ru');
 const seriesWord = (count) => ({ one: 'серия', few: 'серии', many: 'серий' }[seriesPlural.select(count)] || 'серии');
-const ACH_PHOTOS = {
-  "nunew": "NuNew at Thailand Music Countdown press conference, May 9, 2024 02.png",
-  "nunew-gdh": "NuNew Chawarin at GDH LINEUP 2025 LOOK FORWARD, July 17, 2024 01.png",
-  "jeff": "Jeff Satur announces release of new single \"Highway\" (2021).png",
-  "jeff-tour": "Jeff Satur presents \"Jeff Satur - Space Shuttle No.8 Asia Tour”, November 2023 01.png",
-  "gemini-fourth": "Gemini - Fourth @ GMMTV 2024.png"
-};
 function achievementList(badges) {
-  return `<div class="ach-group"><ul class="achlist">${badges.map(([title, condition, photo]) =>
-    `<li><button type="button" class="ac" data-photo="${photo}" data-condition="${esc(condition)}" aria-expanded="false">
-      <img src="achievements/${photo}.jpg" alt="" width="55" height="55" loading="lazy">
-      <span>${esc(title)}</span>
+  return `<div class="ach-group"><ul class="achlist">${badges.map(([title, condition, emoji]) =>
+    `<li><button type="button" class="ac" data-condition="${esc(condition)}" aria-expanded="false">
+      <span class="ac-emoji" aria-hidden="true">${emoji}</span>
+      <span class="ac-name">${esc(title)}</span>
     </button></li>`
   ).join('')}</ul><p class="ach-note" aria-live="polite" hidden></p></div>`;
 }
 function renderStats() {
-  const days = {};
+  const days = {}, countries = new Set(), titlesByDay = new Map();
   const m = { total: 0, onDay: 0, early: 0, weekend: 0, queue: $('trq').querySelectorAll('.qrow').length, half: 0, touched: 0, closed: 0 };
-  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; m.total += t.size; if (t.size) m.touched++;
+  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; m.total += t.size;
+    if (t.size) {
+      m.touched++;
+      if (s.country && s.country !== 'none') countries.add(s.country);
+    }
     if (s.totalEpisodes) { if (t.size >= s.totalEpisodes) m.closed++; if (t.size * 2 >= s.totalEpisodes) m.half++; }
     const air = {}; generateEpisodes(s).forEach(e => { air[e.n] = e.date; });
-    t.forEach(n => { const d = log[n]; if (!d) return; days[d] = (days[d] || 0) + 1; if (air[n] === d) m.onDay++; if (air[n] && d < air[n]) m.early++; const wd = DramaLib.parseDate(d).getUTCDay(); if (wd === 0 || wd === 6) m.weekend++; }); });
-  const today = todayStr(), dn = (d) => Math.round((DramaLib.parseDate(today) - DramaLib.parseDate(d)) / 864e5);
+    t.forEach(n => {
+      const d = log[n];
+      if (!d) return;
+      days[d] = (days[d] || 0) + 1;
+      if (!titlesByDay.has(d)) titlesByDay.set(d, new Set());
+      titlesByDay.get(d).add(s.id);
+      if (air[n] === d) m.onDay++;
+      if (air[n] && d < air[n]) m.early++;
+      const wd = DramaLib.parseDate(d).getUTCDay();
+      if (wd === 0 || wd === 6) m.weekend++;
+    });
+  });
+  const today = todayStr(), todayMs = DramaLib.parseDate(today).getTime();
+  const dn = (d) => Math.round((todayMs - DramaLib.parseDate(d).getTime()) / 864e5);
+  const activeDates = Object.keys(days).filter(d => dn(d) >= 0).sort();
+  m.countries = countries.size;
+  m.backAfterBreak = activeDates.some((d, i) => i > 0 && dn(activeDates[i - 1]) - dn(d) >= 8);
+  m.fullWeekend = activeDates.some((d, i) => i > 0 && DramaLib.parseDate(d).getUTCDay() === 0 &&
+    dn(activeDates[i - 1]) - dn(d) === 1);
+  m.bestMix = Math.max(0, ...activeDates.map(d => titlesByDay.get(d).size));
   const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
   m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
   m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
   const earned = ACH.filter(([, , , isEarned]) => isEarned(m));
+  const featured = earned.slice(-4).reverse();
   const next = TOTAL_ACH.find(([target]) => target > m.total);
   const remaining = next ? next[0] - m.total : 0;
   const collectionOpen = $('stBody').querySelector('details')?.open;
@@ -1022,10 +1044,13 @@ function renderStats() {
       <div><b>${m.m}</b><span>Серий за 30 дней</span></div>
     </div>
     <div class="ach">
-      ${earned.length ? achievementList(earned.slice(0, 4)) : '<p class="ach-empty">Первая ачивка ждёт первую серию 🐣</p>'}
-      ${earned.length > 4 ? `<details${collectionOpen ? ' open' : ''}><summary>Вся коллекция</summary>${achievementList(earned.slice(4))}</details>` : ''}
+      ${earned.length ? achievementList(featured) : '<p class="ach-empty">Первая ачивка ждёт первую серию 🐣</p>'}
+      ${earned.length > 4 ? `<details${collectionOpen ? ' open' : ''}><summary>Остальные ачивки</summary>${achievementList(earned.slice(0, -4).reverse())}</details>` : ''}
     </div>
-    ${next ? `<p class="stgoal">До «${esc(next[1])}» ещё ${remaining} ${seriesWord(remaining)}</p>` : ''}`;
+    ${next ? `<p class="stgoal">
+      <span>До следующей ачивки ещё ${remaining} ${seriesWord(remaining)}</span>
+      <progress aria-label="Прогресс до следующей ачивки" value="${m.total}" max="${next[0]}"></progress>
+    </p>` : ''}`;
 }
 $('stBody').addEventListener('click', (event) => {
   const button = event.target.closest('.ac');
@@ -1037,10 +1062,8 @@ $('stBody').addEventListener('click', (event) => {
   note.hidden = wasOpen;
   if (wasOpen) return;
 
-  const file = ACH_PHOTOS[button.dataset.photo];
-  const source = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file.replaceAll(' ', '_'));
   button.setAttribute('aria-expanded', 'true');
-  note.innerHTML = `${esc(button.dataset.condition)} · <a href="${esc(source)}" target="_blank" rel="noopener">Фото: THHeadline</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>`;
+  note.textContent = button.dataset.condition;
 });
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
 setInterval(renderHero, 60000);

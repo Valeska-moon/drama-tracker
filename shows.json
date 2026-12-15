@@ -543,6 +543,28 @@
       "translated": [],
       "cover": "covers/smxojx17u.jpg",
       "coverV": 1797330069354
+    },
+    {
+      "id": "smxovo4zi",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Decade of Devotion",
+      "ruTitle": "Десять лет преданности",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-24",
+      "time": "18:00",
+      "totalEpisodes": 10,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [],
+      "cover": "covers/smxovo4zi.jpg",
+      "coverV": 1797349809726
     }
   ]
 }

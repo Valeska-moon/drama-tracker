@@ -241,7 +241,7 @@
     "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love-2026/",
     "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends-2026/",
-    "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business-2026/",
+    "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
     "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
@@ -433,6 +433,6 @@
       "q": ""
     }
   },
-  "kissDown": false,
+  "kissDown": "2026-12-15T18:05:46.802Z",
   "kissDownTold": false
 }

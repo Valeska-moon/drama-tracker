@@ -479,12 +479,14 @@
       "skipDates": [],
       "overrides": {},
       "translated": [
-        1
+        1,
+        2
       ],
       "cover": "covers/smxfv8k18.jpg",
       "coverV": 1796804887149,
       "tlog": {
-        "1": "2026-12-09"
+        "1": "2026-12-09",
+        "2": "2026-12-15"
       }
     },
     {

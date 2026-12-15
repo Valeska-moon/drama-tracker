@@ -43,7 +43,9 @@
     "gun-shot-2026|4|английские субтитры": "2026-12-13T16:17:27.164Z",
     "hook-your-heart-2026|2|английские субтитры": "2026-12-14T14:45:10.773Z",
     "the-last-lock-of-love-2026|7|английские субтитры": "2026-12-14T16:06:51.799Z",
-    "double-shuffle-2026|5|английские субтитры": "2026-12-15T15:07:19.362Z"
+    "double-shuffle-2026|5|английские субтитры": "2026-12-15T15:07:19.362Z",
+    "teach-me-touch-me-2026|10|английские субтитры": "2026-12-15T15:34:24.036Z",
+    "my-secret-boyfriends-2026|6|английские субтитры": "2026-12-15T15:34:24.036Z"
   },
   "started": true,
   "shows": {
@@ -231,10 +233,10 @@
     "smxm910xh": "KR"
   },
   "links": {
-    "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
+    "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me-2026/",
     "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love/",
-    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends/",
+    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends-2026/",
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
     "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
@@ -422,6 +424,6 @@
       "q": ""
     }
   },
-  "kissDown": "2026-12-15T15:07:19.362Z",
+  "kissDown": false,
   "kissDownTold": false
 }

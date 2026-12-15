@@ -546,6 +546,28 @@
       ],
       "cover": "covers/smxm910xh.jpg",
       "coverV": 1797190847477
+    },
+    {
+      "id": "smxojx17u",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Moral Decay",
+      "ruTitle": "Новичок",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-25",
+      "time": "18:00",
+      "totalEpisodes": 12,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [],
+      "cover": "covers/smxojx17u.jpg",
+      "coverV": 1797330069354
     }
   ]
 }

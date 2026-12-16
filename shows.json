@@ -542,6 +542,15 @@
       "weekdays": [],
       "premiereBatch": 4,
       "perDay": 2,
+      "scheduleChanges": [
+        {
+          "fromEpisode": 7,
+          "weekdays": [
+            5
+          ],
+          "perDay": 2
+        }
+      ],
       "skipDates": [],
       "overrides": {},
       "cover": "covers/smxojx17u.jpg",

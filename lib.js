@@ -20,20 +20,32 @@
 
     const skip = new Set(show.skipDates || []);
     const batch = Math.max(1, parseInt(show.premiereBatch, 10) || 1); // сколько серий в день премьеры
-    const perDay = Math.max(1, parseInt(show.perDay, 10) || 1); // сколько серий в обычный день выхода
+    let perDay = Math.max(1, parseInt(show.perDay, 10) || 1);
     let weekdays = (show.weekdays || []).map(Number);
     let day = parseDate(show.startDate);
     if (!weekdays.length) weekdays = [day.getUTCDay()];
+    const changes = new Map((show.scheduleChanges || [])
+      .filter(change => Number.isInteger(change.fromEpisode) && change.fromEpisode > batch &&
+        change.fromEpisode <= total && change.weekdays.length && change.perDay > 0)
+      .map(change => [change.fromEpisode, change]));
 
     let n = 1;
     for (let i = 0; i < batch && n <= total; i++) eps.push({ n: n++, date: fmtDate(day) });
 
     let guard = 0;
     while (n <= total && guard++ < 3000) {
+      const change = changes.get(n);
+      if (change) {
+        weekdays = change.weekdays;
+        perDay = change.perDay;
+        changes.delete(n);
+      }
       day = addDays(day, 1);
-      if (!weekdays.includes(day.getUTCDay())) continue;
-      if (skip.has(fmtDate(day))) continue; // неделя без серии: всё сдвигается
-      for (let i = 0; i < perDay && n <= total; i++) eps.push({ n: n++, date: fmtDate(day) });
+      const date = fmtDate(day);
+      if (!weekdays.includes(day.getUTCDay()) || skip.has(date)) continue;
+      for (let i = 0; i < perDay && n <= total && !changes.has(n); i++) {
+        eps.push({ n: n++, date });
+      }
     }
 
     // Ручные исправления отдельных серий: { "5": "2026-12-04" } или { "5": "2026-12-04 21:30" }

@@ -368,6 +368,12 @@
   .pvt { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin: 6px 0 4px; }
   .pvt .tl { flex: none; }
   .pvt .tl em span { display: block; } .pvt .tl em u { display: none; }
+  .schedule-change { min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+  .schedule-change .remove-change { margin-top: 8px; }
+  .pvt button.tl { font: inherit; color: inherit; cursor: pointer; }
+  .pvt button.tl[aria-pressed="true"] { outline: 2px solid var(--pink); outline-offset: -2px; }
+  .preview-edit { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--glass); }
+  .preview-edit .btn { margin-top: 8px; }
   .pvwrap { margin-top: 6px; }
   .dlg-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
   #dlg[open] { display: flex; flex-direction: column; overflow: hidden; }
@@ -556,13 +562,28 @@
     <p class="hint">Если ничего не выбрано, серии выходят в день премьеры.</p>
     <div class="three">
       <div><label>Всего серий</label><input type="number" id="total" min="1" max="200" inputmode="numeric" required></div>
-      <div><label>В премьеру</label><input type="number" id="batch" min="1" value="1" inputmode="numeric"></div>
-      <div><label>В обычный день</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
+      <div><label for="batch">Серий в премьеру</label><input type="number" id="batch" min="1" value="1" inputmode="numeric"></div>
+      <div><label for="perday">Серий за раз</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
     </div>
+    <details id="scheduleDetails">
+      <summary>График меняется по ходу сериала</summary>
+      <p class="hint">Укажи первую серию по новому графику, дни выхода и сколько серий выходит за раз. Можно добавить несколько изменений.</p>
+      <div id="scheduleChanges"></div>
+      <button class="btn small ghost" type="button" id="addScheduleChange">+ Смена графика</button>
+    </details>
     <div class="pvwrap" id="pvwrap" hidden>
-      <label>Расписание серий</label>
-      <div class="pvt" id="preview"></div>
-      <p class="hint">Серия не выйдет? Откройте её в «Ближайших» и нажмите «Не выйдет»: она и следующие сдвинутся на неделю.</p>
+      <label id="previewLabel">Расписание серий</label>
+      <p class="hint">Нажми на серию, чтобы задать ей отдельную дату или время.</p>
+      <div class="pvt" id="preview" aria-labelledby="previewLabel"></div>
+      <div class="preview-edit" id="previewEdit" hidden>
+        <strong id="previewEpisode"></strong>
+        <div class="two">
+          <div><label for="previewDate">Дата выхода</label><input id="previewDate" type="date"></div>
+          <div><label for="previewTime">Время по Минску</label><input id="previewTime" type="time"></div>
+        </div>
+        <button class="btn small" type="button" id="previewApply">Применить к серии</button>
+        <button class="btn small ghost" type="button" id="previewReset">Вернуть по графику</button>
+      </div>
     </div>
     <details><summary>Дополнительно</summary>
       <label>Страна</label>
@@ -611,7 +632,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=episode-release"></script>
+<script src="lib.js?v=schedule-changes"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -1059,20 +1080,70 @@ setInterval(renderHero, 60000);
 
 // ---------- форма ----------
 $('country').innerHTML = '<option value="">Определить автоматически</option>' + Object.entries(COUNTRIES).map(([c, v]) => `<option value="${c}">${v[0]}</option>`).join('') + '<option value="none">Не показывать</option>';
-$('days').innerHTML = ORDER.map(d => `<label><input type="checkbox" value="${d}"><span>${DAYN[d]}</span></label>`).join('');
+const dayOptions = (selected = []) => ORDER.map(d => `<label><input type="checkbox" value="${d}" ${selected.includes(d) ? 'checked' : ''}><span>${DAYN[d]}</span></label>`).join('');
+$('days').innerHTML = dayOptions();
 $('ghRepo').value = ls.get('ghRepo') || ''; $('ghToken').value = ls.get('ghToken') || '';
+
+let previewEpisode = null;
+function addScheduleChange(change = {}) {
+  const row = document.createElement('fieldset');
+  row.className = 'schedule-change';
+  row.innerHTML = `<legend>Новый график</legend><div class="two">
+    <label>С какой серии<input class="change-from" type="number" min="2" max="200" inputmode="numeric" required></label>
+    <label>Серий за раз<input class="change-count" type="number" min="1" max="200" inputmode="numeric" required></label>
+    </div><label>Новые дни выхода</label><div class="days">${dayOptions(change.weekdays)}</div>
+    <button class="btn small ghost remove-change" type="button">Убрать смену графика</button>`;
+  row.querySelector('.change-from').value = change.fromEpisode ?? '';
+  row.querySelector('.change-count').value = change.perDay ?? $('perday').value;
+  row.querySelector('.remove-change').onclick = () => { row.remove(); renderPreview(); };
+  $('scheduleChanges').append(row);
+  return row;
+}
+$('addScheduleChange').onclick = () => {
+  addScheduleChange().querySelector('.change-from').focus();
+  renderPreview();
+};
+
+function readScheduleChanges(batch, total) {
+  const entries = [...$('scheduleChanges').querySelectorAll('fieldset')].map(row => {
+    const from = row.querySelector('.change-from');
+    const count = row.querySelector('.change-count');
+    const weekdays = [...row.querySelectorAll('input[type="checkbox"]:checked')].map(day => +day.value);
+    return { from, count, weekdays };
+  });
+  const result = [];
+  for (const { from, count, weekdays } of entries) {
+    const n = from.valueAsNumber;
+    let message = '';
+    if (Number.isFinite(n)) {
+      if (n <= batch) message = 'Укажи серию после премьерных.';
+      else if (total && n > total) message = 'Такой серии нет. Проверь общее количество серий.';
+      else if (entries.filter(entry => entry.from.valueAsNumber === n).length > 1) message = 'Для этой серии уже задана смена графика.';
+      else if (!weekdays.length) message = 'Выбери хотя бы один новый день выхода.';
+    }
+    from.setCustomValidity(message);
+    if (from.validity.valid && count.validity.valid) {
+      result.push({ fromEpisode: n, weekdays, perDay: count.valueAsNumber });
+    }
+  }
+  return result.sort((a, b) => a.fromEpisode - b.fromEpisode);
+}
 
 function readForm() {
   const ovr = {};
   $('ovr').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(l => {
     const m = l.match(/^(\d+)\s+(\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?)$/); if (m) ovr[m[1]] = m[2];
   });
+  const total = +$('total').value || 0;
+  const batch = +$('batch').value || 1;
+  const scheduleChanges = readScheduleChanges(batch, total);
   return {
     id: editing || 's' + Date.now().toString(36),
     country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(), kissName: $('kissName').value.trim(),
-    startDate: $('start').value, time: $('time').value || '20:00', totalEpisodes: +$('total').value || 0,
+    startDate: $('start').value, time: $('time').value || '20:00', totalEpisodes: total,
     weekdays: [...document.querySelectorAll('#days input:checked')].map(i => +i.value),
-    premiereBatch: +$('batch').value || 1, perDay: +$('perday').value || 1,
+    premiereBatch: batch, perDay: +$('perday').value || 1,
+    ...(scheduleChanges.length ? { scheduleChanges } : {}),
     skipDates: $('skip').value.split('\n').map(s => s.trim()).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)),
     overrides: ovr,
   };
@@ -1081,9 +1152,51 @@ function renderPreview() {
   const s = readForm(), t = todayStr(), ok = s.startDate && s.totalEpisodes;
   const eps = ok ? generateEpisodes(s) : [], nx = eps.findIndex(e => e.date >= t);
   $('pvwrap').hidden = !ok;
-  $('preview').innerHTML = eps.map((e, i) => `<div class="tl ${nx < 0 || i < nx ? 'past' : i === nx ? 'nx' : ''}"><strong>${e.n}</strong><em>${tileDate(e.date)}</em></div>`).join('');
+  $('preview').innerHTML = eps.map((e, i) => {
+    const isMoved = Boolean(s.overrides[e.n]);
+    return `<button type="button" data-preview-episode="${e.n}" class="tl ${nx < 0 || i < nx ? 'past' : i === nx ? 'nx' : ''}" aria-pressed="${e.n === previewEpisode}" title="Изменить серию ${e.n}"><strong>${e.n}</strong><em>${tileDate(e.date)}${isMoved ? ' · ' + (e.time || s.time) : ''}</em></button>`;
+  }).join('');
+  if (!eps.some(e => e.n === previewEpisode)) {
+    previewEpisode = null;
+    $('previewEdit').hidden = true;
+  }
 }
-['title','start','time','total','batch','perday','skip','ovr'].forEach(i => $(i).addEventListener('input', renderPreview));
+function openPreviewEpisode(n) {
+  const show = readForm(), episode = generateEpisodes(show).find(e => e.n === n);
+  if (!episode) return;
+  previewEpisode = n;
+  $('previewEpisode').textContent = 'Серия ' + n;
+  $('previewDate').value = episode.date;
+  $('previewTime').value = (episode.time || show.time).padStart(5, '0');
+  $('previewReset').hidden = !show.overrides[n];
+  $('previewEdit').hidden = false;
+  renderPreview();
+  $('previewDate').focus();
+}
+function updatePreviewEpisode(useSchedule) {
+  if (previewEpisode === null) return;
+  const date = $('previewDate').value, time = $('previewTime').value;
+  if (!useSchedule && (!date || !time)) {
+    $(date ? 'previewTime' : 'previewDate').focus();
+    return;
+  }
+  const { overrides } = readForm();
+  if (useSchedule) delete overrides[previewEpisode];
+  else overrides[previewEpisode] = date + ' ' + time;
+  $('ovr').value = Object.entries(overrides).map(([n, value]) => n + ' ' + value).join('\n');
+  const n = previewEpisode;
+  previewEpisode = null;
+  $('previewEdit').hidden = true;
+  renderPreview();
+  $('preview').querySelector(`[data-preview-episode="${n}"]`)?.focus();
+}
+$('preview').addEventListener('click', event => {
+  const button = event.target.closest('[data-preview-episode]');
+  if (button) openPreviewEpisode(+button.dataset.previewEpisode);
+});
+$('previewApply').onclick = () => updatePreviewEpisode(false);
+$('previewReset').onclick = () => updatePreviewEpisode(true);
+['title','start','time','total','batch','perday','skip','ovr','scheduleChanges'].forEach(i => $(i).addEventListener('input', renderPreview));
 $('days').addEventListener('change', renderPreview);
 
 let pendingCover = null; // dataURL новой картинки, 'remove' или null
@@ -1109,6 +1222,9 @@ $('coverFile').onchange = async () => {
 };
 function resetForm() {
   editing = null; pendingCover = null; setCoverPrev(''); $('f').reset(); $('time').value = '20:00'; $('batch').value = 1; $('perday').value = 1;
+  $('scheduleChanges').replaceChildren();
+  $('scheduleDetails').open = false;
+  previewEpisode = null;
   $('formTitle').textContent = 'Новый сериал'; $('saveBtn').textContent = 'Добавить'; renderPreview();
 }
 $('addBtn').onclick = () => { resetForm(); $('dlg').showModal(); };
@@ -1135,7 +1251,7 @@ function skipEpisode(id, n) {
   else s.skipDates = [...new Set([...(s.skipDates || []), date])].sort();
   markDirty(); renderAll();
   undoActive = true;
-  toast(`«${mainName(s)}», серия ${n} не выйдет: график сдвинут на неделю`, 'ok', 12000, 'Отменить', () => {
+  toast(`«${mainName(s)}», серия ${n} не выйдет: даты пересчитаны по графику`, 'ok', 12000, 'Отменить', () => {
     Object.assign(s, JSON.parse(snap)); markDirty(); renderAll(); toast('Возвращено', 'ok', 2000);
   });
 }
@@ -1193,6 +1309,8 @@ function startEdit(id) {
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
   $('batch').value = s.premiereBatch || 1; $('perday').value = s.perDay || 1;
   document.querySelectorAll('#days input').forEach(i => i.checked = (s.weekdays || []).includes(+i.value));
+  (s.scheduleChanges || []).forEach(addScheduleChange);
+  $('scheduleDetails').open = Boolean(s.scheduleChanges?.length);
   $('skip').value = (s.skipDates || []).join('\n');
   $('ovr').value = Object.entries(s.overrides || {}).map(([k, v]) => k + ' ' + v).join('\n');
   setCoverPrev(coverSrc(s));

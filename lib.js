@@ -32,6 +32,11 @@
     let n = 1;
     for (let i = 0; i < batch && n <= total; i++) eps.push({ n: n++, date: fmtDate(day) });
 
+    // При заданной дате обычные серии начинаются с первого подходящего дня.
+    if (show.firstRegularDate > show.startDate) {
+      day = addDays(parseDate(show.firstRegularDate), -1);
+    }
+
     let guard = 0;
     while (n <= total && guard++ < 3000) {
       const change = changes.get(n);

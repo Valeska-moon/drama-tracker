@@ -565,6 +565,14 @@
       <div><label for="batch">Серий в премьеру</label><input type="number" id="batch" min="1" value="1" inputmode="numeric"></div>
       <div><label for="perday">Серий за раз</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
     </div>
+    <details id="regularStartDetails">
+      <summary>Обычные серии после премьеры</summary>
+      <button class="btn small ghost" type="button" id="pairWeekly">По одной серии два дня подряд</button>
+      <p class="hint">Эта кнопка ставит первый выход через неделю после премьеры и отмечает два дня подряд выше. Дату и дни можно поменять.</p>
+      <label for="firstRegularDate">Обычные серии с даты</label>
+      <input id="firstRegularDate" type="date">
+      <p class="hint">Если оставить пустым, сайт возьмёт ближайший выбранный день после премьеры.</p>
+    </details>
     <details id="scheduleDetails">
       <summary>График меняется по ходу сериала</summary>
       <p class="hint">Укажи первую серию по новому графику, дни выхода и сколько серий выходит за раз. Можно добавить несколько изменений.</p>
@@ -632,7 +640,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=schedule-changes"></script>
+<script src="lib.js?v=regular-start"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -1129,6 +1137,23 @@ function readScheduleChanges(batch, total) {
   return result.sort((a, b) => a.fromEpisode - b.fromEpisode);
 }
 
+$('pairWeekly').onclick = () => {
+  const premiere = $('start');
+  if (!premiere.value) {
+    premiere.reportValidity();
+    premiere.focus();
+    return;
+  }
+  const first = new Date(DramaLib.parseDate(premiere.value).getTime() + 7 * 864e5);
+  const weekday = first.getUTCDay();
+  $('firstRegularDate').value = fmtDate(first);
+  $('days').querySelectorAll('input').forEach(input => {
+    input.checked = +input.value === weekday || +input.value === (weekday + 1) % 7;
+  });
+  $('perday').value = 1;
+  renderPreview();
+};
+
 function readForm() {
   const ovr = {};
   $('ovr').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(l => {
@@ -1137,12 +1162,18 @@ function readForm() {
   const total = +$('total').value || 0;
   const batch = +$('batch').value || 1;
   const scheduleChanges = readScheduleChanges(batch, total);
+  const startDate = $('start').value;
+  const firstRegular = $('firstRegularDate');
+  const firstRegularDate = firstRegular.value;
+  const invalidRegularStart = firstRegularDate && startDate && firstRegularDate <= startDate;
+  firstRegular.setCustomValidity(invalidRegularStart ? 'Выбери дату после премьеры.' : '');
   return {
     id: editing || 's' + Date.now().toString(36),
     country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(), kissName: $('kissName').value.trim(),
-    startDate: $('start').value, time: $('time').value || '20:00', totalEpisodes: total,
+    startDate, time: $('time').value || '20:00', totalEpisodes: total,
     weekdays: [...document.querySelectorAll('#days input:checked')].map(i => +i.value),
     premiereBatch: batch, perDay: +$('perday').value || 1,
+    ...(firstRegularDate && !invalidRegularStart ? { firstRegularDate } : {}),
     ...(scheduleChanges.length ? { scheduleChanges } : {}),
     skipDates: $('skip').value.split('\n').map(s => s.trim()).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)),
     overrides: ovr,
@@ -1196,7 +1227,7 @@ $('preview').addEventListener('click', event => {
 });
 $('previewApply').onclick = () => updatePreviewEpisode(false);
 $('previewReset').onclick = () => updatePreviewEpisode(true);
-['title','start','time','total','batch','perday','skip','ovr','scheduleChanges'].forEach(i => $(i).addEventListener('input', renderPreview));
+['title','start','time','total','batch','perday','firstRegularDate','skip','ovr','scheduleChanges'].forEach(i => $(i).addEventListener('input', renderPreview));
 $('days').addEventListener('change', renderPreview);
 
 let pendingCover = null; // dataURL новой картинки, 'remove' или null
@@ -1224,6 +1255,7 @@ function resetForm() {
   editing = null; pendingCover = null; setCoverPrev(''); $('f').reset(); $('time').value = '20:00'; $('batch').value = 1; $('perday').value = 1;
   $('scheduleChanges').replaceChildren();
   $('scheduleDetails').open = false;
+  $('regularStartDetails').open = false;
   previewEpisode = null;
   $('formTitle').textContent = 'Новый сериал'; $('saveBtn').textContent = 'Добавить'; renderPreview();
 }
@@ -1307,6 +1339,8 @@ function startEdit(id) {
   const s = shows.find(x => x.id === id); resetForm(); editing = id;
   $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || ''; $('kissName').value = s.kissName || '';
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
+  $('firstRegularDate').value = s.firstRegularDate || '';
+  $('regularStartDetails').open = Boolean(s.firstRegularDate);
   $('batch').value = s.premiereBatch || 1; $('perday').value = s.perDay || 1;
   document.querySelectorAll('#days input').forEach(i => i.checked = (s.weekdays || []).includes(+i.value));
   (s.scheduleChanges || []).forEach(addScheduleChange);

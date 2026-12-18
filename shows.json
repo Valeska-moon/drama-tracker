@@ -594,6 +594,28 @@
       "translated": [],
       "cover": "covers/smxovo4zi.jpg",
       "coverV": 1797349809726
+    },
+    {
+      "id": "smxswrjxk",
+      "country": "",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "One's Way Home",
+      "ruTitle": "Летящие чайки никогда не приземляются",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-24",
+      "time": "20:00",
+      "totalEpisodes": 10,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [],
+      "cover": "covers/smxswrjxk.jpg",
+      "coverV": 1797593513384
     }
   ]
 }

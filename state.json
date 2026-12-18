@@ -70,7 +70,8 @@
     "smxhnoh24": false,
     "smxm910xh": true,
     "smxojx17u": false,
-    "smxovo4zi": false
+    "smxovo4zi": false,
+    "smxswrjxk": false
   },
   "mkv": {},
   "mkvDown": true,
@@ -446,6 +447,10 @@
       "q": ""
     },
     "smxovo4zi": {
+      "kid": null,
+      "q": ""
+    },
+    "smxswrjxk": {
       "kid": null,
       "q": ""
     }

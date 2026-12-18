@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.15
+// @version      1.16
 // @description  По кнопке сам обновляет страницу сериала и сигналит, когда появилась новая серия. После сигнала выключается.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -31,26 +31,28 @@
   // ---- поиск номеров серий на странице ----
   function episodes() {
     const found = new Set();
-    // "Episode 03", "Episode 01 - 08" (любой дефис/тире), "EP 5"
-    const re = /(?:episodes?|ep\.?)\s*0*(\d{1,3})(?:\s*[^\w\s]{1,4}\s*0*(\d{1,3}))?(?!\d)/gi;
+    // Список выходов: "Episode 03" или заголовок "GAGA - Episode 01 - 04".
+    const re = /^(?:episodes?|ep\.?)\s*0*(\d{1,3})(?!\d)(?:\s*[-‐‑‒–—−]\s*0*(\d{1,3})(?!\d))?/i;
     const add = (a, b) => { a = +a; b = b ? +b : a; if (b < a || b - a > 80) b = a; for (let i = a; i <= b; i++) found.add(i); };
-    const scan = txt => {
+    const scan = (txt, heading = false) => {
       txt = txt.replace(/[\s\u00a0\u200b-\u200f]+/g, ' ').trim();
-      if (!txt || txt.length > 40 || !/^(?:episodes?|ep\.?)\s*0*\d/i.test(txt)) return;
-      let m; re.lastIndex = 0;
-      while ((m = re.exec(txt))) add(m[1], m[2]);
+      if (heading) txt = txt.replace(/^.{1,40}?\s+[-‐‑‒–—−]\s+(?=(?:episodes?|ep\.?)\s*\d)/i, '');
+      if (txt.length > 40) return;
+      const match = txt.match(re);
+      if (match) add(match[1], match[2]);
     };
     const els = document.querySelectorAll('body *');
     els.forEach(el => {
       if (el.closest('#bl-watch') || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName)) return;
       let own = '';
       el.childNodes.forEach(n => { if (n.nodeType === 3) own += n.nodeValue; });
-      scan(own);
+      if (el.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')) scan(el.textContent || '', true);
+      else scan(own);
     });
     if (!found.size) {
       // запасной путь: видимый текст страницы построчно (не зависит от разметки)
       const panel = document.getElementById('bl-watch'); if (panel) panel.style.display = 'none';
-      (document.body.innerText || '').split(/\n+/).forEach(scan);
+      (document.body.innerText || '').split(/\n+/).forEach(line => scan(line));
       if (panel) panel.style.display = '';
     }
     if (!found.size) els.forEach(el => { if (!el.closest('#bl-watch')) scan(el.textContent || ''); });
@@ -113,7 +115,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.15</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.16</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

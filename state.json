@@ -52,13 +52,14 @@
     "its-just-business-2026|8|английские субтитры": "2026-12-17T15:52:11.347Z",
     "the-grim-lover-2026|4|английские субтитры": "2026-12-18T15:08:02.268Z",
     "the-scent-of-karma-2026|10|английские субтитры": "2026-12-19T16:14:27.882Z",
-    "the-scent-of-karma-2026|12|английские субтитры": "2026-12-20T14:11:28.263Z"
+    "the-scent-of-karma-2026|12|английские субтитры": "2026-12-20T14:11:28.263Z",
+    "gun-shot-2026|5|английские субтитры": "2026-12-20T15:47:32.112Z"
   },
   "started": true,
   "shows": {
     "smwqoeznv": true,
     "smwqoisuc": true,
-    "smwqonc4m": false,
+    "smwqonc4m": true,
     "smwqopgtl": true,
     "smwqorxej": true,
     "smwqp3byh": true,
@@ -167,7 +168,8 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "next": {}
     },

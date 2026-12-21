@@ -362,6 +362,7 @@ const showName = (s) => s.ruMain && s.ruTitle ? s.ruTitle : s.title;
 function genSt(n) {
   if (!gState[n.id]) gState[n.id] = { series: ls.get('gs_' + n.id) || '', ep: 0, v: {} };
   const st = gState[n.id];
+  if (!showsReady) return { ...st, ep: st.ep || 1 }; // не терять выбранный сериал во время загрузки
   const sh = activeShows.find(x => x.id === st.series) || activeShows[0];
   const sid = sh?.id || '';
   if (st.series !== sid) { st.series = sid; st.ep = 0; }
@@ -524,26 +525,54 @@ $('f').addEventListener('submit', (e) => {
 const ADJ = { TH: 'тайский', JP: 'японская', CN: 'китайская', KR: 'корейская', TW: 'тайваньская', HK: 'гонконгская' };
 const typeText = (c) => c === 'TH' ? 'тайский лакорн / дорама' : `${ADJ[c]} дорама / лакорн`;
 let shows = [], activeShows = [], finishedShows = new Set(), autoC = {};
-function hasFinished(show, now) {
-  const episodes = DramaLib.generateEpisodes(show);
-  return episodes.length > 0 && episodes.length === Number(show.totalEpisodes) &&
-    episodes.every(ep => DramaLib.episodeReleaseMs(show, ep) <= now);
+// Для переводчика сериал закончен только после отметки «Готово» на финале.
+function hasFinished(show) {
+  const last = Number(show.totalEpisodes);
+  return Number.isSafeInteger(last) && last > 0 && Array.isArray(show.translated) &&
+    show.translated.some(n => Number(n) === last);
 }
+let savedShows = [], showsReady = false;
+function readSnapshot(key) {
+  try { return JSON.parse(ls.get(key) || 'null'); } catch { return null; }
+}
+function useRecentSave() {
+  const saved = readSnapshot('lastSave');
+  if (Array.isArray(saved?.shows) && Date.now() - saved.t < 20 * 60e3) savedShows = saved.shows;
+}
+function refreshNotesShows() {
+  // «Готово» сначала меняет черновик на этом устройстве, сохранение в репозиторий асинхронно.
+  showsReady = true;
+  const draft = readSnapshot('draft');
+  shows = Array.isArray(draft?.shows) ? draft.shows : savedShows;
+  finishedShows = new Set(shows.filter(hasFinished).map(s => s.id));
+  activeShows = shows.filter(s => !finishedShows.has(s.id));
+  const select = $('gShow'), prev = select.value;
+  select.innerHTML = '<option value="">Выбери сериал</option>' + activeShows.map(s => `<option value="${esc(s.id)}">${esc(showName(s))}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
+  if (prev === '__manual' || activeShows.some(s => s.id === prev)) select.value = prev;
+  if (notes.length) render();
+}
+window.addEventListener('storage', e => {
+  if (e.key !== 'draft' && e.key !== 'lastSave') return;
+  if (e.key === 'lastSave') useRecentSave();
+  refreshNotesShows();
+});
+window.addEventListener('pageshow', e => {
+  if (e.persisted) { useRecentSave(); refreshNotesShows(); }
+});
 $('gType').innerHTML = Object.keys(ADJ).map(k => `<option value="${k}">${typeText(k)}</option>`).join('');
 (async () => {
   // Pages обновляется с задержкой 1–3 мин: только что добавленный сериал виден только в самом репозитории, поэтому читаем оттуда, если есть токен
+  let showsFromPages = false;
   const rawGet = async (f) => {
     const repo = ls.get('ghRepo'), token = ls.get('ghToken');
     if (repo && token) { try { const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (r.ok) return await r.json(); } catch {} }
+    if (f === 'shows.json') showsFromPages = true;
     const r = await fetch(f + '?' + Date.now()); return r.ok ? await r.json() : {};
   };
-  try { shows = (await rawGet('shows.json')).shows || []; } catch {}
-  const now = Date.now();
-  finishedShows = new Set(shows.filter(s => hasFinished(s, now)).map(s => s.id));
-  activeShows = shows.filter(s => !finishedShows.has(s.id));
+  try { savedShows = (await rawGet('shows.json')).shows || []; } catch {}
+  if (showsFromPages) useRecentSave();
   try { autoC = (await rawGet('state.json')).countries || {}; } catch {}
-  if (notes.length) render();
-  $('gShow').innerHTML = '<option value="">Выбери сериал</option>' + activeShows.map(s => `<option value="${esc(s.id)}">${esc(s.ruMain && s.ruTitle ? s.ruTitle : s.title)}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
+  refreshNotesShows();
 })();
 $('gShow').onchange = () => {
   $('gMore').open = $('gShow').value === '__manual';

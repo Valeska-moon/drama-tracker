@@ -712,9 +712,9 @@ function short(dateStr) { const d = new Date(dateStr + 'T00:00:00Z'); return `${
 
 // ---------- перевод ----------
 const yday = () => fmtDate(new Date(DramaLib.parseDate(todayStr()).getTime() - 864e5));
-function migrateTr(s) { // у сериала ещё нет отметок: всё, что вышло раньше вчера, считаем переведённым
+function migrateTr(s) { // перенос старых отметок: финалу всегда нужно явное «Готово»
   if (Array.isArray(s.translated)) return false;
-  const y = yday(); s.translated = generateEpisodes(s).filter(e => e.date < y).map(e => +e.n); return true;
+  const y = yday(); s.translated = generateEpisodes(s).filter(e => e.date < y && +e.n !== +s.totalEpisodes).map(e => +e.n); return true;
 }
 const skOf = (s) => new Set((s.noTr || []).map(Number));
 const trOf = (s) => new Set((s.translated || []).map(Number));

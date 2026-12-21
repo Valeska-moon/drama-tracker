@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261202-1730">
+<meta name="build" content="20261221-add-episode">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -66,8 +66,17 @@
   .topacts { display: flex; align-items: center; gap: 8px; }
   .nbtn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
   .top h1 { white-space: nowrap; }
-  @media (max-width: 400px) { .topacts .lg { display: none; } }
-  @media (max-width: 640px) { .topacts .nbtn { display: none !important; } .topacts { gap: 6px; } .topacts .main { padding: 10px 14px; } .top { gap: 8px; } .logo { gap: 7px; } }
+  @media (max-width: 640px) {
+    .topacts .nbtn { display: none !important; }
+    .topacts { gap: 6px; }
+    .topacts .btn { padding: 9px 11px; font-size: 13px; }
+    .top { gap: 8px; flex-wrap: wrap; }
+    .logo { gap: 7px; }
+  }
+  @media (max-width: 360px) {
+    .topacts { flex: 1 1 100%; }
+    .topacts .btn { flex: 1; }
+  }
 
   /* главный экран — как обложка слайда */
   .hero { position: relative; overflow: hidden; text-align: left; padding: 20px 24px 22px;
@@ -380,6 +389,23 @@
   .dlg { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; }
   .dlghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 26px 6px; flex: none; }
   .dlghead h2 { margin: 0; }
+  #epDlg[open] { display: flex; flex-direction: column; width: min(460px, calc(100vw - 20px)); overflow: hidden; }
+  #epDlg select { appearance: auto; }
+  #epDlg [hidden] { display: none !important; }
+  .epbody { padding-bottom: 16px; }
+  .epbody > .hint { margin: 6px 0 0; }
+  .epnext { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 10px 12px; margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); }
+  .epnext b { color: var(--pink); }
+  .epnext span { color: var(--ash); font-size: 13px; }
+  #epDateHint, #epStatus { margin: 8px 0 0; }
+  #epBeforeLast { color: var(--pale); margin: 5px 0 0; }
+  #epEmpty { padding-bottom: 12px; }
+  #epEmpty .btn { margin-top: 12px; }
+  .btn:disabled { opacity: .48; cursor: default; }
+  @media (max-width: 640px) {
+    #epDlg[open] { position: fixed; inset: 50dvh auto auto 50vw; transform: translate(-50%, -50%); margin: 0; max-height: calc(100dvh - 20px - env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 350px) { #epDlg .dlg-foot .btn { padding-inline: 8px; font-size: 14px; } }
   .dlgx { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--bone); font-size: 16px; cursor: pointer; display: grid; place-items: center; padding: 0; }
   .dlgx:hover { border-color: var(--pink); color: var(--pink); }
   .dlgbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 26px 8px; }
@@ -445,6 +471,10 @@
     .row { flex-wrap: wrap; row-gap: 10px; } .row .n { flex: 1 1 calc(100% - 66px); } .row .t { order: 3; margin-left: 60px; font-size: 16px; gap: 10px; } .row .ra { order: 4; margin-left: auto; }
     .savebar { border-radius: 24px; flex-direction: column; align-items: stretch; text-align: center; padding: 12px; }
   }
+  @media (max-width: 380px) {
+    .row .t { margin-left: 0; min-width: 0; flex-wrap: wrap; white-space: normal; }
+    .srx .acts .btn { padding-inline: 8px; }
+  }
   .qrow { cursor: pointer; } .qrow .n b, .qrow .n small { cursor: text; user-select: text; }
   .qgrid { display: grid; gap: 10px; margin-top: 16px; padding: 0 26px; }
   .qgrid .btn { text-align: center; justify-content: center; }
@@ -487,7 +517,7 @@
 <main>
   <div class="top">
     <a class="logo" id="logoRef" href="./" title="Обновить страницу"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L58 38 L96 50 L58 62 L50 96 L42 62 L4 50 L42 38Z"/></svg><h1>Lumera Subs</h1></a>
-    <div class="topacts"><a class="btn nbtn" href="notes.html" aria-label="Заметки"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Заметки</span></a><button class="btn main" id="addBtn" type="button">+ Добавить<span class="lg"> сериал</span></button></div>
+    <div class="topacts"><a class="btn nbtn" href="notes.html" aria-label="Заметки"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Заметки</span></a><button class="btn" id="addBtn" type="button" aria-label="Добавить сериал">+ Сериал</button><button class="btn main" id="addEpBtn" type="button" aria-label="Добавить серию" disabled>+ Серия</button></div>
   </div>
 
   <div class="topgrid"><div class="hero" id="hero"></div><section id="stTop"><div id="stBody"></div></section></div>
@@ -513,7 +543,7 @@
   </section>
 
   <footer>
-    <details><summary>Настройки сохранения</summary>
+    <details id="saveSettings"><summary>Настройки сохранения</summary>
       <div class="box">
         <label>Репозиторий на GitHub</label><input type="text" id="ghRepo" placeholder="логин/drama-tracker" autocomplete="off">
         <label>Токен доступа (хранится только в этом браузере)</label><input type="password" id="ghToken" autocomplete="off">
@@ -533,7 +563,7 @@
 
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="savebar" id="savebar" hidden>
-  <span id="status">Есть несохранённые изменения</span>
+  <span id="status" role="status">Есть несохранённые изменения</span>
   <button class="btn main" id="pushBtn" type="button">Сохранить и обновить календарь</button>
 </div>
 
@@ -616,6 +646,37 @@
   </form>
 </dialog>
 
+<dialog id="epDlg" aria-labelledby="epTitle">
+  <form id="epForm" class="dlg">
+    <div class="dlghead"><h2 id="epTitle">Добавить серию</h2><button class="dlgx" id="epClose" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="dlgbody epbody">
+      <div id="epEmpty" hidden>
+        <p class="hint">Сначала добавь сериал. Потом к нему можно будет добавить серию.</p>
+        <button class="btn main" id="epNewShow" type="button">Добавить сериал</button>
+      </div>
+      <div id="epPick">
+        <p class="hint">Выбери сериал и проверь дату выхода.</p>
+        <label for="epShow">Сериал</label>
+        <select id="epShow" required></select>
+        <p class="hint" id="epStatus" role="status" hidden></p>
+        <div id="epFields" hidden>
+          <div class="epnext"><b id="epNumber" aria-live="polite"></b><span id="epDateLabel"></span></div>
+          <div class="two">
+            <div><label for="epDate">Дата выхода</label><input id="epDate" type="date" required aria-describedby="epDateHint"></div>
+            <div><label for="epTime">Время по Минску</label><input id="epTime" type="time" required></div>
+          </div>
+          <p class="hint" id="epDateHint">Дата и время взяты из графика. Их можно поменять.</p>
+          <p class="hint" id="epBeforeLast" role="status" hidden>Эта дата раньше выхода предыдущей серии. Проверь дату.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="epCancel" type="button">Отмена</button>
+      <button class="btn main" id="epSubmit" type="submit" disabled>Добавить серию</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="qdlg">
   <form class="dlg" method="dialog">
     <h2 id="qdTitle"></h2>
@@ -653,7 +714,7 @@ let shows = [], editing = null, dirty = false;
 
 const ls = {
   get: (k) => { try { return localStorage.getItem(k) } catch { return null } },
-  set: (k, v) => { try { localStorage.setItem(k, v) } catch {} },
+  set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } },
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
@@ -938,7 +999,7 @@ function renderList() {
           <div class="tiles" style="--n:${N}" data-ref="${Math.max(0, ref - (matchMedia('(max-width: 640px)').matches ? 0 : 2))}" data-sid="${s.id}">${eps.map((e, idx) => { const past = idx < nxI || nxI < 0, t = tset.has(+e.n); return `<div class="tl ${past ? 'past' : idx === nxI ? 'nx' : ''}${past && t ? ' tr' : ''}${past && !t ? ' wait' : ''}"${past ? ` data-tr="${s.id}|${e.n}" title="${t ? 'Переведена: нажмите, чтобы снять отметку' : 'Нажмите, когда переведёте'}"` : ''}><strong>${e.n}</strong><em>${tileDate(e.date)}</em></div>`; }).join('')}</div>
           <button class="tarr" data-win="${s.id}|1" aria-label="Позже" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         ${edits.length ? `<div class="edits"><div class="meta">Правки графика</div><div class="chips">${edits.join('')}</div></div>` : ''}
-        ${linkBtns(s) ? `<div class="alinks srl">${linkBtns(s)}${capLink(s, true)}</div>` : (capLink(s, true) ? `<div class="alinks srl">${capLink(s, true)}</div>` : '')}<div class="acts"><button class="btn small main" data-e="${s.id}">Изменить</button><button class="btn small ghost del" data-d="${s.id}">Удалить</button></div></div></div>`;
+        ${linkBtns(s) ? `<div class="alinks srl">${linkBtns(s)}${capLink(s, true)}</div>` : (capLink(s, true) ? `<div class="alinks srl">${capLink(s, true)}</div>` : '')}<div class="acts"><button type="button" class="btn small main" data-add-ep="${esc(s.id)}">+ Серия</button><button type="button" class="btn small" data-e="${s.id}" aria-label="Изменить сериал">Настройки</button><button class="btn small ghost del" data-d="${s.id}">Удалить</button></div></div></div>`;
     }
     return `<article class="sr${isOpen ? ' open' : ''}">
       <div class="srh" data-tog="${s.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
@@ -1322,10 +1383,11 @@ $('hero').addEventListener('click', onEpClick);
 
 $('list').addEventListener('click', (ev) => {
   const t = ev.target, q = (sel) => t.closest(sel);
-  const us = q('[data-us]'), uo = q('[data-uo]'), eb = q('[data-e]'), db = q('[data-d]'), wb = q('[data-win]'), tg = q('[data-tog]');
+  const us = q('[data-us]'), uo = q('[data-uo]'), ab = q('[data-add-ep]'), eb = q('[data-e]'), db = q('[data-d]'), wb = q('[data-win]'), tg = q('[data-tog]');
   if (us) { const [id, date] = us.dataset.us.split('|'); const s = shows.find(x => x.id === id); s.skipDates = (s.skipDates || []).filter(x => x !== date); markDirty(); renderAll(); }
   else if (uo) { const [id, n] = uo.dataset.uo.split('|'); const s = shows.find(x => x.id === id); delete s.overrides[n]; markDirty(); renderAll(); }
   else if (ev.target.closest('[data-tr]')) { const el = ev.target.closest('[data-tr]'), [id, n] = el.dataset.tr.split('|'); setTr(id, n, !trOf(shows.find(x => x.id === id)).has(+n)); }
+  else if (ab) openAddEpisode(ab.dataset.addEp);
   else if (eb) startEdit(eb.dataset.e);
   else if (db) { if (confirm('Удалить сериал? Его серии пропадут из календаря после сохранения.')) { shows = shows.filter(s => s.id !== db.dataset.d); markDirty(); renderAll(); } }
   else if (wb) { const [id, dir] = wb.dataset.win.split('|'); const sc = wb.parentElement.querySelector('.tiles'); sc.scrollBy({ left: +dir * sc.clientWidth * 0.8, behavior: 'smooth' }); }
@@ -1362,9 +1424,93 @@ $('f').addEventListener('submit', (ev) => {
   $('dlg').close(); markDirty(); renderAll();
 });
 
+// ---------- добавить серию к существующему сериалу ----------
+const MAX_EPISODES = Number($('total').max);
+const episodeDayFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const episodeTime = (s, e) => (e.time || s.time || '20:00').padStart(5, '0');
+function addEpisodePreview(s) {
+  const count = Number(s?.totalEpisodes);
+  if (!s?.startDate || !Number.isInteger(count) || count < 1) return { error: 'Сначала проверь дату премьеры и количество серий в настройках сериала.' };
+  if (count >= MAX_EPISODES) return { error: 'Для этого сериала уже добавлено максимальное количество серий.' };
+  const n = count + 1, episodes = generateEpisodes({ ...s, totalEpisodes: n });
+  const e = episodes.find(x => x.n === n);
+  if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return { error: 'Не получилось предложить дату. Проверь график в настройках сериала.' };
+  return { n, date: e.date, time: episodeTime(s, e), previous: episodes.find(x => x.n === count) };
+}
+function readEpisodeSelection() {
+  const s = shows.find(x => x.id === $('epShow').value);
+  return { s, next: s ? addEpisodePreview(s) : null };
+}
+function updateEpisodeDateHint() {
+  const date = $('epDate').value, time = $('epTime').value;
+  const { s, next } = readEpisodeSelection();
+  $('epDateLabel').textContent = date && time ? episodeDayFormat.format(DramaLib.parseDate(date)).replace(/\sг\.$/, '') + ' · ' + time : '';
+  $('epBeforeLast').hidden = !(next?.previous && date && time && epMs(s, { date, time }) < epMs(s, next.previous));
+  if (!next?.n || !date || !time) {
+    $('epDateHint').textContent = 'Укажи дату и время выхода.';
+    return;
+  }
+  const msg = date === next.date && time === next.time ? 'По текущему графику.' : 'Только для этой серии.';
+  $('epDateHint').textContent = epMs(s, { date, time }) <= Date.now() ? msg + ' Серия появится в списке «Ждут перевода».' : msg + ' Серия появится в расписании.';
+}
+function updateEpisodeSelection() {
+  const { next } = readEpisodeSelection();
+  const ok = Boolean(next?.n);
+  $('epStatus').hidden = !next?.error;
+  $('epStatus').textContent = next?.error || '';
+  $('epFields').hidden = !ok;
+  $('epDate').disabled = $('epTime').disabled = $('epSubmit').disabled = !ok;
+  $('epNumber').textContent = ok ? 'Серия ' + next.n : '';
+  $('epDate').value = ok ? next.date : '';
+  $('epTime').value = ok ? next.time : '';
+  updateEpisodeDateHint();
+}
+function openAddEpisode(id) {
+  const select = $('epShow'), ordered = shows.slice().sort((a, b) => mainName(a).localeCompare(mainName(b), 'ru'));
+  const opts = ordered.map(s => new Option(mainName(s), s.id));
+  const placeholder = new Option('Выбери сериал', '', true, true);
+  placeholder.disabled = true;
+  select.replaceChildren(placeholder, ...opts);
+  select.value = shows.some(s => s.id === id) ? id : ordered.length === 1 ? ordered[0].id : '';
+  select.disabled = !ordered.length;
+  $('epPick').hidden = !ordered.length;
+  $('epEmpty').hidden = Boolean(ordered.length);
+  $('epSubmit').hidden = !ordered.length;
+  updateEpisodeSelection();
+  $('epDlg').showModal();
+  (ordered.length ? select : $('epNewShow')).focus({ preventScroll: true });
+}
+$('addEpBtn').onclick = () => openAddEpisode();
+$('epShow').onchange = updateEpisodeSelection;
+$('epDate').oninput = $('epTime').oninput = updateEpisodeDateHint;
+$('epCancel').onclick = $('epClose').onclick = () => $('epDlg').close();
+$('epNewShow').onclick = () => { $('epDlg').close(); $('addBtn').click(); };
+$('epDlg').addEventListener('click', ev => { if (ev.target === $('epDlg')) $('epDlg').close(); });
+$('epForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const { s, next } = readEpisodeSelection(), date = $('epDate').value, time = $('epTime').value;
+  if (!next?.n || !date || !time) return;
+  const n = next.n, updated = { ...s, totalEpisodes: n };
+  if (date !== next.date || time !== next.time) updated.overrides = { ...s.overrides, [n]: date + ' ' + time };
+  // Если число серий раньше уменьшали, старая отметка новой серии не должна вернуться.
+  for (const key of ['translated', 'noTr']) if (Array.isArray(s[key]) && s[key].some(x => +x === n)) updated[key] = s[key].filter(x => +x !== n);
+  if (s.tlog && Object.hasOwn(s.tlog, n)) { updated.tlog = { ...s.tlog }; delete updated.tlog[n]; }
+  shows[shows.indexOf(s)] = updated;
+  if (openId === s.id) {
+    const aired = generateEpisodes(updated).every(e => epMs(updated, e) <= Date.now());
+    if (lf !== 'all') lf = aired ? 'done' : 'run';
+  }
+  const msg = '«' + mainName(s) + '», серия ' + n;
+  $('epDlg').close();
+  const local = markDirty();
+  renderAll();
+  if (!autoOn()) setStatus(msg + (local ? ': добавлена в черновик этого браузера.' : ': черновик не сохранился. Не закрывай страницу.'), local ? '' : 'bad');
+  (Array.from($('list').querySelectorAll('[data-add-ep]')).find(el => el.dataset.addEp === s.id) || $('addEpBtn')).focus({ preventScroll: true });
+});
+
 // ---------- сохранение ----------
 function setStatus(t, cls) { $('status').innerHTML = cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t); }
-let saveTimer = null, saving = false, again = false, toastT = null;
+let saveTimer = null, saving = false, revision = 0, toastT = null;
 const autoOn = () => !!(ls.get('ghRepo') && ls.get('ghToken'));
 let undoActive = false;
 function toast(t, cls, ms, actLabel, actFn) {
@@ -1373,11 +1519,17 @@ function toast(t, cls, ms, actLabel, actFn) {
   clearTimeout(toastT); if (ms) toastT = setTimeout(() => { el.hidden = true; undoActive = false; }, ms);
 }
 function markDirty() {
-  dirty = true; ls.set('draft', JSON.stringify({ shows }));
+  dirty = true; revision++;
+  const local = ls.set('draft', JSON.stringify({ shows }));
   if (autoOn()) {
     $('savebar').hidden = true; toast('Сохраняю…');
     clearTimeout(saveTimer); saveTimer = setTimeout(() => doSave(true), 1200);
-  } else { $('savebar').hidden = false; setStatus('Есть несохранённые изменения'); }
+  } else {
+    $('savebar').hidden = false;
+    $('pushBtn').textContent = 'Настроить сохранение';
+    setStatus(local ? 'Пока только в этом браузере.' : 'Черновик не сохранился. Не закрывай страницу.', local ? '' : 'bad');
+  }
+  return local;
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty && autoOn()) { clearTimeout(saveTimer); doSave(true); } });
 window.addEventListener('beforeunload', (e) => { if (dirty && !autoOn()) { e.preventDefault(); e.returnValue = ''; } });
@@ -1395,21 +1547,33 @@ $('passSave').onclick = async () => {
     ls.set('lsAuth', hash); $('sitePass').value = ''; st.textContent = 'Готово. Новый пароль начнёт действовать на сайте через 1–2 минуты; на других устройствах его спросят заново.';
   } catch (e) { st.textContent = 'Не получилось: ' + e.message; }
 };
-$('ghSave').onclick = () => { ls.set('ghRepo', $('ghRepo').value.trim()); ls.set('ghToken', $('ghToken').value.trim()); $('cfgStatus').textContent = 'Настройки запомнены.'; };
+$('ghSave').onclick = () => {
+  ls.set('ghRepo', $('ghRepo').value.trim()); ls.set('ghToken', $('ghToken').value.trim());
+  $('cfgStatus').textContent = autoOn() ? 'Настройки запомнены.' : 'Для сохранения нужны репозиторий и токен.';
+  $('pushBtn').textContent = autoOn() ? 'Сохранить и обновить календарь' : 'Настроить сохранение';
+};
 $('subShow').onclick = () => { ls.set('subDone', ''); renderSub(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 $('dl').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify({ shows }, (k, v) => (k[0] === '_' ? undefined : v), 2)], { type: 'application/json' }));
   a.download = 'shows.json'; a.click();
 };
-$('pushBtn').onclick = () => doSave(false);
+$('pushBtn').onclick = () => {
+  if (!autoOn()) { $('saveSettings').open = true; $('ghRepo').focus(); return; }
+  doSave(false);
+};
 async function doSave(auto) {
   const repo = ls.get('ghRepo'), token = ls.get('ghToken');
   if (!repo || !token) { $('savebar').hidden = false; return setStatus('Сначала заполните настройки сохранения внизу страницы.', 'bad'); }
-  if (saving) { again = true; return; }
-  saving = true; again = false;
+  if (saving) return;
+  saving = true;
+  const snapshot = shows.slice(), version = revision;
+  let retryNewer = false;
   if (!auto) setStatus('Сохраняю…');
   try {
+    // За время двух запросов новая серия может быть уже в черновике.
+    const source = JSON.stringify({ shows: snapshot }, (k, v) => (k[0] === '_' ? undefined : v), 2);
+    const calendar = DramaLib.buildICS(snapshot);
     const h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
     const putB64 = async (path, b64) => {
       const url = `https://api.github.com/repos/${repo}/contents/${path}`;
@@ -1419,26 +1583,30 @@ async function doSave(auto) {
       if (!r.ok) throw new Error((await r.json()).message || r.status);
     };
     const putFile = (path, text) => { let bin = ''; new TextEncoder().encode(text).forEach(b => bin += String.fromCharCode(b)); return putB64(path, btoa(bin)); };
-    for (const s of shows) if (s._coverNew && s._coverData) await putB64(s.cover, s._coverData.split(',')[1]);
-    await putFile('shows.json', JSON.stringify({ shows }, (k, v) => (k[0] === '_' ? undefined : v), 2));
-    await putFile('calendar.ics', DramaLib.buildICS(shows));
-    shows.forEach(s => delete s._coverNew);
-    try { ls.set('lastSave', JSON.stringify({ t: Date.now(), shows }, (k, v) => (k[0] === '_' ? undefined : v))); } catch {}
+    for (const s of snapshot) if (s._coverNew && s._coverData) await putB64(s.cover, s._coverData.split(',')[1]);
+    await putFile('shows.json', source);
+    await putFile('calendar.ics', calendar);
+    const uploadedCovers = new Map(snapshot.filter(s => s._coverNew).map(s => [s.id, s._coverData]));
+    shows.forEach(s => { if (s._coverNew && uploadedCovers.get(s.id) === s._coverData) delete s._coverNew; });
+    ls.set('lastSave', JSON.stringify({ t: Date.now(), shows: JSON.parse(source).shows }));
+    retryNewer = version !== revision;
+    if (retryNewer) return;
     dirty = false; ls.set('draft', '');
     if (auto) { if (!undoActive) toast('Сохранено, календарь обновится через пару минут', 'ok', 3500); }
     else { setStatus('Сохранено. Календарь обновится в течение пары минут.', 'ok'); setTimeout(() => { if (!dirty) $('savebar').hidden = true; }, 6000); }
   } catch (e) {
-    $('savebar').hidden = false; setStatus('Не удалось сохранить: ' + e.message + '. Нажмите, чтобы повторить.', 'bad'); $('toast').hidden = true;
+    $('savebar').hidden = false; $('pushBtn').textContent = 'Повторить сохранение';
+    setStatus('Не удалось завершить сохранение: ' + e.message + '.', 'bad'); $('toast').hidden = true;
   } finally {
     saving = false;
-    if (again && dirty) { clearTimeout(saveTimer); saveTimer = setTimeout(() => doSave(true), 600); }
+    if (retryNewer && dirty) { clearTimeout(saveTimer); saveTimer = setTimeout(() => doSave(true), 600); }
   }
 }
 
 // ---------- автообновление: если на сайте новая версия, перезагружаем страницу ----------
 async function checkUpdate() {
   try {
-    if ($('dlg').open || $('mv').open || dirty) return;
+    if ($('dlg').open || $('epDlg').open || $('mv').open || dirty) return;
     const cur = document.querySelector('meta[name=build]').content;
     const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store' });
     const m = (await r.text()).match(/<meta name="build" content="([^"]+)"/);
@@ -1471,6 +1639,7 @@ $('logoRef').addEventListener('click', (e) => { e.preventDefault(); if (dirty &&
   { let ch = false; shows.forEach(x => { if (migrateTr(x)) ch = true; }); if (ch) markDirty(); }
   const nx = allEpisodes().find(x => x.ms > Date.now() - 3 * 3600e3); if (nx) { goDate(nx.e.date); const m0 = mondayOf(todayStr()); if (DramaLib.parseDate(nx.e.date) - DramaLib.parseDate(m0) < 14 * 864e5) calStart = m0; }
   renderAll(); renderPreview();
+  $('addEpBtn').disabled = false;
 })();
 
 // Выделение текста для копирования не должно срабатывать как нажатие на карточку

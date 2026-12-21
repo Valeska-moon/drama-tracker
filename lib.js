@@ -12,11 +12,50 @@
   const fmtDate = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
   const addDays = (d, n) => new Date(d.getTime() + n * 864e5);
 
+  const hasEpisodeDates = (show) => Boolean(show?.episodeDates && typeof show.episodeDates === 'object' && !Array.isArray(show.episodeDates));
+  const readEpisodeStamp = (value) => {
+    const m = String(value || '').trim().match(/^(\d{4}-\d{2}-\d{2})(?:\s+([01]?\d|2[0-3]):([0-5]\d))?$/);
+    if (!m || fmtDate(parseDate(m[1])) !== m[1]) return null;
+    return { date: m[1], ...(m[2] ? { time: pad(m[2]) + ':' + m[3] } : {}) };
+  };
+
+  // Подписи ВК: изменяем только номер в первой строке, не описание.
+  const vkTitle = /^([^\r\n]*?)(\d+|\{\{n\}\})(?:[ \t]*\/[ \t]*(\d+))?([ \t]+серия[ \t]*\|[ \t]*Русские субтитры)/i;
+  const isVkCaption = (body) => vkTitle.test(String(body || ''));
+  const positiveTotal = n => Number.isSafeInteger(Number(n)) && +n > 0 ? Number(n) : 0;
+  function formatVkCaption(body, total, episode) {
+    return String(body || '').replace(vkTitle, (_, title, current, previousTotal, suffix) => {
+      const count = positiveTotal(total) || positiveTotal(previousTotal);
+      return title + (episode ?? current) + (count ? '/' + count : '') + suffix;
+    });
+  }
+  const vkCaptionKey = (title) => String(title || '').normalize('NFKC').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
+  function showForVkCaption(note, shows) {
+    const linked = note.showId && shows.find(s => s.id === note.showId);
+    if (linked) return linked;
+    for (const title of [note.title, vkTitle.exec(note.body || '')?.[1]]) {
+      const key = vkCaptionKey(title);
+      if (!key) continue;
+      const matches = shows.filter(s => [s.title, s.ruTitle].some(t => vkCaptionKey(t) === key));
+      if (matches.length === 1) return matches[0];
+    }
+    return undefined;
+  }
+
   // Возвращает [{n, date:'YYYY-MM-DD'}] для одного сериала.
   function generateEpisodes(show) {
     const total = parseInt(show.totalEpisodes, 10) || 0;
     const eps = [];
-    if (!show.startDate || total < 1) return eps;
+    if (total < 1) return eps;
+    if (hasEpisodeDates(show)) {
+      for (let n = 1; n <= total; n++) {
+        const original = readEpisodeStamp(show.episodeDates[n]);
+        if (!original) continue; // ещё не назначенная серия в календарь не попадает
+        eps.push({ n, ...original, ...(readEpisodeStamp(show.overrides?.[n]) || {}) });
+      }
+      return eps;
+    }
+    if (!show.startDate) return eps;
 
     const skip = new Set(show.skipDates || []);
     const batch = Math.max(1, parseInt(show.premiereBatch, 10) || 1); // сколько серий в день премьеры
@@ -143,7 +182,7 @@
     return L.map(fold).join('\r\n') + '\r\n';
   }
 
-  const api = { generateEpisodes, episodeReleaseMs, buildICS, fmtDate, parseDate };
+  const api = { generateEpisodes, episodeReleaseMs, buildICS, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

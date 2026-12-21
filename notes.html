@@ -246,7 +246,7 @@
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="lib.js?v=regular-start"></script>
+<script src="lib.js?v=series-dates-vk"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -315,6 +315,11 @@ async function save() {
       const merged = notes.map(n => (base[n.id] !== undefined && JSON.stringify(n) === base[n.id] && rm[n.id]) ? rm[n.id] : n);
       remote.forEach(n => { if (base[n.id] === undefined && !merged.some(m => m.id === n.id)) merged.push(n); });
       notes = merged; } catch {} }
+    notes.forEach(n => {
+      if (n.kind !== 'text' || !isCap(n)) return;
+      n.body = captionBody(n);
+      if (typeof n.custom === 'string') n.custom = DramaLib.formatVkCaption(n.custom, DramaLib.showForVkCaption(n, shows)?.totalEpisodes);
+    });
     const text = JSON.stringify({ notes }, null, 2); let bin = ''; new TextEncoder().encode(text).forEach(b => bin += String.fromCharCode(b));
     const r = await fetch(url, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'Обновлены заметки', sha, content: btoa(bin) }) });
     if (!r.ok) throw new Error((await r.json()).message || r.status);
@@ -393,23 +398,17 @@ function genRefresh(id) { const n = notes.find(x => x.id === id), el = document.
 const openCast = new Set(), CCUT = 2;
 function capSplit(t) { const i = t.indexOf('\n\n'); return i < 0 ? [t, ''] : [t.slice(0, i), t.slice(i + 2)]; }
 const skey = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
-function showOf(n) { const linked = n.showId && shows.find(s => s.id === n.showId); if (linked) return linked; const k = skey(n.title), b = skey(n.body); return shows.find(s => k && (k === skey(s.ruTitle) || k === skey(s.title))) || shows.find(s => s.title && b.includes(skey(s.title) + '20')); }
+function showOf(n) { if (n.kind === 'text' && isCap(n)) return DramaLib.showForVkCaption(n, shows); const linked = n.showId && shows.find(s => s.id === n.showId); if (linked) return linked; const k = skey(n.title), b = skey(n.body); return shows.find(s => k && (k === skey(s.ruTitle) || k === skey(s.title))) || shows.find(s => s.title && b.includes(skey(s.title) + '20')); }
 const noteVisible = (n) => {
   const show = showOf(n);
   return !show || !finishedShows.has(show.id);
 };
 // Меняем только номер в заголовке, чтобы сохранить описание и ручные правки.
-function formatCaption(text, total, episode) {
-  return text.replace(/^([^\r\n]*?)(\d+|\{\{n\}\})(?:\s*\/\s*(\d+))?(\s+серия\s*\|\s*Русские субтитры)/i,
-    (_, title, current, previousTotal, suffix) => {
-      const count = Number(total) > 0 ? total : previousTotal;
-      return title + (episode ?? current) + (count ? '/' + count : '') + suffix;
-    });
-}
-const captionBody = (note) => formatCaption(note.body, showOf(note)?.totalEpisodes);
+const formatCaption = DramaLib.formatVkCaption;
+const captionBody = (note) => formatCaption(note.body, DramaLib.showForVkCaption(note, shows)?.totalEpisodes);
 const covHtml = (n) => { const s = showOf(n); return s && s.cover ? `<span class="ncv" style="background-image:url('${esc(s.cover)}?v=${esc(s.coverV || '')}')"></span>` : ''; };
 const capSec = () => { const c = notes.find(n => n.kind === 'text' && isCap(n)); return c ? c.section : (notes.find(n => /подпис/i.test(n.section)) || {}).section || 'Подписи'; };
-function isCap(n) { return /\|\s*Русские субтитры/.test((n.body || '').split('\n')[0]) && (n.body || '').includes('\n\n'); }
+function isCap(n) { return DramaLib.isVkCaption(n.body); }
 function noteHtml(n0) {
   const n = n0, o = orig(n0);
   const editBtn = `<button type="button" class="ib" data-edit="${n.id}" aria-label="Изменить" title="Изменить">${ICON_EDIT}</button>`;
@@ -500,7 +499,7 @@ function openEdit(id, pre) {
   editing = id; const n = id ? notes.find(x => x.id === id) : null; pre = pre || {};
   $('ft').textContent = n ? 'Изменить заметку' : 'Новая заметка';
   $('nTitle').value = n ? n.title : ''; secOptions(n ? n.section : (pre.section ?? sec)); $('nKind').value = n ? n.kind : (pre.kind || 'text');
-  $('nBody').value = n && n.body ? n.body : '';
+  $('nBody').value = n?.body ? (n.kind === 'text' && isCap(n) ? captionBody(n) : n.body) : '';
   $('blkRows').innerHTML = ''; (n && n.blocks || []).forEach(b => $('blkRows').appendChild(blkRow(b)));
   $('grpRows').innerHTML = ''; (n && n.groups || []).forEach(g => $('grpRows').appendChild(grpRow(g)));
   $('nDel').hidden = !n; applyKind(); $('dlg').showModal(); if (!n) $('nTitle').focus();
@@ -516,7 +515,13 @@ $('f').addEventListener('submit', (e) => {
   if (kind === 'code') n.blocks = [...$('blkRows').children].map(r => ({ code: r.querySelector('textarea').value.replace(/\s+$/, ''), desc: r.querySelector('input').value.trim() })).filter(b => b.code);
   else if (kind === 'pairs' || kind === 'cast') n.groups = [...$('grpRows').children].map(g => ({ title: g.querySelector('.gtop input').value.trim(), pairs: [...g.querySelectorAll('.prow')].map(r => { const i = r.querySelectorAll('input'); return [i[0].value.trim(), i[1].value.trim()]; }).filter(p => p[0]) })).filter(g => g.pairs.length);
   else n.body = $('nBody').value.replace(/\s+$/, '');
-  const i = notes.findIndex(x => x.id === n.id); if (i >= 0) notes[i] = n; else notes.unshift(n);
+  const i = notes.findIndex(x => x.id === n.id), original = notes[i];
+  if (kind === 'text' && isCap(n)) {
+    if (original?.showId) n.showId = original.showId;
+    if (typeof original?.custom === 'string') n.custom = original.custom;
+    n.body = captionBody(n);
+  }
+  if (i >= 0) notes[i] = n; else notes.unshift(n);
   sec = n.section; ls.set('notesSec', sec); if (q) { q = ''; $('q').value = ''; }
   $('dlg').close(); render(); scheduleSave();
 });
@@ -585,25 +590,32 @@ $('gShow').onchange = () => {
   $('gRu').value = s.ruTitle || ''; $('gOrig').value = s.title; $('gYear').value = (s.startDate || '').slice(0, 4) || 2026;
   const c = s.country && s.country !== 'none' ? s.country : autoC[s.id]; if (c && ADJ[c]) $('gType').value = c; gLoadCustom(); prev();
 };
-let gCustom = null, gEdited = false;
+let gCustom = null, gSaved = null, gEdited = false;
 const selectedCaptionShow = () => shows.find(s => s.id === $('gShow').value);
 const captionTotal = () => selectedCaptionShow()?.totalEpisodes || $('gTotal').value;
+const existingCaption = (show, title) => notes.find(n => n.kind === 'text' && isCap(n) &&
+  (show ? DramaLib.showForVkCaption(n, shows)?.id === show.id : gKey(n.title) === gKey(title)));
 const gKey = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
 const caption = () => {
   const n = $('gEp').value || 1;
   if (gCustom) return formatCaption(gCustom, captionTotal(), n).replace(/\{\{n\}\}/g, n);
+  if (gSaved) return formatCaption(gSaved, captionTotal(), n);
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(), orig = $('gOrig').value.trim() || ru, d = $('gDesc').value.trim();
   return `${ru} ${n}${captionTotal() ? '/' + captionTotal() : ''} серия | Русские субтитры Lumera\n\n${orig} (${$('gYear').value || ''}) — ${typeText($('gType').value)} с русскими субтитрами от LUMERA.${d ? '\n\n' + d : ''}`;
 };
 const prev = () => { if (!gEdited) $('gPrev').value = caption(); $('gCust').hidden = !gCustom && !gEdited; };
-const gLoadCustom = () => { const ru = $('gRu').value.trim() || $('gOrig').value.trim(), ex = notes.find(n => n.section === capSec() && gKey(n.title) === gKey(ru)); gCustom = ex && ex.custom ? ex.custom : null; gEdited = false; };
-['gRu', 'gOrig', 'gYear', 'gDesc', 'gType'].forEach(i => $(i).addEventListener('input', prev));
+const gLoadCustom = () => {
+  const title = $('gRu').value.trim() || $('gOrig').value.trim();
+  const ex = existingCaption(selectedCaptionShow(), title);
+  gCustom = ex?.custom || null; gSaved = ex?.body || null; gEdited = false;
+};
+['gRu', 'gOrig', 'gYear', 'gDesc', 'gType'].forEach(i => $(i).addEventListener('input', () => { gSaved = null; prev(); }));
 ['gEp', 'gTotal'].forEach(id => $(id).addEventListener('input', () => {
   if (gEdited) $('gPrev').value = formatCaption($('gPrev').value, captionTotal(), $('gEp').value || 1);
   prev();
 }));
 $('gPrev').addEventListener('input', () => { gEdited = true; $('gCust').hidden = false; });
-$('gReset').onclick = () => { gCustom = null; gEdited = false; prev(); };
+$('gReset').onclick = () => { gCustom = null; gSaved = null; gEdited = false; prev(); };
 const openGen = () => {
   const have = new Set(notes.filter(n => n.section === capSec()).map(n => n.title.toLowerCase().replace(/[^a-zа-яё0-9]+/g, '')));
   const nm = (s) => (s.ruTitle || s.title).toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
@@ -617,10 +629,9 @@ $('sOk').onclick = renameSec; $('sName').addEventListener('keydown', (e) => { if
 $('gx').onclick = () => $('gdlg').close(); $('gdlg').addEventListener('click', (e) => { if (e.target === $('gdlg')) $('gdlg').close(); });
 $('gSave').onclick = () => {
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(); if (!ru) { toast('Впишите название', 'bad', 2000); return; }
-  const key = (t) => t.toLowerCase().replace(/[^a-zа-яё0-9]+/g, ''), ex = notes.find(n => n.section === capSec() && key(n.title) === key(ru));
-  const show = selectedCaptionShow();
+  const show = selectedCaptionShow(), ex = existingCaption(show, ru);
   const total = Number(captionTotal());
-  if (!Number.isInteger(total) || total < 1) {
+  if (!Number.isSafeInteger(total) || total < 1) {
     $('gMore').open = true;
     $('gTotalBox').hidden = false;
     $('gTotal').focus();
@@ -628,12 +639,17 @@ $('gSave').onclick = () => {
     return;
   }
   const episode = Number($('gEp').value);
-  if (!Number.isInteger(episode) || episode < 1 || episode > total) {
+  if (!Number.isSafeInteger(episode) || episode < 1 || episode > total) {
     $('gEp').focus();
     toast('Укажи номер серии от 1 до ' + total, 'bad', 2000);
     return;
   }
   const text = formatCaption($('gPrev').value.trim() || caption(), total, episode);
+  if (!DramaLib.isVkCaption(text)) {
+    toast('В первой строке оставь формат: Название 1/12 серия | Русские субтитры Lumera.', 'bad', 3500);
+    $('gPrev').focus();
+    return;
+  }
   const custom = gEdited || gCustom ? formatCaption(text, total, '{{n}}') : null;
   if (ex) { if (show) ex.showId = show.id; else delete ex.showId; ex.body = text; if (custom) ex.custom = custom; else delete ex.custom; notes.splice(notes.indexOf(ex), 1); notes.unshift(ex); } else { const nn = { id: uid(), section: capSec(), kind: 'text', title: ru, desc: '', body: text }; if (show) nn.showId = show.id; if (custom) nn.custom = custom; notes.unshift(nn); }
   sec = capSec(); ls.set('notesSec', sec); $('gdlg').close(); render(); scheduleSave(); toast(ex ? 'Подпись обновлена' : 'Добавлено в «' + sec + '»', 'ok', 2000);

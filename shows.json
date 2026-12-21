@@ -265,6 +265,15 @@
       ],
       "premiereBatch": 3,
       "perDay": 2,
+      "scheduleChanges": [
+        {
+          "fromEpisode": 10,
+          "weekdays": [
+            0
+          ],
+          "perDay": 3
+        }
+      ],
       "skipDates": [],
       "overrides": {},
       "cover": "covers/smwqp9ciq.jpg",

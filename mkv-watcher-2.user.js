@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.20
+// @version      1.21
 // @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -72,7 +72,11 @@
       ontimeout:()=>reject(Error('тайм-аут')),onerror:()=>reject(Error('ошибка соединения'))}));
     async function run(){
       const token=GM_getValue('tgToken',''),chat=GM_getValue('tgChat','');
-      let rows=GM_getValue('cards20',[]);
+      const batch=GM_getValue('lumeraBatch21',null);
+      let rows=batch?.rows||[];
+      const start='/?lumera=start#lumera', end='/?lumera=done#lumera-done';
+      const next=q=>q.length?new URL(q[0].mkvUrl).pathname+'#lumera-scan':end;
+      if(!batch && location.hash!=='#lumera'){location.replace(start);return;}
       const finished=location.hash==='#lumera-done';
       const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
       function draw(status){
@@ -84,19 +88,20 @@
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin:24px 0}
         a{color:inherit;text-decoration:none}article{height:100%;padding:19px;border:1px solid #ffffff19;border-radius:20px;background:#28212f;display:flex;flex-direction:column;gap:14px}
         article:hover{border-color:#ff9bd1}article.ready{background:#382336;border-color:#ea80b9}
-        strong{font-size:18px;overflow-wrap:anywhere;display:block}b{font-size:23px}i{font-style:normal;color:#e3cafa;font-size:13px} .ready i{color:#ffabd6;font-weight:700}
+        .poster{display:flex;gap:14px;align-items:center}.poster img,.stub{width:74px;height:100px;border-radius:11px;object-fit:cover;flex:none;background:#493246}.stub{display:grid;place-items:center;font-size:26px}.poster div{min-width:0;overflow-wrap:anywhere}strong{font-size:18px;overflow-wrap:anywhere;display:block}b{font-size:23px}i{font-style:normal;color:#e3cafa;font-size:13px} .ready i{color:#ffabd6;font-weight:700}
         .line{margin-top:auto}aside{background:#ffffff17;border-radius:6px;height:6px}aside div{border-radius:6px;height:100%;background:#c598ee}.ready aside div{background:#ff96c9}
         button{cursor:pointer;border:none;border-radius:30px;background:#ffa3d2;color:#301529;padding:11px 18px;font:600 14px system-ui}
         footer{margin:20px 0}footer a{color:#f7acd8}summary{cursor:pointer;color:#ecd5f6}
         </style><main><section><header><div><h1>🌙 Lumera · MKVDrama</h1><p>${esc(status)} · ${token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице сериала'}</p></div>${finished?'<button>↻ Проверить сейчас</button>':''}</header>
         <div class="grid">${cards.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><article class="${c.left?'ready':''}">
-        <div><strong>${esc(c.name)} ↗</strong><small>${esc(c.title)}</small></div>
+        <div class="poster">${c.cover?`<img src="${esc(c.cover)}" referrerpolicy="no-referrer" alt="Обложка · ${esc(c.name)}">`:'<span class="stub">🌙</span>'}<div><strong>${esc(c.name)} ↗</strong><small>${esc(c.title)}</small></div></div>
         <div class="line"><span>${c.error||c.pending?'':`<b>${c.last}</b> <small>/ ${c.total||'?'} сер.</small>`}</span>
         <i>${c.error?'⚠ '+esc(c.error):c.pending?'В очереди':c.left?'💗 К переводу · '+c.left:c.last===c.total?'Есть пропуски':'Ждём '+(c.last+1)+'-ю серию'}</i></div>
         <aside><div style="width:${c.total?100*c.last/c.total:0}%"></div></aside></article></a>`).join('')}</div>
         ${finished&&!cards.length?'Пока нет сериалов в эфире':''}
         <footer><span>Автопроверка каждые 15 минут · Оставь вкладку открытой</span><a target="_blank" rel="noopener" href="https://valeska-moon.github.io/drama-tracker/">Открыть трекер ↗</a></footer>
         <details><summary>Как добавить сериал?</summary><p>В трекере укажи ссылку на страницу сериала на MKVDrama в поле для скачивания видео и сохрани. Карточка появится при следующей проверке. После выхода всех серий она скроется.</p></details></section></main>`;
+        root.querySelectorAll('img').forEach(img=>img.onerror=()=>{const stub=document.createElement('span');stub.className='stub';stub.textContent='🌙';img.replaceWith(stub)});
         const btn=root.querySelector('button');
         if(btn)btn.onclick=()=>location.replace('/?lumera=start#lumera');
       }
@@ -107,7 +112,7 @@
       }
       draw('Загружаю сериалы…');
       try{
-        let queue=GM_getValue('batchShows',[]);
+        let queue=batch?.queue||[];
         if(location.hash==='#lumera'){
           rows=[];queue=[];
           const {shows}=JSON.parse(await request({method:'GET',url:'https://valeska-moon.github.io/drama-tracker/shows.json?t='+Date.now()}));
@@ -116,11 +121,23 @@
           if(done.size>=total||!/^https:\/\/mkvdrama\.net\/[\w-]+\/?(?:[?#].*)?$/i.test(s.mkvUrl))continue;
           if(GM_getValue('ended:'+s.id,'')===s.mkvUrl+'|'+total)continue;
           queue.push(s);
-          rows.push({id:s.id,name:s.ruTitle||s.title,title:s.title,url:s.mkvUrl,total:+s.totalEpisodes||0,last:0,left:0,pending:true});
+          const prev=batch?.rows.find(c=>c.id===s.id&&c.url===s.mkvUrl&&!c.pending);
+          const cover=/^covers\/[\w.-]+$/i.test(s.cover)?'https://valeska-moon.github.io/drama-tracker/'+s.cover+'?v='+encodeURIComponent(s.coverV||0):'';
+          rows.push({id:s.id,cover,name:s.ruTitle||s.title,title:s.title,url:s.mkvUrl,total:+s.totalEpisodes||0,last:prev?.last||0,left:prev?.left||0,pending:!prev});
         }
         }else{
           const s=queue.shift();
-          if(!s||new URL(s.mkvUrl).pathname!==location.pathname)throw Error('адрес изменился');
+          if(!s){location.replace(end);return;}
+          if(new URL(s.mkvUrl).pathname.replace(/\/$/,'')!==location.pathname.replace(/\/$/,'')){
+            const expected=next([s]);
+            if(GM_getValue('resume21','')!==expected){
+              GM_setValue('resume21',expected);
+              location.replace(expected);return;
+            }
+            const stale=rows.find(c=>c.id===s.id);
+            if(stale)stale.error='Проверь ссылку в трекере';
+          }else{
+          GM_setValue('resume21','');
           const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
           const card=rows.find(c=>c.id===s.id);
           draw('Проверяю '+s.title);
@@ -148,9 +165,9 @@
             }else Object.assign(card,{pending:false,last:Math.max(...available),left:[...available].filter(n=>!done.has(n)).length});
           }catch(e){if(card)card.error=e.message}
         }
-        GM_setValue('cards20',rows);
-        GM_setValue('batchShows',queue);
-        location.replace(queue.length?new URL(queue[0].mkvUrl).pathname+'#lumera-scan':'/?lumera=done#lumera-done');
+        }
+        GM_setValue('lumeraBatch21',{rows,queue});
+        location.replace(next(queue));
         return;
       }catch(e){draw('Не удалось загрузить список · '+e.message)}
       setTimeout(()=>location.replace('/?lumera=retry#lumera'),900000);
@@ -215,7 +232,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.20</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.21</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

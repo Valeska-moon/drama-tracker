@@ -49,10 +49,10 @@
       "ruMain": true,
       "siteName": "",
       "startDate": "2026-11-17",
-      "time": "17:00",
+      "time": "20:00",
       "totalEpisodes": 14,
       "weekdays": [
-        2
+        1
       ],
       "premiereBatch": 1,
       "perDay": 1,
@@ -69,7 +69,8 @@
       ],
       "tlog": {
         "4": "2026-12-10"
-      }
+      },
+      "kissName": ""
     },
     {
       "id": "smwqonc4m",

@@ -64,5 +64,6 @@ async function main(){
   }
   fs.writeFileSync(STATE_FILE,JSON.stringify(state,null,2));
 }
-if(require.main===module) main().catch(e=>{console.error(e.message);process.exitCode=1});
+// The browser watcher handles notifications while MKVDrama blocks hosted runners.
+if(require.main===module && process.env.CHECK_MKV==='1') main().catch(e=>{console.error(e.message);process.exitCode=1});
 module.exports={episodes,main};

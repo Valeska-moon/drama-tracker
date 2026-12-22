@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.21
+// @version      1.22
 // @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -12,6 +12,7 @@
 // @grant        GM_notification
 // @grant        GM_xmlhttpRequest
 // @connect      api.telegram.org
+// @connect      raw.githubusercontent.com
 // @connect      valeska-moon.github.io
 // @noframes
 // @run-at       document-idle
@@ -101,7 +102,7 @@
         ${finished&&!cards.length?'Пока нет сериалов в эфире':''}
         <footer><span>Автопроверка каждые 15 минут · Оставь вкладку открытой</span><a target="_blank" rel="noopener" href="https://valeska-moon.github.io/drama-tracker/">Открыть трекер ↗</a></footer>
         <details><summary>Как добавить сериал?</summary><p>В трекере укажи ссылку на страницу сериала на MKVDrama в поле для скачивания видео и сохрани. Карточка появится при следующей проверке. После выхода всех серий она скроется.</p></details></section></main>`;
-        root.querySelectorAll('img').forEach(img=>img.onerror=()=>{const stub=document.createElement('span');stub.className='stub';stub.textContent='🌙';img.replaceWith(stub)});
+        root.querySelectorAll('img').forEach(img=>img.onerror=()=>{if(img.src.includes('raw.githubusercontent.com')){img.src=img.src.replace('raw.githubusercontent.com/Valeska-moon/drama-tracker/main/','valeska-moon.github.io/drama-tracker/');return}const stub=document.createElement('span');stub.className='stub';stub.textContent='🌙';img.replaceWith(stub)});
         const btn=root.querySelector('button');
         if(btn)btn.onclick=()=>location.replace('/?lumera=start#lumera');
       }
@@ -115,14 +116,26 @@
         let queue=batch?.queue||[];
         if(location.hash==='#lumera'){
           rows=[];queue=[];
-          const {shows}=JSON.parse(await request({method:'GET',url:'https://valeska-moon.github.io/drama-tracker/shows.json?t='+Date.now()}));
+          const sources=['https://valeska-moon.github.io/drama-tracker/','https://raw.githubusercontent.com/Valeska-moon/drama-tracker/main/'];
+          let shows;
+          try{
+            shows=await Promise.any(sources.map(async base=>{
+              const data=JSON.parse(await request({method:'GET',url:base+'shows.json?t='+Date.now()}));
+              if(!Array.isArray(data.shows))throw Error('список недоступен');
+              return data.shows;
+            }));
+            GM_setValue('savedShows22',shows);
+          }catch{
+            shows=GM_getValue('savedShows22',null);
+            if(!shows)throw Error('нет связи с трекером');
+          }
         for(const s of shows){
           const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
           if(done.size>=total||!/^https:\/\/mkvdrama\.net\/[\w-]+\/?(?:[?#].*)?$/i.test(s.mkvUrl))continue;
           if(GM_getValue('ended:'+s.id,'')===s.mkvUrl+'|'+total)continue;
           queue.push(s);
           const prev=batch?.rows.find(c=>c.id===s.id&&c.url===s.mkvUrl&&!c.pending);
-          const cover=/^covers\/[\w.-]+$/i.test(s.cover)?'https://valeska-moon.github.io/drama-tracker/'+s.cover+'?v='+encodeURIComponent(s.coverV||0):'';
+          const cover=/^covers\/[\w.-]+$/i.test(s.cover)?'https://raw.githubusercontent.com/Valeska-moon/drama-tracker/main/'+s.cover+'?v='+encodeURIComponent(s.coverV||0):'';
           rows.push({id:s.id,cover,name:s.ruTitle||s.title,title:s.title,url:s.mkvUrl,total:+s.totalEpisodes||0,last:prev?.last||0,left:prev?.left||0,pending:!prev});
         }
         }else{
@@ -232,7 +245,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.21</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.22</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

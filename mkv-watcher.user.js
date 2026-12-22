@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.23
+// @version      1.24
 // @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -66,6 +66,43 @@
     const panel=document.createElement('section');
     panel.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#18131b;color:#fff;padding:0;text-align:left';
     const root=panel.attachShadow({mode:'closed'});
+    const sheet=new CSSStyleSheet();
+    sheet.replaceSync(`
+        *{box-sizing:border-box}main{min-height:100vh;background:radial-gradient(ellipse at top left,#362136,transparent 58%),#120f17;color:#fff4fb;font:15px/1.45 system-ui;padding:clamp(18px,4vw,60px)}
+        section{max-width:1060px;margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        header{padding-bottom:22px;border-bottom:1px solid #ffffff24}h1{font-size:28px;letter-spacing:-1px;margin:0}small,footer,p{color:#c6b7cd;font-size:13px}p{margin:6px 0 0}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr));gap:14px;margin:24px 0}
+        a{color:inherit;text-decoration:none}article{height:100%;padding:19px;border:1px solid #ffffff19;border-radius:20px;background:#28212f;display:flex;flex-direction:column;gap:14px}
+        article:hover{border-color:#ff9bd1}article.ready{background:#382336;border-color:#ea80b9}
+        .poster{display:flex;gap:14px;align-items:center}.poster canvas,.stub{width:74px;height:100px;border-radius:11px;object-fit:cover;flex:none;background:#493246}.stub{display:grid;place-items:center;font-size:26px}.poster div{min-width:0;overflow-wrap:anywhere}strong{font-size:18px;overflow-wrap:anywhere;display:block}b{font-size:23px}i{font-style:normal;color:#e3cafa;font-size:13px} .ready i{color:#ffabd6;font-weight:700}
+        .line{margin-top:auto}aside{background:#ffffff17;border-radius:6px;height:6px}aside div{border-radius:6px;height:100%;background:#c598ee}.ready aside div{background:#ff96c9}
+        button{cursor:pointer;border:none;border-radius:30px;background:#ffa3d2;color:#301529;padding:11px 18px;font:600 14px system-ui}
+        footer{margin:20px 0}footer a{color:#f7acd8}summary{cursor:pointer;color:#ecd5f6}
+        `);
+    root.adoptedStyleSheets=[sheet];
+    function poster(canvas){
+      const url=canvas.dataset.cover;
+      if(!url.startsWith('https://raw.githubusercontent.com/Valeska-moon/drama-tracker/main/covers/'))return;
+      const ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
+      ctx.font='48px system-ui';ctx.textAlign='center';ctx.fillText('🌙',w/2,h/2+16);
+      const cacheKey='poster:'+url.split('?')[0].split('/').pop();
+      const saved=GM_getValue(cacheKey,null);
+      if(saved?.pixels?.length===w*h*4){
+        ctx.putImageData(new ImageData(Uint8ClampedArray.from(saved.pixels,c=>c.charCodeAt(0)),w,h),0,0);
+        if(saved.url===url)return;
+      }
+      const loadCover=src=>new Promise((resolve,reject)=>GM_xmlhttpRequest({
+        method:'GET',url:src,responseType:'blob',timeout:15000,anonymous:true,
+        onload:r=>r.status===200?createImageBitmap(r.response).then(resolve,reject):reject(Error('cover')),
+        ontimeout:reject,onerror:reject
+      }));
+      loadCover(url).catch(()=>loadCover(url.replace('raw.githubusercontent.com/Valeska-moon/drama-tracker/main/','valeska-moon.github.io/drama-tracker/'))).then(bitmap=>{
+        const scale=Math.max(w/bitmap.width,h/bitmap.height);
+        ctx.drawImage(bitmap,(w-bitmap.width*scale)/2,(h-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);
+        bitmap.close();
+        GM_setValue(cacheKey,{url,pixels:Array.from(ctx.getImageData(0,0,w,h).data,n=>String.fromCharCode(n)).join("")});
+      }).catch(()=>{});
+    }
     panel.id='bl-watch';document.body.append(panel);
     document.title='🌙 Lumera · MKVDrama';
     const request = opts=>new Promise((resolve,reject)=>GM_xmlhttpRequest({...opts,timeout:25000,
@@ -175,27 +212,17 @@
       const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
       function draw(status){
         const cards=[...rows].sort((a,b)=>b.waiting.length-a.waiting.length);
-        root.innerHTML=`<style>
-        *{box-sizing:border-box}main{min-height:100vh;background:radial-gradient(ellipse at top left,#362136,transparent 58%),#120f17;color:#fff4fb;font:15px/1.45 system-ui;padding:clamp(18px,4vw,60px)}
-        section{max-width:1060px;margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-        header{padding-bottom:22px;border-bottom:1px solid #ffffff24}h1{font-size:28px;letter-spacing:-1px;margin:0}small,footer,p{color:#c6b7cd;font-size:13px}p{margin:6px 0 0}
-        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin:24px 0}
-        a{color:inherit;text-decoration:none}article{height:100%;padding:19px;border:1px solid #ffffff19;border-radius:20px;background:#28212f;display:flex;flex-direction:column;gap:14px}
-        article:hover{border-color:#ff9bd1}article.ready{background:#382336;border-color:#ea80b9}
-        .poster{display:flex;gap:14px;align-items:center}.poster img,.stub{width:74px;height:100px;border-radius:11px;object-fit:cover;flex:none;background:#493246}.stub{display:grid;place-items:center;font-size:26px}.poster div{min-width:0;overflow-wrap:anywhere}strong{font-size:18px;overflow-wrap:anywhere;display:block}b{font-size:23px}i{font-style:normal;color:#e3cafa;font-size:13px} .ready i{color:#ffabd6;font-weight:700}
-        .line{margin-top:auto}aside{background:#ffffff17;border-radius:6px;height:6px}aside div{border-radius:6px;height:100%;background:#c598ee}.ready aside div{background:#ff96c9}
-        button{cursor:pointer;border:none;border-radius:30px;background:#ffa3d2;color:#301529;padding:11px 18px;font:600 14px system-ui}
-        footer{margin:20px 0}footer a{color:#f7acd8}summary{cursor:pointer;color:#ecd5f6}
-        </style><main><section><header><div><h1>🌙 Сегодня · ${day.slice(8)}.${day.slice(5,7)}</h1><p>${esc(status)} · ${token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице сериала'}</p></div>${finished?'<button>↻ Проверить сейчас</button>':''}</header>
+        root.innerHTML=`<main><section><header><div><h1>🌙 Сегодня · ${day.slice(8)}.${day.slice(5,7)}</h1><p>${esc(status)} · ${token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице сериала'}</p></div>${finished?'<button>↻ Проверить сейчас</button>':''}</header>
         <div class="grid">${cards.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><article class="${!c.waiting.length?'ready':''}">
-        <div class="poster">${c.cover?`<img src="${esc(c.cover)}" referrerpolicy="no-referrer" alt="Обложка · ${esc(c.name)}">`:'<span class="stub">🌙</span>'}<div><strong>${esc(c.name)} ↗</strong><small>${esc(c.title)}</small></div></div>
+        <div class="poster">${c.cover?`<canvas width="148" height="200" data-cover="${esc(c.cover)}" role="img" aria-label="Обложка · ${esc(c.name)}"></canvas>`:'<span class="stub">🌙</span>'}<div><strong>${esc(c.name)} ↗</strong><small>${esc(c.title)}</small></div></div>
         <div class="line"><span>Сегодня · <b>${c.due.join(', ')}</b> сер.</span>
         <i>${c.error?'⚠ '+esc(c.error):!c.waiting.length?'✓ Уже на MKVDrama':'Ждём · '+c.waiting.join(', ')}</i></div>
-        <aside><div style="width:${100*(1-c.waiting.length/c.due.length)}%"></div></aside></article></a>`).join('')}</div>
+        <aside><div data-progress="${100*(1-c.waiting.length/c.due.length)}"></div></aside></article></a>`).join('')}</div>
         ${finished&&!cards.length?'На сегодня нет серий для проверки.':''}
         <footer><span>Расписание по Минску · Сверка каждые 15 минут · Оставь вкладку открытой</span><a target="_blank" rel="noopener" href="https://valeska-moon.github.io/drama-tracker/">Открыть трекер ↗</a></footer>
         <details><summary>Как добавить сериал?</summary><p>В трекере укажи ссылку на страницу сериала на MKVDrama в поле для скачивания видео и сохрани. В день выхода сторож проверит только назначенные на сегодня серии. Когда все найдены, проверка сериала остановится.</p></details></section></main>`;
-        root.querySelectorAll('img').forEach(img=>img.onerror=()=>{if(img.src.includes('raw.githubusercontent.com')){img.src=img.src.replace('raw.githubusercontent.com/Valeska-moon/drama-tracker/main/','valeska-moon.github.io/drama-tracker/');return}const stub=document.createElement('span');stub.className='stub';stub.textContent='🌙';img.replaceWith(stub)});
+        root.querySelectorAll('[data-progress]').forEach(el=>el.style.width=el.dataset.progress+'%');
+        root.querySelectorAll('canvas').forEach(poster);
         const btn=root.querySelector('button');
         if(btn)btn.onclick=()=>run(true);
       }
@@ -343,7 +370,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.23</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.24</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

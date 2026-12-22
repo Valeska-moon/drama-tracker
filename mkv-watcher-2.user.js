@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.19
+// @version      1.20
 // @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -63,7 +63,8 @@
   const episodes=()=>readEpisodes(document);
   if (['#lumera','#lumera-scan','#lumera-done'].includes(location.hash) && location.origin === 'https://mkvdrama.net' && window.top===window && !isChallenge()) {
     const panel=document.createElement('section');
-    panel.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#18131b;color:#fff;padding:6vh 8vw;font:17px/1.65 system-ui;white-space:pre-wrap';
+    panel.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#18131b;color:#fff;padding:0;text-align:left';
+    const root=panel.attachShadow({mode:'closed'});
     panel.id='bl-watch';document.body.append(panel);
     document.title='🌙 Lumera · MKVDrama';
     const request = opts=>new Promise((resolve,reject)=>GM_xmlhttpRequest({...opts,timeout:25000,
@@ -71,9 +72,33 @@
       ontimeout:()=>reject(Error('тайм-аут')),onerror:()=>reject(Error('ошибка соединения'))}));
     async function run(){
       const token=GM_getValue('tgToken',''),chat=GM_getValue('tgChat','');
-      let rows=GM_getValue('batchRows',[]);
+      let rows=GM_getValue('cards20',[]);
+      const finished=location.hash==='#lumera-done';
+      const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
       function draw(status){
-        panel.textContent='🌙  Lumera   ·   MKVDrama\n'+status+'\n'+(token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице любого сериала и обнови вкладку')+'\n\n'+rows.join('\n')+'\n\nОставь вкладку открытой. Проверяю каждые 15 минут.';
+        const cards=[...rows].sort((a,b)=>b.left-a.left);
+        root.innerHTML=`<style>
+        *{box-sizing:border-box}main{min-height:100vh;background:radial-gradient(ellipse at top left,#362136,transparent 58%),#120f17;color:#fff4fb;font:15px/1.45 system-ui;padding:clamp(18px,4vw,60px)}
+        section{max-width:1060px;margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        header{padding-bottom:22px;border-bottom:1px solid #ffffff24}h1{font-size:28px;letter-spacing:-1px;margin:0}small,footer,p{color:#c6b7cd;font-size:13px}p{margin:6px 0 0}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin:24px 0}
+        a{color:inherit;text-decoration:none}article{height:100%;padding:19px;border:1px solid #ffffff19;border-radius:20px;background:#28212f;display:flex;flex-direction:column;gap:14px}
+        article:hover{border-color:#ff9bd1}article.ready{background:#382336;border-color:#ea80b9}
+        strong{font-size:18px;overflow-wrap:anywhere;display:block}b{font-size:23px}i{font-style:normal;color:#e3cafa;font-size:13px} .ready i{color:#ffabd6;font-weight:700}
+        .line{margin-top:auto}aside{background:#ffffff17;border-radius:6px;height:6px}aside div{border-radius:6px;height:100%;background:#c598ee}.ready aside div{background:#ff96c9}
+        button{cursor:pointer;border:none;border-radius:30px;background:#ffa3d2;color:#301529;padding:11px 18px;font:600 14px system-ui}
+        footer{margin:20px 0}footer a{color:#f7acd8}summary{cursor:pointer;color:#ecd5f6}
+        </style><main><section><header><div><h1>🌙 Lumera · MKVDrama</h1><p>${esc(status)} · ${token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице сериала'}</p></div>${finished?'<button>↻ Проверить сейчас</button>':''}</header>
+        <div class="grid">${cards.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><article class="${c.left?'ready':''}">
+        <div><strong>${esc(c.name)} ↗</strong><small>${esc(c.title)}</small></div>
+        <div class="line"><span>${c.error||c.pending?'':`<b>${c.last}</b> <small>/ ${c.total||'?'} сер.</small>`}</span>
+        <i>${c.error?'⚠ '+esc(c.error):c.pending?'В очереди':c.left?'💗 К переводу · '+c.left:c.last===c.total?'Есть пропуски':'Ждём '+(c.last+1)+'-ю серию'}</i></div>
+        <aside><div style="width:${c.total?100*c.last/c.total:0}%"></div></aside></article></a>`).join('')}</div>
+        ${finished&&!cards.length?'Пока нет сериалов в эфире':''}
+        <footer><span>Автопроверка каждые 15 минут · Оставь вкладку открытой</span><a target="_blank" rel="noopener" href="https://valeska-moon.github.io/drama-tracker/">Открыть трекер ↗</a></footer>
+        <details><summary>Как добавить сериал?</summary><p>В трекере укажи ссылку на страницу сериала на MKVDrama в поле для скачивания видео и сохрани. Карточка появится при следующей проверке. После выхода всех серий она скроется.</p></details></section></main>`;
+        const btn=root.querySelector('button');
+        if(btn)btn.onclick=()=>location.replace('/?lumera=start#lumera');
       }
       if(location.hash==='#lumera-done'){
         draw('Проверено в '+new Date().toLocaleTimeString());
@@ -89,12 +114,15 @@
         for(const s of shows){
           const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
           if(done.size>=total||!/^https:\/\/mkvdrama\.net\/[\w-]+\/?(?:[?#].*)?$/i.test(s.mkvUrl))continue;
+          if(GM_getValue('ended:'+s.id,'')===s.mkvUrl+'|'+total)continue;
           queue.push(s);
+          rows.push({id:s.id,name:s.ruTitle||s.title,title:s.title,url:s.mkvUrl,total:+s.totalEpisodes||0,last:0,left:0,pending:true});
         }
         }else{
           const s=queue.shift();
           if(!s||new URL(s.mkvUrl).pathname!==location.pathname)throw Error('адрес изменился');
           const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
+          const card=rows.find(c=>c.id===s.id);
           draw('Проверяю '+s.title);
           try{
             let nums=[];
@@ -112,11 +140,15 @@
               const answer=await request({method:'POST',url:'https://api.telegram.org/bot'+token+'/sendMessage',headers:{'Content-Type':'application/json'},data:JSON.stringify({chat_id:chat,text,disable_web_page_preview:true})});
               if(!JSON.parse(answer).ok)throw Error('Telegram не принял сообщение');
             }
-            GM_setValue(key,[...new Set([...(seen||[]),...nums])]);
-            rows.push('✓  '+s.title+'  ·  '+nums.join(', '));
-          }catch(e){rows.push('⚠  '+s.title+'  ·  '+e.message)}
+            const available=new Set([...(seen||[]),...nums].filter(n=>n>0&&n<=total));
+            GM_setValue(key,[...available]);
+            if(+s.totalEpisodes>0 && available.size===total){
+              GM_setValue('ended:'+s.id,s.mkvUrl+'|'+total);
+              rows=rows.filter(c=>c.id!==s.id);
+            }else Object.assign(card,{pending:false,last:Math.max(...available),left:[...available].filter(n=>!done.has(n)).length});
+          }catch(e){if(card)card.error=e.message}
         }
-        GM_setValue('batchRows',rows);
+        GM_setValue('cards20',rows);
         GM_setValue('batchShows',queue);
         location.replace(queue.length?new URL(queue[0].mkvUrl).pathname+'#lumera-scan':'/?lumera=done#lumera-done');
         return;
@@ -183,7 +215,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.19</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.20</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

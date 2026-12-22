@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.17
+// @version      1.18
 // @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
@@ -13,6 +13,7 @@
 // @grant        GM_xmlhttpRequest
 // @connect      api.telegram.org
 // @connect      valeska-moon.github.io
+// @noframes
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -82,11 +83,21 @@
           if(done.size>=total||!/^https:\/\/mkvdrama\.net\/[\w-]+\/?(?:[?#].*)?$/i.test(s.mkvUrl))continue;
           draw('Проверяю '+s.title);
           try{
-            const r=await fetch(s.mkvUrl,{cache:'no-store',signal:AbortSignal.timeout(20000)});
-            if(!r.ok)throw Error('HTTP '+r.status);
-            const doc=new DOMParser().parseFromString((await r.text()).replace(/<(?:img|iframe|source)\b[^>]*>/gi,''),'text/html');
-            const nums=[...readEpisodes(doc)].filter(n=>n>0&&n<=total).sort((a,b)=>a-b);
-            if(!nums.length)throw Error('серии не найдены');
+            const frame=document.createElement('iframe');
+            frame.style.cssText='position:fixed;left:-1400px;top:0;width:1200px;height:850px;pointer-events:none';
+            frame.src=s.mkvUrl;
+            document.body.append(frame);
+            let nums=[];
+            try {
+              for(let i=0;i<20;i++){
+                await new Promise(resolve=>setTimeout(resolve,1000));
+                const doc=frame.contentDocument;
+                if(!doc?.body || doc.URL==='about:blank')continue;
+                nums=[...readEpisodes(doc)].filter(n=>n>0&&n<=total).sort((a,b)=>a-b);
+                if(nums.length && i>=2)break;
+              }
+              if(!nums.length)throw Error('открой страницу сериала для проверки');
+            }finally{frame.remove()}
             const key='lumera:'+s.id, seen=GM_getValue(key,null);
             const fresh=nums.filter(n=>seen&&!seen.includes(n)&&!done.has(n));
             if(fresh.length){
@@ -163,7 +174,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.16</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.18</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

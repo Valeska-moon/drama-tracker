@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Сторож серии (MKVDrama)
 // @namespace    bl-tracker
-// @version      1.16
-// @description  По кнопке сам обновляет страницу сериала и сигналит, когда появилась новая серия. После сигнала выключается.
+// @version      1.19
+// @description  Автопроверка сериалов Lumera на https://mkvdrama.net/#lumera и ручная слежка на странице сериала.
 // @match        *://*.mkvdrama.net/*
 // @match        *://*.mkvdrama.org/*
 // @match        *://mkvdrama.*/*
@@ -12,6 +12,8 @@
 // @grant        GM_notification
 // @grant        GM_xmlhttpRequest
 // @connect      api.telegram.org
+// @connect      valeska-moon.github.io
+// @noframes
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -29,7 +31,7 @@
   };
 
   // ---- поиск номеров серий на странице ----
-  function episodes() {
+  function readEpisodes(doc) {
     const found = new Set();
     // Список выходов: "Episode 03" или заголовок "GAGA - Episode 01 - 04".
     const re = /^(?:episodes?|ep\.?)\s*0*(\d{1,3})(?!\d)(?:\s*[-‐‑‒–—−]\s*0*(\d{1,3})(?!\d))?/i;
@@ -41,7 +43,7 @@
       const match = txt.match(re);
       if (match) add(match[1], match[2]);
     };
-    const els = document.querySelectorAll('body *');
+    const els = doc.querySelectorAll('body *');
     els.forEach(el => {
       if (el.closest('#bl-watch') || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName)) return;
       let own = '';
@@ -51,12 +53,78 @@
     });
     if (!found.size) {
       // запасной путь: видимый текст страницы построчно (не зависит от разметки)
-      const panel = document.getElementById('bl-watch'); if (panel) panel.style.display = 'none';
-      (document.body.innerText || '').split(/\n+/).forEach(line => scan(line));
+      const panel = doc.getElementById('bl-watch'); if (panel) panel.style.display = 'none';
+      (doc.body.innerText || '').split(/\n+/).forEach(line => scan(line));
       if (panel) panel.style.display = '';
     }
     if (!found.size) els.forEach(el => { if (!el.closest('#bl-watch')) scan(el.textContent || ''); });
     return found;
+  }
+  const episodes=()=>readEpisodes(document);
+  if (['#lumera','#lumera-scan','#lumera-done'].includes(location.hash) && location.origin === 'https://mkvdrama.net' && window.top===window && !isChallenge()) {
+    const panel=document.createElement('section');
+    panel.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;background:#18131b;color:#fff;padding:6vh 8vw;font:17px/1.65 system-ui;white-space:pre-wrap';
+    panel.id='bl-watch';document.body.append(panel);
+    document.title='🌙 Lumera · MKVDrama';
+    const request = opts=>new Promise((resolve,reject)=>GM_xmlhttpRequest({...opts,timeout:25000,
+      onload:r=>r.status===200?resolve(r.responseText):reject(Error('HTTP '+r.status)),
+      ontimeout:()=>reject(Error('тайм-аут')),onerror:()=>reject(Error('ошибка соединения'))}));
+    async function run(){
+      const token=GM_getValue('tgToken',''),chat=GM_getValue('tgChat','');
+      let rows=GM_getValue('batchRows',[]);
+      function draw(status){
+        panel.textContent='🌙  Lumera   ·   MKVDrama\n'+status+'\n'+(token&&chat?'Telegram настроен':'Настрой Telegram через ⚙ на странице любого сериала и обнови вкладку')+'\n\n'+rows.join('\n')+'\n\nОставь вкладку открытой. Проверяю каждые 15 минут.';
+      }
+      if(location.hash==='#lumera-done'){
+        draw('Проверено в '+new Date().toLocaleTimeString());
+        setTimeout(()=>location.replace('/?lumera=start#lumera'),900000);
+        return;
+      }
+      draw('Загружаю сериалы…');
+      try{
+        let queue=GM_getValue('batchShows',[]);
+        if(location.hash==='#lumera'){
+          rows=[];queue=[];
+          const {shows}=JSON.parse(await request({method:'GET',url:'https://valeska-moon.github.io/drama-tracker/shows.json?t='+Date.now()}));
+        for(const s of shows){
+          const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
+          if(done.size>=total||!/^https:\/\/mkvdrama\.net\/[\w-]+\/?(?:[?#].*)?$/i.test(s.mkvUrl))continue;
+          queue.push(s);
+        }
+        }else{
+          const s=queue.shift();
+          if(!s||new URL(s.mkvUrl).pathname!==location.pathname)throw Error('адрес изменился');
+          const done=new Set((s.translated||[]).map(Number)),total=+s.totalEpisodes||999;
+          draw('Проверяю '+s.title);
+          try{
+            let nums=[];
+            for(let i=0;i<15;i++){
+              await new Promise(resolve=>setTimeout(resolve,1000));
+              nums=[...readEpisodes(document)].filter(n=>n>0&&n<=total).sort((a,b)=>a-b);
+              if(nums.length && i>=2)break;
+            }
+            if(!nums.length)throw Error('серии не найдены');
+            const key='lumera:'+s.id, seen=GM_getValue(key,null);
+            const fresh=nums.filter(n=>seen&&!seen.includes(n)&&!done.has(n));
+            if(fresh.length){
+              if(!token||!chat)throw Error('нужен Telegram');
+              const text='🎬 '+(s.ruTitle||s.title)+'\nНа MKVDrama '+(fresh.length===1?'вышла серия ':'вышли серии ')+fresh.join(', ')+'\n'+s.mkvUrl;
+              const answer=await request({method:'POST',url:'https://api.telegram.org/bot'+token+'/sendMessage',headers:{'Content-Type':'application/json'},data:JSON.stringify({chat_id:chat,text,disable_web_page_preview:true})});
+              if(!JSON.parse(answer).ok)throw Error('Telegram не принял сообщение');
+            }
+            GM_setValue(key,[...new Set([...(seen||[]),...nums])]);
+            rows.push('✓  '+s.title+'  ·  '+nums.join(', '));
+          }catch(e){rows.push('⚠  '+s.title+'  ·  '+e.message)}
+        }
+        GM_setValue('batchRows',rows);
+        GM_setValue('batchShows',queue);
+        location.replace(queue.length?new URL(queue[0].mkvUrl).pathname+'#lumera-scan':'/?lumera=done#lumera-done');
+        return;
+      }catch(e){draw('Не удалось загрузить список · '+e.message)}
+      setTimeout(()=>location.replace('/?lumera=retry#lumera'),900000);
+    }
+    run();
+    return;
   }
   const ser = n => n + ((n % 10 === 1 && n % 100 !== 11) ? ' серия' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? ' серии' : ' серий');
   const maxEp = s => (s.size ? Math.max(...s) : null);
@@ -115,7 +183,7 @@
     const eps = episodes(), cur = maxEp(eps);
     if (!st) {
       box.innerHTML = `<div style="margin-bottom:8px"><div style="font-size:11px;opacity:.55">сейчас на странице</div><div id="bl-cur" style="font-size:18px;font-weight:700">${cur ? ser(cur) : 'ищу серии…'}</div></div>
-        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.16</span></div>
+        <div style="display:flex;align-items:center;gap:6px">${btn('bl-go', 'Следить', true)} ${btn('bl-set', '⚙')}<span style="margin-left:auto;opacity:.4;font-size:10px">v1.19</span></div>
         <div id="bl-cfg" style="display:none;margin-top:8px">
           <input id="bl-tok" placeholder="токен бота" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">
           <input id="bl-chat" placeholder="chat id" style="width:100%;box-sizing:border-box;margin-bottom:4px;border-radius:8px;border:1px solid #555;background:#0a0809;color:#fff;padding:4px 6px">

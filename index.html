@@ -373,34 +373,11 @@
   .pvt { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin: 6px 0 4px; }
   .pvt .tl { flex: none; }
   .pvt .tl em span { display: block; } .pvt .tl em u { display: none; }
-  .schedule-change { min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
-  .schedule-change .remove-change { margin-top: 8px; }
-  .pvt button.tl { font: inherit; color: inherit; cursor: pointer; }
-  .pvt button.tl[aria-pressed="true"] { outline: 2px solid var(--pink); outline-offset: -2px; }
-  .preview-edit { margin-top: 10px; padding: 10px; border-radius: 12px; background: var(--glass); }
-  .preview-edit .btn { margin-top: 8px; }
-  .pvwrap { margin-top: 6px; }
   .dlg-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
   #dlg[open] { display: flex; flex-direction: column; overflow: hidden; }
   .dlg { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; }
   .dlghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 26px 6px; flex: none; }
   .dlghead h2 { margin: 0; }
-  .plan-mode { border: 0; min-width: 0; margin: 18px 0 0; padding: 0; }
-  .plan-mode legend { font-weight: 600; padding: 0; }
-  .plan-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-  .plan-choices label { display: flex; align-items: flex-start; gap: 7px; color: var(--bone); margin: 0; padding: 10px 9px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
-  .plan-choices label:has(input:checked) { border-color: var(--pink); background: var(--glass2); }
-  .plan-choices input { flex: none; margin: 3px 0 0; accent-color: var(--pink); }
-  #schedulePane { min-width: 0; border: 0; margin: 0; padding: 0; }
-  .plan-rows { display: grid; gap: 8px; margin: 10px 0; }
-  .plan-row { min-width: 0; margin: 0; padding: 6px 10px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass); }
-  .plan-row legend { padding: 0 4px; color: var(--pale); font-weight: 600; font-size: 13px; }
-  .plan-row label { margin-top: 2px; }
-  .plan-row input { min-width: 0; }
-  @media (max-width: 380px) {
-    .plan-row .two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-    #dlg .plan-row input { padding-inline: 8px; }
-  }
   #dlg [hidden] { display: none !important; }
   @media (max-width: 640px) {
     #dlg[open] { position: fixed; inset: 50dvh auto auto 50vw; transform: translate(-50%, -50%); margin: 0; height: auto; max-height: calc(100dvh - 16px - env(safe-area-inset-bottom)); }
@@ -521,32 +498,28 @@
 #coverPrev{width:96px;height:128px;display:grid;place-items:center;margin-bottom:5px}
 #coverPrev:not(.has)::after{content:'＋';font-size:30px}
 #coverDel{color:var(--ash);font-weight:400}
-#dlg .plan-choices label{align-items:center;justify-content:center;text-align:center;padding:12px 6px}
-#dlg .plan-choices label:has(input:checked){color:var(--pink);background:#ff8ac414}
-#pastePlan{border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:12px 14px;background:var(--glass)}
-#pastePlan summary{margin:0;font-size:14px;font-weight:600}
-.pastehead,.planbar,#pickList>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pastehead label:last-child{width:106px;flex-shrink:0}
-#planError{color:#ffacb0;font-size:14px;margin:6px 0}
-#planError:empty{display:none}
-#usePlan{margin-top:8px}
-.planbar{margin:14px 0 8px;font-size:14px}
-#clearPlan{margin:0}
-#pickMonth::first-letter{text-transform:uppercase}
-#picker button{cursor:pointer}
-#picker button:disabled{opacity:.42;cursor:default}
-#pickDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
-#pickDays button,#pickList button,#prevPlan,#nextPlan{background:var(--glass);color:var(--bone);font:500 14px var(--text);border:1px solid var(--line);border-radius:11px;min-height:42px;padding:2px}
-#prevPlan,#nextPlan{width:42px;font-size:22px}
-#pickDays small{display:block;font-size:11px}
-#pickDays .filled,#pickList [aria-pressed=true]{color:#24121d;background:var(--pink);font-weight:700}
-#pickDays button:enabled:hover,#pickList button:hover{border-color:var(--pink)}
-#pickList>div{border-top:1px solid var(--line);padding:7px 0;font-size:13px}
-#pickList>div>span{flex:none}
-#pickList>div>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
-#pickList button{padding:5px 9px;min-height:34px;font-size:13px}
-#dlg .dlg-foot{margin-top:8px}
-@media(max-width:520px){#dlg .identity{grid-template-columns:80px minmax(0,1fr);gap:8px}#coverPrev{width:76px;height:102px}#dlg .identity input[type=text]{padding:10px}#dlg .plan-choices label{font-size:13px}#pickDays{gap:3px}#pickList button{padding:4px 6px}}
+#releasePicker{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#140f15;padding:12px}
+.rpTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rpTools label{margin:0;color:var(--bone);font-weight:600}
+#rpNext,#rpUndo{font:600 14px var(--text);color:var(--pink);border:1px solid var(--line);padding:8px 10px;border-radius:12px;background:#2c1b27;width:auto;cursor:pointer;min-height:38px}
+#rpUndo{margin-left:auto;background:none;font-size:13px}
+#rpUndo:disabled{opacity:.42;cursor:default}
+#rpInfo{margin:10px 0;color:#d4c3ce;font-size:13px;line-height:1.45}
+.rpWeek,.rpGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.rpWeek{font-size:12px;color:var(--ash);padding:6px 0}
+#rpMonths{max-height:clamp(245px,40dvh,410px);overflow-y:auto;scrollbar-color:#835571 transparent;scrollbar-width:thin;touch-action:pan-y}
+#rpMonths section{margin:0}
+#rpMonths h3{margin:0;padding:7px 4px;position:sticky;top:0;background:#140f15;z-index:1;font-size:14px;color:var(--pale)}
+#rpMonths h3::first-letter{text-transform:uppercase}
+.rpGrid{margin-bottom:14px}
+.rpGrid button{border:1px solid transparent;background:#ffffff08;color:var(--bone);border-radius:10px;display:grid;place-content:center;min-height:46px;font:500 14px var(--text);cursor:pointer;padding:1px;scroll-margin-top:38px}
+.rpGrid button:disabled{opacity:.28;cursor:default}
+.rpGrid button.booked{background:#ff8ac426;color:#ffcfea}
+.rpGrid button.chosen{background:var(--pink);color:#230e1b}
+.rpGrid button:not(:disabled):hover{border-color:var(--pink)}
+.rpGrid small{font-size:11px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+#moreMonths{width:100%;margin-bottom:4px}
+@media(max-width:520px){#dlg .identity{grid-template-columns:80px minmax(0,1fr);gap:8px}#coverPrev{width:76px;height:102px}#dlg .identity input[type=text]{padding:10px}#dlg .identity label{font-size:12px}#releasePicker{padding:8px}.rpGrid,.rpWeek{gap:2px}.rpTools label{display:none}#rpUndo,#rpNext{padding:6px;font-size:12px}.rpGrid small{font-size:10px}}
 </style></head>
 <body>
 <main>
@@ -618,71 +591,15 @@
       <div><label for="time">Время по Минску</label><input type="time" id="time" value="20:00" required></div>
     </div>
 
-    <fieldset class="plan-mode" id="planMode">
-      <legend>Как задать даты?</legend>
-      <div class="plan-choices">
-        <label><input name="planMode" type="radio" value="schedule" id="planSchedule" checked> <span>Каждую неделю</span></label>
-        <label><input name="planMode" type="radio" value="individual" id="planIndividual"> <span>Календарь или список</span></label>
-      </div>
-    </fieldset>
-
-    <div id="individualPane" hidden>
-      <details id="pastePlan"><summary>Вставить расписание из сообщения</summary>
-      <div class="pastehead"><label for="planText">Дата и номера серий на каждой строке</label><label>Год начала<input id="planYear" type="number" inputmode="numeric"></label></div>
-      <textarea rows="4" id="planText" placeholder="24.12 — 1–2&#10;31.12 — 3–4&#10;07.01 — 5–6"></textarea>
-      <div class="hint">После декабря год сменится сам. Указанные даты заменят график. Изменения можно отменить.</div>
-      <button type="button" id="usePlan" class="btn small main">Разложить по датам</button><p role="alert" id="planError"></p></details>
-      <p class="hint" id="individualEmpty">Укажи число серий выше или вставь расписание из сообщения.</p>
-      <div id="picker" hidden>
-      <div class="planbar"><strong id="planProgress" aria-live="polite"></strong><button class="btn small ghost" id="undoPlan" type="button">Отменить</button></div>
-      <p class="hint" id="pickHint"></p>
-      <div class="planbar"><button type="button" aria-label="Предыдущий месяц" id="prevPlan">‹</button><b id="pickMonth"></b><button type="button" aria-label="Следующий месяц" id="nextPlan">›</button></div>
-      <div id="pickDays"></div>
-      <div class="planbar"><b>Расписание</b><button type="button" id="clearPlan">Начать заново</button></div>
-      <div id="pickList"></div>
-      <details id="exactPlan"><summary>Даты и время отдельных серий</summary><div class="plan-rows" id="individualRows"></div></details>
-      </div>
+    <label for="start">Дата премьеры</label>
+    <input type="date" id="start" min="1900-01-01" max="9900-12-31" required>
+    <div id="releasePicker" hidden>
+      <div class="rpTools"><select id="rpNext" aria-label="Какую серию поставить"></select>
+      <button type="button" id="rpUndo">↶ Отменить</button></div>
+      <p class="hint" id="rpInfo" aria-live="polite"></p>
+      <div class="rpWeek" aria-hidden="true">Пн Вт Ср Чт Пт Сб Вс</div>
+      <div id="rpMonths" tabindex="0" aria-label="Календарь выхода серий"></div>
     </div>
-    <fieldset id="schedulePane">
-      <p class="hint">Выбери премьеру. Следующие серии появятся раз в неделю.</p>
-      <label for="start">Дата премьеры</label><input type="date" id="start" required>
-    <label>Дни недели, когда выходят серии</label>
-    <div class="days" id="days"></div>
-    <p class="hint">Если не выбрать дни, следующая серия будет в тот же день недели, что и премьера.</p>
-    <details id="scheduleAdvanced"><summary>Несколько серий за раз или смена графика</summary>
-    <div class="two">
-      <div><label for="batch">Серий в премьеру</label><input type="number" id="batch" min="1" value="1" inputmode="numeric"></div>
-      <div><label for="perday">Затем за один день</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
-    </div>
-    <details id="regularStartDetails">
-      <summary>Обычные серии после премьеры</summary>
-      <button class="btn small ghost" type="button" id="pairWeekly">По одной серии два дня подряд</button>
-      <p class="hint">Эта кнопка ставит первый выход через неделю после премьеры и отмечает два дня подряд выше. Дату и дни можно поменять.</p>
-      <label for="firstRegularDate">Обычные серии с даты</label>
-      <input id="firstRegularDate" type="date">
-      <p class="hint">Если оставить пустым, сайт возьмёт ближайший выбранный день после премьеры.</p>
-    </details>
-    <details id="scheduleDetails">
-      <summary>График меняется по ходу сериала</summary>
-      <p class="hint">Укажи первую серию по новому графику, дни выхода и сколько серий выходит за раз. Можно добавить несколько изменений.</p>
-      <div id="scheduleChanges"></div>
-      <button class="btn small ghost" type="button" id="addScheduleChange">+ Смена графика</button>
-    </details>
-    </details>
-    <details class="pvwrap" id="pvwrap" hidden><summary id="previewLabel">Посмотреть расписание и изменить отдельную дату</summary>
-      <p class="hint">Нажми на серию, чтобы задать ей отдельную дату или время.</p>
-      <div class="pvt" id="preview" aria-labelledby="previewLabel"></div>
-      <div class="preview-edit" id="previewEdit" hidden>
-        <strong id="previewEpisode"></strong>
-        <div class="two">
-          <div><label for="previewDate">Дата выхода</label><input id="previewDate" type="date"></div>
-          <div><label for="previewTime">Время по Минску</label><input id="previewTime" type="time"></div>
-        </div>
-        <button class="btn small" type="button" id="previewApply">Применить к серии</button>
-        <button class="btn small ghost" type="button" id="previewReset">Вернуть по графику</button>
-      </div>
-    </details>
-    </fieldset>
     <label for="mkvUrl">Ссылка на MKVDrama</label><input type="url" id="mkvUrl" placeholder="https://mkvdrama.net/…" inputmode="url" autocomplete="off">
     <details><summary>Страна и другие сайты</summary>
       <label>Страна</label>
@@ -696,7 +613,6 @@
       <label>Ссылка на MyAsianTV</label>
       <input type="url" id="matvUrl" placeholder="https://…" inputmode="url" autocomplete="off">
     </details>
-    <textarea id="skip" hidden></textarea><textarea id="ovr" hidden></textarea>
     </div>
     <div class="dlg-foot">
       <button class="btn ghost" type="button" id="cancel">Отмена</button>
@@ -1182,319 +1098,124 @@ setInterval(renderHero, 60000);
 
 // ---------- форма ----------
 $('country').innerHTML = '<option value="">Определить автоматически</option>' + Object.entries(COUNTRIES).map(([c, v]) => `<option value="${c}">${v[0]}</option>`).join('') + '<option value="none">Не показывать</option>';
-const dayOptions = (selected = []) => ORDER.map(d => `<label><input type="checkbox" value="${d}" ${selected.includes(d) ? 'checked' : ''}><span>${DAYN[d]}</span></label>`).join('');
-$('days').innerHTML = dayOptions();
 $('ghRepo').value = ls.get('ghRepo') || ''; $('ghToken').value = ls.get('ghToken') || '';
 
-let previewEpisode = null;
-function addScheduleChange(change = {}) {
-  const row = document.createElement('fieldset');
-  row.className = 'schedule-change';
-  row.innerHTML = `<legend>Новый график</legend><div class="two">
-    <label>С какой серии<input class="change-from" type="number" min="2" max="200" inputmode="numeric" required></label>
-    <label>Серий за раз<input class="change-count" type="number" min="1" max="200" inputmode="numeric" required></label>
-    </div><label>Новые дни выхода</label><div class="days">${dayOptions(change.weekdays)}</div>
-    <button class="btn small ghost remove-change" type="button">Убрать смену графика</button>`;
-  row.querySelector('.change-from').value = change.fromEpisode ?? '';
-  row.querySelector('.change-count').value = change.perDay ?? $('perday').value;
-  row.querySelector('.remove-change').onclick = () => { row.remove(); renderPreview(); };
-  $('scheduleChanges').append(row);
-  return row;
-}
-$('addScheduleChange').onclick = () => {
-  addScheduleChange().querySelector('.change-from').focus();
-  renderPreview();
-};
-
-function readScheduleChanges(batch, total) {
-  const entries = [...$('scheduleChanges').querySelectorAll('fieldset')].map(row => {
-    const from = row.querySelector('.change-from');
-    const count = row.querySelector('.change-count');
-    const weekdays = [...row.querySelectorAll('input[type="checkbox"]:checked')].map(day => +day.value);
-    return { from, count, weekdays };
-  });
-  const result = [];
-  for (const { from, count, weekdays } of entries) {
-    const n = from.valueAsNumber;
-    let message = '';
-    if (Number.isFinite(n)) {
-      if (n <= batch) message = 'Укажи серию после премьерных.';
-      else if (total && n > total) message = 'Такой серии нет. Проверь общее количество серий.';
-      else if (entries.filter(entry => entry.from.valueAsNumber === n).length > 1) message = 'Для этой серии уже задана смена графика.';
-      else if (!weekdays.length) message = 'Выбери хотя бы один новый день выхода.';
-    }
-    from.setCustomValidity(message);
-    if (from.validity.valid && count.validity.valid) {
-      result.push({ fromEpisode: n, weekdays, perDay: count.valueAsNumber });
-    }
-  }
-  return result.sort((a, b) => a.fromEpisode - b.fromEpisode);
-}
-
-$('pairWeekly').onclick = () => {
-  const premiere = $('start');
-  if (!premiere.value) {
-    premiere.reportValidity();
-    premiere.focus();
-    return;
-  }
-  const first = new Date(DramaLib.parseDate(premiere.value).getTime() + 7 * 864e5);
-  const weekday = first.getUTCDay();
-  $('firstRegularDate').value = fmtDate(first);
-  $('days').querySelectorAll('input').forEach(input => {
-    input.checked = +input.value === weekday || +input.value === (weekday + 1) % 7;
-  });
-  $('perday').value = 1;
-  renderPreview();
-};
-
-let individualValues = new Map(), individualSeeded = false;
-const individualMode = () => $('planIndividual').checked;
-function rememberIndividualDates() {
-  $('individualRows').querySelectorAll('[data-episode-row]').forEach(row => {
-    individualValues.set(+row.dataset.episodeRow, { date: row.querySelector('[data-plan-date]').value, time: row.querySelector('[data-plan-time]').value });
-  });
-}
-function renderIndividualRows() {
-  const count = +$('total').value;
-  const total = Number.isInteger(count) && count > 0 && count <= +$('total').max ? count : 0;
-  $('individualEmpty').hidden = total > 0;
-  if ($('individualRows').children.length === total) return;
-  rememberIndividualDates();
-  $('individualRows').innerHTML = Array.from({ length: total }, (_, i) => {
-    const n = i + 1, value = individualValues.get(n) || {};
-    return '<fieldset class="plan-row" data-episode-row="' + n + '"><legend>Серия ' + n + '</legend><div class="two">'
-      + '<div><label for="plan-date-' + n + '">Дата выхода</label><input id="plan-date-' + n + '" data-plan-date type="date" max="9999-12-31" aria-label="Дата выхода — серия ' + n + '" value="' + esc(value.date) + '"></div>'
-      + '<div><label for="plan-time-' + n + '">Своё время</label><input id="plan-time-' + n + '" data-plan-time type="time" aria-label="Своё время — серия ' + n + '" value="' + esc(value.time) + '"></div></div></fieldset>';
-  }).join('');
-}
-
-function parseReleaseList(raw,year){
-  const dates=new Map();
-  let prev=0;
-  for(const [i,row] of raw.split(/\r?\n/).entries()){
-    const line=row.replace(/[*_\\]/g,'').trim();
-    if(!line)continue;
-    const m=line.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\s*[-–—:−]\s*(\d{1,3})(?:\s*[-–—−]\s*(\d{1,3}))?(?:\s+сери[яий])?\.?$/i);
-    if(!m){
-      if(!dates.size&&!/\d\.\d/.test(line)&&/сери[ийя]/i.test(line))continue;
-      throw Error('Строка '+(i+1)+' — напиши, например, 24.12 — 1–2');
-    }
-    const [,d,mo,y,a,b=a]=m;
-    if(y)year=+y;else if(prev>=10&&+mo<=3)year++;
-    const date=year+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0');
-    if(!DramaLib.readEpisodeStamp(date)||year<1900||year>9999)throw Error('Проверь дату в строке '+(i+1));
-    if(+a<1||+b<+a||+b>200)throw Error('Проверь номера серий в строке '+(i+1));
-    for(let n=+a;n<=+b;n++){
-      if(dates.has(n))throw Error('Серия '+n+' указана дважды');
-      dates.set(n,date);
-    }
-    prev=+mo;
-  }
-  if(!dates.size)throw Error('Вставь хотя бы одну строку с датой');
-  return dates;
-}
-let pickBase='',pickTarget=0,planHistory=[];
-function resetPicker(){
-  pickBase='';pickTarget=0;planHistory=[];
-  $('planYear').value=todayStr().slice(0,4);
-  $('planError').textContent='';
-  $('f').querySelectorAll('details').forEach(d=>d.open=false);
-}
-function savePick(){
-  rememberIndividualDates();
-  planHistory.push({values:new Map(individualValues),total:$('total').value,base:pickBase});
-  if(planHistory.length>50)planHistory.shift();
-}
-function applyPick(){
-  $('individualRows').replaceChildren();renderIndividualRows();pickTarget=0;drawPicker();
-}
-function drawPicker(){
-  const total=$('individualRows').children.length;
-  $('picker').hidden=!total;
-  if(!total)return;
-  rememberIndividualDates();
-  let next=0,count=0;
-  const groups=new Map();
-  for(let n=1;n<=total;n++){
-    const date=individualValues.get(n)?.date;
-    if(!date){if(!next)next=n;continue;}
-    count++;
-    if(!groups.has(date))groups.set(date,[]);
-    groups.get(date).push(n);
-  }
-  const dates=[...groups.keys()].sort();
-  if(!pickBase)pickBase=(dates[0]||$('start').value||todayStr()).slice(0,7)+'-01';
-  if(pickTarget>total)pickTarget=0;
-  const target=pickTarget||next;
-  $('planProgress').textContent='Назначено '+count+' из '+total;
-  $('undoPlan').disabled=!planHistory.length;
-  $('clearPlan').disabled=!count;
-  $('pickHint').textContent=pickTarget?'Выбери новую дату для серии '+pickTarget:next?'Нажми день для серии '+next+'. Два нажатия на один день — две серии.':'Все даты выбраны. Чтобы перенести серию, нажми её номер ниже, затем новый день.';
-  const first=DramaLib.parseDate(pickBase);
-  $('pickMonth').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});
-  let html='Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat((first.getUTCDay()+6)%7);
-  for(let d=1;d<=31;d++){
-    const date=new Date(+first+(d-1)*86400000);
-    if(date.getUTCMonth()!==first.getUTCMonth())break;
-    const iso=fmtDate(date),nums=groups.get(iso)||[];
-    html+='<button type="button" data-pick="'+iso+'" aria-label="'+iso+(nums.length?', серий '+nums.length:'')+'" class="'+(nums.length?'filled':'')+'" '+(!target&&!nums.length?'disabled':'')+'>'+d+(nums.length?'<small>×'+nums.length+'</small>':'')+'</button>';
-  }
-  $('pickDays').innerHTML=html;
-  $('pickDays').dataset.target=target;
-  $('pickList').innerHTML=dates.map(date=>'<div><span>'+DramaLib.parseDate(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',weekday:'short',timeZone:'UTC'})+'</span><div>'+groups.get(date).map(n=>'<button type="button" data-move-ep="'+n+'" aria-pressed="'+(pickTarget===n)+'">Сер. '+n+'</button>').join('')+'</div></div>').join('');
-}
-$('pickList').onclick=e=>{
-  const n=+e.target.dataset.moveEp;if(!n)return;
-  pickTarget=pickTarget===n?0:n;
-  pickBase=individualValues.get(n).date.slice(0,7)+'-01';drawPicker();
-  if(pickTarget)$('pickHint').scrollIntoView({block:'start'});
-};
-$('pickDays').onclick=e=>{
-  const date=e.target.closest('[data-pick]')?.dataset.pick;if(!date)return;
-  const n=+$('pickDays').dataset.target;
-  if(!n){
-    const same=[...individualValues].filter(([k,v])=>k<=+$('total').value&&v.date===date);
-    if(same.length){pickTarget=same[same.length-1][0];drawPicker();}
-    return;
-  }
-  savePick();
-  individualValues.set(n,{date,time:individualValues.get(n)?.time||''});applyPick();
-  $('pickDays').querySelector('[data-pick="'+date+'"]')?.focus({preventScroll:true});
-};
-for(const [id,delta] of [['prevPlan',-1],['nextPlan',1]])$(id).onclick=()=>{
-  const d=DramaLib.parseDate(pickBase);d.setUTCMonth(d.getUTCMonth()+delta);pickBase=fmtDate(d);drawPicker();
-};
-$('clearPlan').onclick=()=>{savePick();individualValues.clear();applyPick()};
-$('undoPlan').onclick=()=>{
-  const snap=planHistory.pop();if(!snap)return;
-  individualValues=snap.values;$('total').value=snap.total;pickBase=snap.base;applyPick();
-};
-$('individualRows').addEventListener('change',()=>{pickTarget=0;drawPicker()});
-$('usePlan').onclick=()=>{
-  try{
-    const dates=parseReleaseList($('planText').value,+$('planYear').value);
-    const max=Math.max(...dates.keys()),total=+$('total').value;
-    if(total&&max>total)throw Error('В списке есть серия '+max+'. Проверь поле «Всего серий».');
-    savePick();
-    if(!total)$('total').value=max;
-    const old=individualValues;
-    individualValues=new Map([...dates].map(([n,date])=>[n,{date,time:old.get(n)?.time||''}]));
-    $('planError').textContent='';$('planText').value='';$('pastePlan').open=false;
-    pickBase=[...dates.values()].sort()[0].slice(0,7)+'-01';applyPick();
-    $('planProgress').scrollIntoView({block:'start'});
-  }catch(err){$('planError').textContent=err.message;}
-};
-
-function setScheduleMode({ seed = false } = {}) {
-  const manual = individualMode();
-  $('planYear').disabled=!manual;
-  if (manual && seed && !individualSeeded) {
-    if ($('start').value && +$('total').value>0 && +$('total').value<=200) {
-      generateEpisodes(readForm('schedule')).forEach(e => individualValues.set(e.n, { date: e.date, time: e.time?.padStart(5, '0') || '' }));
-    } else if ($('start').value) individualValues.set(1, { date: $('start').value, time: '' });
-    individualSeeded = true;
-  }
-  $('schedulePane').hidden = $('schedulePane').disabled = manual;
-  $('individualPane').hidden = !manual;
-  if (manual) {
-    renderIndividualRows();
-    if(!pickBase)$('planYear').value=($('start').value||todayStr()).slice(0,4);
-    drawPicker();
-  }
-  $('individualRows').querySelectorAll('input').forEach(el => { el.disabled = !manual; });
-  renderPreview();
-}
-$('planMode').addEventListener('change', () => setScheduleMode({ seed: true }));
-$('total').addEventListener('input', () => { if (individualMode()) {renderIndividualRows();drawPicker();} });
 const earliestDateFrom = (dates) => Object.values(dates || {}).map(value => DramaLib.readEpisodeStamp(value)?.date).filter(Boolean).sort()[0] || '';
-function readForm(mode = individualMode() ? 'individual' : 'schedule') {
-  const ovr = {};
-  $('ovr').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(l => {
-    const m = l.match(/^(\d+)\s+(\d{4}-\d{2}-\d{2}(?:\s+\d{1,2}:\d{2})?)$/); if (m) ovr[m[1]] = m[2];
-  });
+let releases,releaseUndo,monthCount;
+const releaseTotal=()=>{const n=+$('total').value;return Number.isInteger(n)&&n>=1&&n<=200?n:0};
+function weeklyTail(entries,n,date,total){
+  const out=entries.slice(0,n-1),base=DramaLib.parseDate(date).getTime();
+  for(let i=n;i<=total;i++)out[i-1]=fmtDate(new Date(base+(i-n)*604800000));
+  return out;
+}
+function resetReleases(show){
+  releaseUndo=[];monthCount=0;
+  const dates=[],times={};
+  if(show)for(const e of generateEpisodes(show)){dates[e.n-1]=e.date;if(e.time)times[e.n]=e.time;}
+  const total=releaseTotal(),start=$('start').value;
+  const first=show?Math.max(2,Math.max(0,...trOf(show))+1):2;
+  releases={dates,times,total,start,next:Math.min(first,total+1),changed:false};
+  paintReleases(true);
+}
+function syncReleases(){
+  const start=$('start').value,total=releaseTotal(),r=releases;
+  if(!start||!$('start').validity.valid){$('releasePicker').hidden=true;return;}
+  if(!total){
+    $('releasePicker').hidden=false;
+    $('rpMonths').innerHTML='';$('rpNext').innerHTML='';$('rpUndo').disabled=true;
+    $('rpInfo').textContent='Укажи число серий, чтобы увидеть календарь.';
+    return;
+  }
+  if(start===r.start&&total===r.total){if(!$('rpMonths').children.length)paintReleases();$('releasePicker').hidden=false;return;}
+  if(r.start&&r.total)releaseUndo.push(r);
+  let dates;
+  if(start!==r.start||!r.total)dates=weeklyTail([],1,start,total);
+  else{
+    dates=r.dates.slice(0,total);
+    if(total>r.total){
+      const last=dates.findLastIndex(Boolean);
+      dates=weeklyTail(dates,last+1,dates[last]||start,total);
+    }
+  }
+  releases={...r,start,total,dates,next:start!==r.start?2:Math.min(Math.max(2,r.next),total+1),changed:true};
+  paintReleases(start!==r.start);
+}
+function paintReleases(reset=false){
+  const {start,total,dates,next}=releases;
+  $('releasePicker').hidden=!start||!total;
+  if(!start||!total)return;
+  const box=$('rpMonths'),offset=reset?0:box.scrollTop;
+  $('rpUndo').disabled=!releaseUndo.length;
+  const done=next>total;
+  $('rpNext').innerHTML=Array.from({length:total},(_,i)=>'<option value="'+(i+1)+'">'+'Серия '+(i+1)+'</option>').join('')+(done?'<option value="'+next+'">Выбрать</option>':'');
+  $('rpNext').value=next;
+  $('rpInfo').textContent=done?'Для правки выбери номер серии и нажми новую дату.': 'Нажми дату для серии '+next+'. Можно выбрать тот же день. Дальше — по серии в неделю.';
+  const grouped=new Map();
+  dates.forEach((d,i)=>{if(!d)return;if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push(i+1)});
+  const first=DramaLib.parseDate(start.slice(0,7)+'-01'),last=DramaLib.parseDate([...grouped.keys(),start].sort().at(-1));
+  const span=(last.getUTCFullYear()-first.getUTCFullYear())*12+last.getUTCMonth()-first.getUTCMonth();
+  monthCount=Math.max(reset?0:monthCount,3,Math.min(span+2,60));
+  let html='';
+  const prev=dates.slice(0,next-1).filter(Boolean).at(-1)||start;
+  for(let m=0;m<monthCount;m++){
+    const d=new Date(+first);d.setUTCMonth(d.getUTCMonth()+m);
+    const month=d.getUTCMonth();
+    html+='<section><h3>'+d.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'})+'</h3><div class="rpGrid">'+'<span></span>'.repeat((d.getUTCDay()+6)%7);
+    while(d.getUTCMonth()===month){
+      const iso=fmtDate(d),nums=grouped.get(iso)||[];
+      const label=nums.length>1?nums[0]+'–'+nums.at(-1):nums[0]||'';
+      const disabled=done?!nums.length:next!==1&&iso<prev;
+      html+='<button type="button" data-release="'+iso+'" class="'+(nums.includes(next)?'chosen':nums.length?'booked':'')+'" aria-label="'+iso+(label?', серии '+label:'')+'" '+(disabled?'disabled':'')+'>'+d.getUTCDate()+(label?'<small>'+label+' сер.</small>':'')+'</button>';
+      d.setUTCDate(d.getUTCDate()+1);
+    }
+    html+='</div></section>';
+  }
+  box.innerHTML=html+'<button type="button" class="btn small ghost" id="moreMonths">Дальше ↓</button>';
+  box.scrollTop=offset;
+}
+$('rpMonths').onclick=e=>{
+  if(e.target.closest('#moreMonths')){monthCount+=3;paintReleases();return}
+  const btn=e.target.closest('[data-release]');if(!btn||btn.disabled)return;
+  const date=btn.dataset.release,r=releases;
+  if(r.next>r.total){
+    releases={...r,next:r.dates.lastIndexOf(date)+1};paintReleases();return;
+  }
+  releaseUndo.push(r);
+  const dates=weeklyTail(r.dates,r.next,date,r.total);
+  releases={...r,dates,start:dates[0],next:r.next+1,changed:true};
+  $('start').value=releases.start;
+  paintReleases(r.next===1);
+  $('rpMonths').querySelector('[data-release="'+date+'"]')?.focus({preventScroll:true});
+};
+$('rpNext').onchange=()=>{
+  releases={...releases,next:+$('rpNext').value};paintReleases();
+  $('rpMonths').querySelector('.chosen')?.scrollIntoView({block:'nearest'});
+};
+$('rpUndo').onclick=()=>{
+  if(!releaseUndo.length)return;
+  const before=releases;releases=releaseUndo.pop();
+  $('total').value=releases.total;$('start').value=releases.start;
+  paintReleases(before.start!==releases.start);
+};
+$('start').onchange=syncReleases;
+$('total').onchange=syncReleases;
+function readForm(){
+  syncReleases();
   const total = +$('total').value || 0;
   const common = {
     id: editing || 's' + Date.now().toString(36),
     country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(), kissName: $('kissName').value.trim(),
     time: $('time').value || '20:00', totalEpisodes: total,
   };
-  if (mode === 'individual') {
-    rememberIndividualDates();
-    const episodeDates = {};
-    for (const [n, v] of individualValues) {
-      if (n <= total && v.date) episodeDates[n] = v.date + (v.time ? ' ' + v.time : '');
-    }
-    return { ...common, startDate: earliestDateFrom(episodeDates), episodeDates, weekdays: [], premiereBatch: 1, perDay: 1, skipDates: [], overrides: {} };
-  }
-  const batch = +$('batch').value || 1;
-  const scheduleChanges = readScheduleChanges(batch, total);
-  const startDate = $('start').value;
-  const firstRegular = $('firstRegularDate');
-  const firstRegularDate = firstRegular.value;
-  const invalidRegularStart = firstRegularDate && startDate && firstRegularDate <= startDate;
-  firstRegular.setCustomValidity(invalidRegularStart ? 'Выбери дату после премьеры.' : '');
-  return {
-    ...common, startDate,
-    weekdays: [...document.querySelectorAll('#days input:checked')].map(i => +i.value),
-    premiereBatch: batch, perDay: +$('perday').value || 1,
-    ...(firstRegularDate && !invalidRegularStart ? { firstRegularDate } : {}),
-    ...(scheduleChanges.length ? { scheduleChanges } : {}),
-    skipDates: $('skip').value.split('\n').map(s => s.trim()).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)),
-    overrides: ovr,
-  };
+  const r=releases,old=shows.find(s=>s.id===editing);
+  if(old&&!r.changed)return {...old,...common};
+  const base={...common,startDate:r.start,weekdays:[],premiereBatch:1,perDay:1,skipDates:[],overrides:{}};
+  const weekly=weeklyTail([],1,r.start,total);
+  if(!Object.keys(r.times).length&&weekly.every((d,i)=>d===r.dates[i]))return base;
+  const episodeDates={};
+  r.dates.forEach((date,i)=>{if(date)episodeDates[i+1]=date+(r.times[i+1]?' '+r.times[i+1]:'')});
+  return {...base,episodeDates};
 }
-function renderPreview() {
-  if (individualMode()) { $('pvwrap').hidden = true; return; }
-  const s = readForm('schedule'), t = todayStr(), ok = s.startDate && s.totalEpisodes;
-  const eps = ok ? generateEpisodes(s) : [], nx = eps.findIndex(e => e.date >= t);
-  $('pvwrap').hidden = !ok;
-  $('preview').innerHTML = eps.map((e, i) => {
-    const isMoved = Boolean(s.overrides[e.n]);
-    return `<button type="button" data-preview-episode="${e.n}" class="tl ${nx < 0 || i < nx ? 'past' : i === nx ? 'nx' : ''}" aria-pressed="${e.n === previewEpisode}" title="Изменить серию ${e.n}"><strong>${e.n}</strong><em>${tileDate(e.date)}${isMoved ? ' · ' + (e.time || s.time) : ''}</em></button>`;
-  }).join('');
-  if (!eps.some(e => e.n === previewEpisode)) {
-    previewEpisode = null;
-    $('previewEdit').hidden = true;
-  }
-}
-function openPreviewEpisode(n) {
-  const show = readForm(), episode = generateEpisodes(show).find(e => e.n === n);
-  if (!episode) return;
-  previewEpisode = n;
-  $('previewEpisode').textContent = 'Серия ' + n;
-  $('previewDate').value = episode.date;
-  $('previewTime').value = (episode.time || show.time).padStart(5, '0');
-  $('previewReset').hidden = !show.overrides[n];
-  $('previewEdit').hidden = false;
-  renderPreview();
-  $('previewDate').focus();
-}
-function updatePreviewEpisode(useSchedule) {
-  if (previewEpisode === null) return;
-  const date = $('previewDate').value, time = $('previewTime').value;
-  if (!useSchedule && (!date || !time)) {
-    $(date ? 'previewTime' : 'previewDate').focus();
-    return;
-  }
-  const { overrides } = readForm();
-  if (useSchedule) delete overrides[previewEpisode];
-  else overrides[previewEpisode] = date + ' ' + time;
-  $('ovr').value = Object.entries(overrides).map(([n, value]) => n + ' ' + value).join('\n');
-  const n = previewEpisode;
-  previewEpisode = null;
-  $('previewEdit').hidden = true;
-  renderPreview();
-  $('preview').querySelector(`[data-preview-episode="${n}"]`)?.focus();
-}
-$('preview').addEventListener('click', event => {
-  const button = event.target.closest('[data-preview-episode]');
-  if (button) openPreviewEpisode(+button.dataset.previewEpisode);
-});
-$('previewApply').onclick = () => updatePreviewEpisode(false);
-$('previewReset').onclick = () => updatePreviewEpisode(true);
-['title','start','time','total','batch','perday','firstRegularDate','skip','ovr','scheduleChanges'].forEach(i => $(i).addEventListener('input', renderPreview));
-$('days').addEventListener('change', renderPreview);
 
 let pendingCover = null; // dataURL новой картинки, 'remove' или null
 function setCoverPrev(src) { $('artLabel').textContent=src?'Заменить':'+ Обложка'; $('coverPrev').style.backgroundImage = src ? `url('${src}')` : ''; $('coverPrev').classList.toggle('has', !!src); $('coverDel').hidden = !src; }
@@ -1518,17 +1239,10 @@ $('coverFile').onchange = async () => {
   try { pendingCover = await shrinkImage(f); setCoverPrev(pendingCover); } catch { alert('Не удалось открыть эту картинку. Попробуйте другой файл (JPG или PNG).'); }
 };
 function resetForm() {
-  editing = null; pendingCover = null; setCoverPrev(''); $('f').reset(); $('time').value = '20:00'; $('batch').value = 1; $('perday').value = 1;
-  individualValues = new Map(); individualSeeded = false;
-  $('individualRows').replaceChildren();
-  $('pvwrap').open = false;
-  $('scheduleAdvanced').open = false;
-  resetPicker();
-  $('scheduleChanges').replaceChildren();
-  $('scheduleDetails').open = false;
-  $('regularStartDetails').open = false;
-  previewEpisode = null;
-  $('formTitle').textContent = 'Новый сериал'; $('saveBtn').textContent = 'Добавить сериал'; setScheduleMode();
+  editing=null;pendingCover=null;$('f').reset();setCoverPrev('');
+  $('f').querySelectorAll('details').forEach(el=>el.open=false);
+  resetReleases();
+  $('formTitle').textContent='Новый сериал';$('saveBtn').textContent='Добавить сериал';
 }
 $('addBtn').onclick = () => { resetForm(); $('dlg').showModal(); $('f').querySelector('.dlgbody').scrollTop=0; };
 $('cancel').onclick = () => $('dlg').close();
@@ -1617,29 +1331,14 @@ function startEdit(id) {
   const s = shows.find(x => x.id === id); resetForm(); editing = id;
   $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || ''; $('kissName').value = s.kissName || '';
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
-  $('firstRegularDate').value = s.firstRegularDate || '';
-  $('regularStartDetails').open = Boolean(s.firstRegularDate);
-  $('batch').value = s.premiereBatch || 1; $('perday').value = s.perDay || 1;
-  document.querySelectorAll('#days input').forEach(i => i.checked = (s.weekdays || []).includes(+i.value));
-  (s.scheduleChanges || []).forEach(addScheduleChange);
-  $('scheduleDetails').open = Boolean(s.scheduleChanges?.length);
-  $('skip').value = (s.skipDates || []).join('\n');
-  $('ovr').value = Object.entries(s.overrides || {}).map(([k, v]) => k + ' ' + v).join('\n');
+  resetReleases(s);
   setCoverPrev(coverSrc(s));
   $('formTitle').textContent = 'Изменить сериал'; $('saveBtn').textContent = 'Сохранить изменения';
-  $('scheduleAdvanced').open = Boolean(s.firstRegularDate || s.scheduleChanges?.length || s.premiereBatch > 1 || s.perDay > 1);
-  if (DramaLib.hasEpisodeDates(s)) {
-    $('planIndividual').checked = true;
-    generateEpisodes(s).forEach(e => individualValues.set(e.n, { date: e.date, time: e.time?.padStart(5, '0') || '' }));
-    individualSeeded = true;
-  }
-  setScheduleMode(); $('dlg').showModal(); $('f').querySelector('.dlgbody').scrollTop=0;
+  $('dlg').showModal(); $('f').querySelector('.dlgbody').scrollTop=0;
 }
 $('f').addEventListener('submit', (ev) => {
   ev.preventDefault();
-  if(individualMode() && $('planText').value.trim()){
-    $('pastePlan').open=true;$('planError').textContent='Нажми «Разложить по датам» или очисти текст.';$('planText').focus();return;
-  }
+
   const values = readForm(), i = shows.findIndex(x => x.id === values.id), old = shows[i];
   const s = { ...old, ...values };
   for (const key of ['episodeDates', 'firstRegularDate', 'scheduleChanges']) {
@@ -1782,7 +1481,7 @@ $('logoRef').addEventListener('click', (e) => { e.preventDefault(); if (dirty &&
   }
   { let ch = false; shows.forEach(x => { if (migrateTr(x)) ch = true; }); if (ch) markDirty(); }
   const nx = allEpisodes().find(x => x.ms > Date.now() - 3 * 3600e3); if (nx) { goDate(nx.e.date); const m0 = mondayOf(todayStr()); if (DramaLib.parseDate(nx.e.date) - DramaLib.parseDate(m0) < 14 * 864e5) calStart = m0; }
-  renderAll(); renderPreview();
+  renderAll();
 })();
 
 // Выделение текста для копирования не должно срабатывать как нажатие на карточку

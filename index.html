@@ -512,7 +512,42 @@
   @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(295px, 36%); } }
   @media (max-width: 350px) { .achlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
-</head>
+<style>
+#dlg .identity{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:18px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.identity .chk{grid-column:1/-1;margin:10px 0 0}
+.identity label:first-child{margin-top:0}
+.art{text-align:center}
+.art button,#clearPlan{display:block;color:var(--pink);border:0;background:none;font:600 13px var(--text);padding:4px 0;cursor:pointer;margin:auto}
+#coverPrev{width:96px;height:128px;display:grid;place-items:center;margin-bottom:5px}
+#coverPrev:not(.has)::after{content:'＋';font-size:30px}
+#coverDel{color:var(--ash);font-weight:400}
+#dlg .plan-choices label{align-items:center;justify-content:center;text-align:center;padding:12px 6px}
+#dlg .plan-choices label:has(input:checked){color:var(--pink);background:#ff8ac414}
+#pastePlan{border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:12px 14px;background:var(--glass)}
+#pastePlan summary{margin:0;font-size:14px;font-weight:600}
+.pastehead,.planbar,#pickList>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pastehead label:last-child{width:106px;flex-shrink:0}
+#planError{color:#ffacb0;font-size:14px;margin:6px 0}
+#planError:empty{display:none}
+#usePlan{margin-top:8px}
+.planbar{margin:14px 0 8px;font-size:14px}
+#clearPlan{margin:0}
+#pickMonth::first-letter{text-transform:uppercase}
+#picker button{cursor:pointer}
+#picker button:disabled{opacity:.42;cursor:default}
+#pickDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+#pickDays button,#pickList button,#prevPlan,#nextPlan{background:var(--glass);color:var(--bone);font:500 14px var(--text);border:1px solid var(--line);border-radius:11px;min-height:42px;padding:2px}
+#prevPlan,#nextPlan{width:42px;font-size:22px}
+#pickDays small{display:block;font-size:11px}
+#pickDays .filled,#pickList [aria-pressed=true]{color:#24121d;background:var(--pink);font-weight:700}
+#pickDays button:enabled:hover,#pickList button:hover{border-color:var(--pink)}
+#pickList>div{border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+#pickList>div>span{flex:none}
+#pickList>div>div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+#pickList button{padding:5px 9px;min-height:34px;font-size:13px}
+#dlg .dlg-foot{margin-top:8px}
+@media(max-width:520px){#dlg .identity{grid-template-columns:80px minmax(0,1fr);gap:8px}#coverPrev{width:76px;height:102px}#dlg .identity input[type=text]{padding:10px}#dlg .plan-choices label{font-size:13px}#pickDays{gap:3px}#pickList button{padding:4px 6px}}
+</style></head>
 <body>
 <main>
   <div class="top">
@@ -571,36 +606,53 @@
   <form id="f" class="dlg">
     <div class="dlghead"><h2 id="formTitle">Новый сериал</h2><button type="button" class="dlgx" id="dlgx" aria-label="Закрыть">✕</button></div>
     <div class="dlgbody">
-    <label for="title">Название сериала</label>
-    <input type="text" id="title" required>
+    <div class="identity">
+      <div class="art"><button id="coverBtn" type="button" aria-label="Выбрать обложку"><span class="coverprev" id="coverPrev"></span><span id="artLabel">+ Обложка</span></button>
+      <button type="button" id="coverDel" hidden>Убрать</button><input type="file" id="coverFile" accept="image/*" hidden></div>
+      <div><label for="title">Оригинальное название</label><input type="text" id="title" placeholder="One’s Way Home" required>
+      <label for="ruTitle">Русское название</label><input type="text" id="ruTitle" placeholder="Название для зрителей"></div>
+      <label class="chk"><input type="checkbox" id="ruMain"> Показывать русское название главным</label>
+    </div>
     <div class="two">
       <div><label for="total">Всего серий</label><input type="number" id="total" min="1" max="200" inputmode="numeric" placeholder="Например, 12" required></div>
-      <div><label for="time">Обычное время по Минску</label><input type="time" id="time" value="20:00" required></div>
+      <div><label for="time">Время по Минску</label><input type="time" id="time" value="20:00" required></div>
     </div>
 
     <fieldset class="plan-mode" id="planMode">
-      <legend>Как выходят серии?</legend>
+      <legend>Как задать даты?</legend>
       <div class="plan-choices">
-        <label><input name="planMode" type="radio" value="schedule" id="planSchedule" checked> <span>По расписанию</span></label>
-        <label><input name="planMode" type="radio" value="individual" id="planIndividual"> <span>У каждой серии своя дата</span></label>
+        <label><input name="planMode" type="radio" value="schedule" id="planSchedule" checked> <span>Каждую неделю</span></label>
+        <label><input name="planMode" type="radio" value="individual" id="planIndividual"> <span>Календарь или список</span></label>
       </div>
     </fieldset>
 
     <div id="individualPane" hidden>
-      <p class="hint">Впиши известные даты. Если дата неизвестна, оставь её пустой: в календаре этой серии пока не будет. Если не указать время, подставится обычное время выше.</p>
-      <div class="plan-rows" id="individualRows"></div>
-      <p class="hint" id="individualEmpty">Укажи общее число серий, чтобы появились строки с датами.</p>
+      <details id="pastePlan"><summary>Вставить расписание из сообщения</summary>
+      <div class="pastehead"><label for="planText">Дата и номера серий на каждой строке</label><label>Год начала<input id="planYear" type="number" inputmode="numeric"></label></div>
+      <textarea rows="4" id="planText" placeholder="24.12 — 1–2&#10;31.12 — 3–4&#10;07.01 — 5–6"></textarea>
+      <div class="hint">После декабря год сменится сам. Указанные даты заменят график. Изменения можно отменить.</div>
+      <button type="button" id="usePlan" class="btn small main">Разложить по датам</button><p role="alert" id="planError"></p></details>
+      <p class="hint" id="individualEmpty">Укажи число серий выше или вставь расписание из сообщения.</p>
+      <div id="picker" hidden>
+      <div class="planbar"><strong id="planProgress" aria-live="polite"></strong><button class="btn small ghost" id="undoPlan" type="button">Отменить</button></div>
+      <p class="hint" id="pickHint"></p>
+      <div class="planbar"><button type="button" aria-label="Предыдущий месяц" id="prevPlan">‹</button><b id="pickMonth"></b><button type="button" aria-label="Следующий месяц" id="nextPlan">›</button></div>
+      <div id="pickDays"></div>
+      <div class="planbar"><b>Расписание</b><button type="button" id="clearPlan">Начать заново</button></div>
+      <div id="pickList"></div>
+      <details id="exactPlan"><summary>Даты и время отдельных серий</summary><div class="plan-rows" id="individualRows"></div></details>
+      </div>
     </div>
     <fieldset id="schedulePane">
-      <p class="hint">Серии выходят в одни и те же дни недели. Отметь эти дни, и сайт поставит даты.</p>
+      <p class="hint">Выбери премьеру. Следующие серии появятся раз в неделю.</p>
       <label for="start">Дата премьеры</label><input type="date" id="start" required>
     <label>Дни недели, когда выходят серии</label>
     <div class="days" id="days"></div>
     <p class="hint">Если не выбрать дни, следующая серия будет в тот же день недели, что и премьера.</p>
-    <details id="scheduleAdvanced"><summary>Особые случаи: по несколько серий, смена графика</summary>
+    <details id="scheduleAdvanced"><summary>Несколько серий за раз или смена графика</summary>
     <div class="two">
       <div><label for="batch">Серий в премьеру</label><input type="number" id="batch" min="1" value="1" inputmode="numeric"></div>
-      <div><label for="perday">Серий за раз</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
+      <div><label for="perday">Затем за один день</label><input type="number" id="perday" min="1" value="1" inputmode="numeric"></div>
     </div>
     <details id="regularStartDetails">
       <summary>Обычные серии после премьеры</summary>
@@ -631,30 +683,18 @@
       </div>
     </details>
     </fieldset>
-    <details id="appearanceDetails"><summary>Русское название и обложка</summary>
-      <label for="ruTitle">Русское название</label>
-      <input type="text" id="ruTitle" placeholder="Необязательно, например: Аромат кармы">
-      <label class="chk"><input type="checkbox" id="ruMain"> Показывать русское название главным</label>
-    <div class="coverpick">
-      <div class="coverprev" id="coverPrev"></div>
-      <div><button class="btn small" type="button" id="coverBtn">Выбрать картинку</button> <button class="btn small ghost" type="button" id="coverDel" hidden>Убрать</button>
-        <p class="hint">Постер появится в календаре и в списках.</p></div>
-      <input type="file" id="coverFile" accept="image/*" hidden>
-    </div>
-    </details>
-    <details><summary>Дополнительно</summary>
+    <label for="mkvUrl">Ссылка на MKVDrama</label><input type="url" id="mkvUrl" placeholder="https://mkvdrama.net/…" inputmode="url" autocomplete="off">
+    <details><summary>Страна и другие сайты</summary>
       <label>Страна</label>
       <select id="country"></select>
       <label>Название на MyAsianTV, если отличается</label>
       <input type="text" id="site" placeholder="Например: Ao to Midori">
-      <p class="hint">По нему бот ищет серии. Если основное название русское, впишите английское.</p>
       <label>Название на KissKH, если отличается</label>
       <input type="text" id="kissName" placeholder="Например: Gun Shot">
-      <p class="hint">По нему бот ищет сериал на KissKH. Если пусто, берётся название выше.</p>
-      <label>Ссылка на MKVDrama</label>
-      <input type="url" id="mkvUrl" placeholder="https://mkvdrama.net/..." inputmode="url" autocomplete="off">
+
+
       <label>Ссылка на MyAsianTV</label>
-      <input type="url" id="matvUrl" placeholder="Обычно не нужна: бот находит сам" inputmode="url" autocomplete="off">
+      <input type="url" id="matvUrl" placeholder="https://…" inputmode="url" autocomplete="off">
     </details>
     <textarea id="skip" hidden></textarea><textarea id="ovr" hidden></textarea>
     </div>
@@ -1228,22 +1268,145 @@ function renderIndividualRows() {
       + '<div><label for="plan-time-' + n + '">Своё время</label><input id="plan-time-' + n + '" data-plan-time type="time" aria-label="Своё время — серия ' + n + '" value="' + esc(value.time) + '"></div></div></fieldset>';
   }).join('');
 }
+
+function parseReleaseList(raw,year){
+  const dates=new Map();
+  let prev=0;
+  for(const [i,row] of raw.split(/\r?\n/).entries()){
+    const line=row.replace(/[*_\\]/g,'').trim();
+    if(!line)continue;
+    const m=line.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\s*[-–—:−]\s*(\d{1,3})(?:\s*[-–—−]\s*(\d{1,3}))?(?:\s+сери[яий])?\.?$/i);
+    if(!m){
+      if(!dates.size&&!/\d\.\d/.test(line)&&/сери[ийя]/i.test(line))continue;
+      throw Error('Строка '+(i+1)+' — напиши, например, 24.12 — 1–2');
+    }
+    const [,d,mo,y,a,b=a]=m;
+    if(y)year=+y;else if(prev>=10&&+mo<=3)year++;
+    const date=year+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0');
+    if(!DramaLib.readEpisodeStamp(date)||year<1900||year>9999)throw Error('Проверь дату в строке '+(i+1));
+    if(+a<1||+b<+a||+b>200)throw Error('Проверь номера серий в строке '+(i+1));
+    for(let n=+a;n<=+b;n++){
+      if(dates.has(n))throw Error('Серия '+n+' указана дважды');
+      dates.set(n,date);
+    }
+    prev=+mo;
+  }
+  if(!dates.size)throw Error('Вставь хотя бы одну строку с датой');
+  return dates;
+}
+let pickBase='',pickTarget=0,planHistory=[];
+function resetPicker(){
+  pickBase='';pickTarget=0;planHistory=[];
+  $('planYear').value=todayStr().slice(0,4);
+  $('planError').textContent='';
+  $('f').querySelectorAll('details').forEach(d=>d.open=false);
+}
+function savePick(){
+  rememberIndividualDates();
+  planHistory.push({values:new Map(individualValues),total:$('total').value,base:pickBase});
+  if(planHistory.length>50)planHistory.shift();
+}
+function applyPick(){
+  $('individualRows').replaceChildren();renderIndividualRows();pickTarget=0;drawPicker();
+}
+function drawPicker(){
+  const total=$('individualRows').children.length;
+  $('picker').hidden=!total;
+  if(!total)return;
+  rememberIndividualDates();
+  let next=0,count=0;
+  const groups=new Map();
+  for(let n=1;n<=total;n++){
+    const date=individualValues.get(n)?.date;
+    if(!date){if(!next)next=n;continue;}
+    count++;
+    if(!groups.has(date))groups.set(date,[]);
+    groups.get(date).push(n);
+  }
+  const dates=[...groups.keys()].sort();
+  if(!pickBase)pickBase=(dates[0]||$('start').value||todayStr()).slice(0,7)+'-01';
+  if(pickTarget>total)pickTarget=0;
+  const target=pickTarget||next;
+  $('planProgress').textContent='Назначено '+count+' из '+total;
+  $('undoPlan').disabled=!planHistory.length;
+  $('clearPlan').disabled=!count;
+  $('pickHint').textContent=pickTarget?'Выбери новую дату для серии '+pickTarget:next?'Нажми день для серии '+next+'. Два нажатия на один день — две серии.':'Все даты выбраны. Чтобы перенести серию, нажми её номер ниже, затем новый день.';
+  const first=DramaLib.parseDate(pickBase);
+  $('pickMonth').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});
+  let html='Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat((first.getUTCDay()+6)%7);
+  for(let d=1;d<=31;d++){
+    const date=new Date(+first+(d-1)*86400000);
+    if(date.getUTCMonth()!==first.getUTCMonth())break;
+    const iso=fmtDate(date),nums=groups.get(iso)||[];
+    html+='<button type="button" data-pick="'+iso+'" aria-label="'+iso+(nums.length?', серий '+nums.length:'')+'" class="'+(nums.length?'filled':'')+'" '+(!target&&!nums.length?'disabled':'')+'>'+d+(nums.length?'<small>×'+nums.length+'</small>':'')+'</button>';
+  }
+  $('pickDays').innerHTML=html;
+  $('pickDays').dataset.target=target;
+  $('pickList').innerHTML=dates.map(date=>'<div><span>'+DramaLib.parseDate(date).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',weekday:'short',timeZone:'UTC'})+'</span><div>'+groups.get(date).map(n=>'<button type="button" data-move-ep="'+n+'" aria-pressed="'+(pickTarget===n)+'">Сер. '+n+'</button>').join('')+'</div></div>').join('');
+}
+$('pickList').onclick=e=>{
+  const n=+e.target.dataset.moveEp;if(!n)return;
+  pickTarget=pickTarget===n?0:n;
+  pickBase=individualValues.get(n).date.slice(0,7)+'-01';drawPicker();
+  if(pickTarget)$('pickHint').scrollIntoView({block:'start'});
+};
+$('pickDays').onclick=e=>{
+  const date=e.target.closest('[data-pick]')?.dataset.pick;if(!date)return;
+  const n=+$('pickDays').dataset.target;
+  if(!n){
+    const same=[...individualValues].filter(([k,v])=>k<=+$('total').value&&v.date===date);
+    if(same.length){pickTarget=same[same.length-1][0];drawPicker();}
+    return;
+  }
+  savePick();
+  individualValues.set(n,{date,time:individualValues.get(n)?.time||''});applyPick();
+  $('pickDays').querySelector('[data-pick="'+date+'"]')?.focus({preventScroll:true});
+};
+for(const [id,delta] of [['prevPlan',-1],['nextPlan',1]])$(id).onclick=()=>{
+  const d=DramaLib.parseDate(pickBase);d.setUTCMonth(d.getUTCMonth()+delta);pickBase=fmtDate(d);drawPicker();
+};
+$('clearPlan').onclick=()=>{savePick();individualValues.clear();applyPick()};
+$('undoPlan').onclick=()=>{
+  const snap=planHistory.pop();if(!snap)return;
+  individualValues=snap.values;$('total').value=snap.total;pickBase=snap.base;applyPick();
+};
+$('individualRows').addEventListener('change',()=>{pickTarget=0;drawPicker()});
+$('usePlan').onclick=()=>{
+  try{
+    const dates=parseReleaseList($('planText').value,+$('planYear').value);
+    const max=Math.max(...dates.keys()),total=+$('total').value;
+    if(total&&max>total)throw Error('В списке есть серия '+max+'. Проверь поле «Всего серий».');
+    savePick();
+    if(!total)$('total').value=max;
+    const old=individualValues;
+    individualValues=new Map([...dates].map(([n,date])=>[n,{date,time:old.get(n)?.time||''}]));
+    $('planError').textContent='';$('planText').value='';$('pastePlan').open=false;
+    pickBase=[...dates.values()].sort()[0].slice(0,7)+'-01';applyPick();
+    $('planProgress').scrollIntoView({block:'start'});
+  }catch(err){$('planError').textContent=err.message;}
+};
+
 function setScheduleMode({ seed = false } = {}) {
   const manual = individualMode();
+  $('planYear').disabled=!manual;
   if (manual && seed && !individualSeeded) {
-    if (editing) {
+    if ($('start').value && +$('total').value>0 && +$('total').value<=200) {
       generateEpisodes(readForm('schedule')).forEach(e => individualValues.set(e.n, { date: e.date, time: e.time?.padStart(5, '0') || '' }));
     } else if ($('start').value) individualValues.set(1, { date: $('start').value, time: '' });
     individualSeeded = true;
   }
   $('schedulePane').hidden = $('schedulePane').disabled = manual;
   $('individualPane').hidden = !manual;
-  if (manual) renderIndividualRows();
+  if (manual) {
+    renderIndividualRows();
+    if(!pickBase)$('planYear').value=($('start').value||todayStr()).slice(0,4);
+    drawPicker();
+  }
   $('individualRows').querySelectorAll('input').forEach(el => { el.disabled = !manual; });
   renderPreview();
 }
 $('planMode').addEventListener('change', () => setScheduleMode({ seed: true }));
-$('total').addEventListener('input', () => { if (individualMode()) renderIndividualRows(); });
+$('total').addEventListener('input', () => { if (individualMode()) {renderIndividualRows();drawPicker();} });
 const earliestDateFrom = (dates) => Object.values(dates || {}).map(value => DramaLib.readEpisodeStamp(value)?.date).filter(Boolean).sort()[0] || '';
 function readForm(mode = individualMode() ? 'individual' : 'schedule') {
   const ovr = {};
@@ -1334,7 +1497,7 @@ $('previewReset').onclick = () => updatePreviewEpisode(true);
 $('days').addEventListener('change', renderPreview);
 
 let pendingCover = null; // dataURL новой картинки, 'remove' или null
-function setCoverPrev(src) { $('coverPrev').style.backgroundImage = src ? `url('${src}')` : ''; $('coverPrev').classList.toggle('has', !!src); $('coverDel').hidden = !src; }
+function setCoverPrev(src) { $('artLabel').textContent=src?'Заменить':'+ Обложка'; $('coverPrev').style.backgroundImage = src ? `url('${src}')` : ''; $('coverPrev').classList.toggle('has', !!src); $('coverDel').hidden = !src; }
 function shrinkImage(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), im = new Image();
@@ -1360,14 +1523,14 @@ function resetForm() {
   $('individualRows').replaceChildren();
   $('pvwrap').open = false;
   $('scheduleAdvanced').open = false;
-  $('appearanceDetails').open = false;
+  resetPicker();
   $('scheduleChanges').replaceChildren();
   $('scheduleDetails').open = false;
   $('regularStartDetails').open = false;
   previewEpisode = null;
   $('formTitle').textContent = 'Новый сериал'; $('saveBtn').textContent = 'Добавить сериал'; setScheduleMode();
 }
-$('addBtn').onclick = () => { resetForm(); $('dlg').showModal(); };
+$('addBtn').onclick = () => { resetForm(); $('dlg').showModal(); $('f').querySelector('.dlgbody').scrollTop=0; };
 $('cancel').onclick = () => $('dlg').close();
 $('dlgx').onclick = () => $('dlg').close();
 $('dlg').addEventListener('click', (ev) => { if (ev.target === $('dlg')) $('dlg').close(); });
@@ -1470,10 +1633,13 @@ function startEdit(id) {
     generateEpisodes(s).forEach(e => individualValues.set(e.n, { date: e.date, time: e.time?.padStart(5, '0') || '' }));
     individualSeeded = true;
   }
-  setScheduleMode(); $('dlg').showModal();
+  setScheduleMode(); $('dlg').showModal(); $('f').querySelector('.dlgbody').scrollTop=0;
 }
 $('f').addEventListener('submit', (ev) => {
   ev.preventDefault();
+  if(individualMode() && $('planText').value.trim()){
+    $('pastePlan').open=true;$('planError').textContent='Нажми «Разложить по датам» или очисти текст.';$('planText').focus();return;
+  }
   const values = readForm(), i = shows.findIndex(x => x.id === values.id), old = shows[i];
   const s = { ...old, ...values };
   for (const key of ['episodeDates', 'firstRegularDate', 'scheduleChanges']) {

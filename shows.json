@@ -196,10 +196,8 @@
       "kissName": "It's Strictly Business",
       "startDate": "2026-11-04",
       "time": "18:30",
-      "totalEpisodes": 10,
-      "weekdays": [
-        3
-      ],
+      "totalEpisodes": 8,
+      "weekdays": [],
       "premiereBatch": 1,
       "perDay": 1,
       "skipDates": [],

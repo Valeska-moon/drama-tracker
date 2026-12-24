@@ -2463,10 +2463,12 @@ UID:smxovo4zi-ep1@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20261224T150000Z
 DTEND:20261224T160000Z
-SUMMARY:Decade of Devotion — серия 1/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  1/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 1
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 1
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2475,10 +2477,12 @@ UID:smxovo4zi-ep2@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20261224T150000Z
 DTEND:20261224T160000Z
-SUMMARY:Decade of Devotion — серия 2/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  2/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 2
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 2
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2487,10 +2491,12 @@ UID:smxovo4zi-ep3@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20261231T150000Z
 DTEND:20261231T160000Z
-SUMMARY:Decade of Devotion — серия 3/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  3/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 3
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 3
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2499,10 +2505,12 @@ UID:smxovo4zi-ep4@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270107T150000Z
 DTEND:20270107T160000Z
-SUMMARY:Decade of Devotion — серия 4/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  4/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 4
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 4
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2511,10 +2519,12 @@ UID:smxovo4zi-ep5@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270114T150000Z
 DTEND:20270114T160000Z
-SUMMARY:Decade of Devotion — серия 5/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  5/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 5
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 5
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2523,10 +2533,12 @@ UID:smxovo4zi-ep6@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270121T150000Z
 DTEND:20270121T160000Z
-SUMMARY:Decade of Devotion — серия 6/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  6/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 6
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 6
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2535,10 +2547,12 @@ UID:smxovo4zi-ep7@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270128T150000Z
 DTEND:20270128T160000Z
-SUMMARY:Decade of Devotion — серия 7/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  7/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 7
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 7
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2547,10 +2561,12 @@ UID:smxovo4zi-ep8@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270204T150000Z
 DTEND:20270204T160000Z
-SUMMARY:Decade of Devotion — серия 8/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  8/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 8
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 8
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2559,10 +2575,12 @@ UID:smxovo4zi-ep9@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270211T150000Z
 DTEND:20270211T160000Z
-SUMMARY:Decade of Devotion — серия 9/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  9/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 9
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 9
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2571,10 +2589,12 @@ UID:smxovo4zi-ep10@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270218T150000Z
 DTEND:20270218T160000Z
-SUMMARY:Decade of Devotion — серия 10/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  10/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 10
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 10
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2583,10 +2603,12 @@ UID:smxovo4zi-ep11@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270225T150000Z
 DTEND:20270225T160000Z
-SUMMARY:Decade of Devotion — серия 11/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  11/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 11
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 11
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2595,10 +2617,12 @@ UID:smxovo4zi-ep12@drama-tracker
 DTSTAMP:20261224T090000Z
 DTSTART:20270304T150000Z
 DTEND:20270304T160000Z
-SUMMARY:Decade of Devotion — серия 12/12
+SUMMARY:Десять лет моей любви к тебе — серия
+  12/12
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Decade of Devotion\, серия 12
+DESCRIPTION:Через час: Десять лет моей любви к 
+ тебе\, серия 12
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT

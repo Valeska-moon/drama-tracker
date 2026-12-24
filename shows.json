@@ -624,9 +624,16 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [],
+      "translated": [
+        1,
+        2
+      ],
       "cover": "covers/smxovo4zi.jpg",
-      "coverV": 1797349809726
+      "coverV": 1797349809726,
+      "tlog": {
+        "1": "2026-12-24",
+        "2": "2026-12-24"
+      }
     },
     {
       "id": "smxswrjxk",

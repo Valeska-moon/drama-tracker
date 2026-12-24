@@ -423,12 +423,14 @@
       "skipDates": [],
       "overrides": {},
       "translated": [
-        1
+        1,
+        2
       ],
       "cover": "covers/smwz52wsi.jpg",
       "coverV": 1795793494915,
       "tlog": {
-        "1": "2026-12-18"
+        "1": "2026-12-18",
+        "2": "2026-12-24"
       },
       "kissName": ""
     },

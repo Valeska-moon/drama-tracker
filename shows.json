@@ -646,7 +646,10 @@
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
-      "translated": [],
+      "translated": [
+        1,
+        2
+      ],
       "cover": "covers/smxswrjxk.jpg",
       "coverV": 1797593513384,
       "episodeDates": {
@@ -662,6 +665,10 @@
         "10": "2027-01-21",
         "11": "2027-01-28",
         "12": "2027-02-04"
+      },
+      "tlog": {
+        "1": "2026-12-24",
+        "2": "2026-12-24"
       }
     }
   ]

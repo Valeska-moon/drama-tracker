@@ -195,6 +195,11 @@
 .termset article:focus-within{border-color:#ff8ac47a}
 .termset .nh h3{font-size:19px;overflow-wrap:anywhere}
 .termset .nh h3:before{content:attr(data-index);font:600 14px var(--mono);color:var(--tone);padding-right:12px}
+@media(min-width:601px){.termset [data-id="seed3"] .gfields{grid-template-columns:minmax(0,1fr) 90px 110px}}
+.hlsHelp{font-size:13px;line-height:1.55;color:#d9cfd9;margin:14px 0;overflow-wrap:anywhere}
+.hlsHelp b{color:#93d9ed}
+.hlsHelp [data-hls-filter]{padding:2px 6px;min-height:0;font:inherit;color:#93d9ed;cursor:pointer;background:transparent;border:1px solid #93d9ed55;border-radius:6px;white-space:normal}
+.hlsHelp svg{width:14px;height:14px;vertical-align:middle}
 .termset .hint{font-size:13px;color:#c5b7c1;margin:4px 0 16px}
 .termset .gfields{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;margin:17px 0}
 .termset .gf:nth-child(n+3):not(.sm){grid-column:1/-1}
@@ -287,12 +292,8 @@ const TAG_GROUPS = [
   { title: 'Для комментариев', pairs: [['{\\an1\\i1\\pos(70,70)\\fs40\\c&HFFEED9&}', 'для моих комментариев']] },
 ];
 const SEED = [
-  { id: 'seed1', section: 'Терминал', kind: 'code', title: 'Скачать видео', desc: '', blocks: [
-    { code: 'mime-type:application/x-mpegurl', desc: '' }, { code: 'pbpaste > "$HOME/Downloads/video-request.sh"', desc: '' }, { code: 'head -c 4 "$HOME/Downloads/video-request.sh"; echo', desc: '' }] },
   { id: 'seed2', section: 'Терминал', kind: 'code', title: 'Скачать субтитры', desc: '', blocks: [
     { code: 'pbpaste > "$HOME/Downloads/Sub_EN.vtt"; head -n 3 "$HOME/Downloads/My_Secret_Boyfriends_EP02_EN_test.vtt"; ls -l "$HOME/Downloads" | grep -i vtt', desc: '' }] },
-  { id: 'seed3', section: 'Терминал', kind: 'text', title: 'Объединить видео', desc: '',
-    body: 'Здесь была вложенная заметка «скачать и объеденить видео.txt». Вложения в PDF не переносятся: пришли файл Claude, и его можно будет добавить сюда.' },
   { id: 'seed4', section: 'Теги Sub Edit', kind: 'pairs', title: 'Теги для Sub Edit', desc: '', groups: TAG_GROUPS },
 ];
 
@@ -302,8 +303,8 @@ let base = {}, ordMode = false, notes = [], sec = ls.get('notesSec') || '', q = 
 function norm(n) {
   let ch = false;
   if (n.kind === 'code' && !Array.isArray(n.blocks)) {
-    n.blocks = n.id === 'seed1' ? JSON.parse(JSON.stringify(SEED[0].blocks)) : (n.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(code => ({ code, desc: '' }));
-    if (n.id === 'seed1') n.desc = ''; delete n.body; ch = true;
+    n.blocks = (n.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(code => ({ code, desc: '' }));
+    delete n.body; ch = true;
   }
   if (n.kind === 'pairs' && !Array.isArray(n.groups)) {
     n.groups = n.id === 'seed4' && (n.pairs || []).length === 8 ? JSON.parse(JSON.stringify(TAG_GROUPS)) : [{ title: '', pairs: n.pairs || [] }];
@@ -316,11 +317,12 @@ function norm(n) {
 // ---------- загрузка и сохранение ----------
 async function load() {
   try { const r = await fetch('notes.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { notes = (await r.json()).notes || []; loaded = true; } } catch {}
-  if (!loaded) { notes = JSON.parse(JSON.stringify(SEED)); dirty = true; }
+  if (!loaded) { notes = JSON.parse(JSON.stringify(SEED)); toast('Не удалось загрузить заметки. Обнови страницу.', 'bad', 5000); }
+  if(notes.some(n=>n.id==='seed3' && n.kind==='gen')) notes=notes.filter(n=>n.id!=='seed1');
   notes.forEach(n => { base[n.id] = JSON.stringify(n); });
   if (notes.map(norm).some(Boolean)) dirty = true; // старый формат заметок переводим в новый
   $('nosave').hidden = !!(ls.get('ghRepo') && ls.get('ghToken'));
-  const want = new URLSearchParams(location.search).get('note'), wn = want && notes.find(x => x.id === want);
+  const requested = new URLSearchParams(location.search).get('note'), want = requested==='seed1'?'seed3':requested, wn = want && notes.find(x => x.id === want);
   if (wn) { sec = wn.section; ls.set('notesSec', sec); }
   render();
   if (wn) { const el = document.querySelector(`[data-id="${wn.id}"], [data-tile="${wn.id}"]`); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); } }
@@ -340,7 +342,7 @@ async function save() {
     if (curJ && curJ.content) { try {
       const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(curJ.content.replace(/\n/g, '')), c => c.charCodeAt(0)))).notes || [], rm = {}; remote.forEach(n => { rm[n.id] = n; });
       const merged = notes.map(n => (base[n.id] !== undefined && JSON.stringify(n) === base[n.id] && rm[n.id]) ? rm[n.id] : n);
-      remote.forEach(n => { if (base[n.id] === undefined && !merged.some(m => m.id === n.id)) merged.push(n); });
+      remote.forEach(n => { if (n.id !== 'seed1' && base[n.id] === undefined && !merged.some(m => m.id === n.id)) merged.push(n); });
       notes = merged; } catch {} }
     notes.forEach(n => {
       if (n.kind !== 'text' || !isCap(n)) return;
@@ -411,13 +413,14 @@ function genValues(n) {
   });
   return v;
 }
-function genOut(n) { const v = genValues(n); let miss = []; const text = String(n.body).replace(/\{\{\s*([^}=\s]+)\s*(?:=([^}]*))?\}\}/g, (m, k) => { if (v[k]) return v[k]; miss.push(GLBL[k] || k); return '{{' + k + '}}'; }); return { text, miss: [...new Set(miss)] }; }
+function genOut(n) { const v = genValues(n); let miss = []; const text = String(n.body).replace(/\{\{\s*([^}=\s]+)\s*(?:=([^}]*))?\}\}/g, (m, k) => { if (v[k]) return n.id==='seed3' ? JSON.stringify(String(v[k])).slice(1,-1) : v[k]; miss.push(GLBL[k] || k); return '{{' + k + '}}'; }); return { text, miss: [...new Set(miss)] }; }
 function genHtml(n, editBtn) {
   const st = genSt(n), ks = genVars(n.body), auto = ks.some(x => ['name', 'title', 'series'].includes(x.k)), o = genOut(n);
   const fields = (auto ? `<div class="gf"><label>Сериал</label><select data-gsel="${n.id}">${activeShows.map(s => `<option value="${esc(s.id)}" ${s.id === st.series ? 'selected' : ''}>${esc(showName(s))}</option>`).join('')}</select></div><div class="gf sm"><label>Серия</label><input type="number" min="1" inputmode="numeric" data-gep="${n.id}" value="${st.ep}"></div>` : '')
-    + ks.filter(x => !['name', 'title', 'series'].includes(x.k)).map(x => x.d.includes('|') ? `<div class="gf sm"><label>${esc(GLBL[x.k] || x.k)}</label><select data-gopt="${n.id}|${esc(x.k)}">${x.d.split('|').map(o => `<option ${o.trim() === (st.v[x.k] ?? x.d.split('|')[0]).trim() ? 'selected' : ''}>${esc(o.trim())}</option>`).join('')}</select></div>` : `<div class="gf"><label>${esc(GLBL[x.k] || x.k)}</label><input type="text" data-gin="${n.id}|${esc(x.k)}" value="${esc(st.v[x.k] ?? x.d)}" placeholder="${esc(GLBL[x.k] || x.k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');
+    + ks.filter(x => !['name', 'title', 'series'].includes(x.k)).map(x => x.d.includes('|') ? `<div class="gf sm"><label>${esc(n.id==="seed3" && x.k==="height"?"Качество":GLBL[x.k] || x.k)}</label><select data-gopt="${n.id}|${esc(x.k)}">${x.d.split('|').map(o => `<option ${o.trim() === (st.v[x.k] ?? x.d.split('|')[0]).trim() ? 'selected' : ''}>${esc(o.trim())}</option>`).join('')}</select></div>` : `<div class="gf"><label>${esc(GLBL[x.k] || x.k)}</label><input type="text" data-gin="${n.id}|${esc(x.k)}" value="${esc(st.v[x.k] ?? x.d)}" placeholder="${esc(GLBL[x.k] || x.k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');
   return `<article class="note wide gen" data-id="${n.id}"><div class="nh"><h3>${hl(n.title)}</h3><div class="nact">${ordMode && !words().length ? `<button type="button" class="ib sm" data-mv="${n.id}|-1">←</button><button type="button" class="ib sm" data-mv="${n.id}|1">→</button>` : ''}${editBtn}</div></div>
     <div class="gfields">${fields}</div>
+    ${n.id==='seed3' ? '<div class="hlsHelp"><b>Когда Терминал попросит запрос</b><br>В Chrome открой Network и запусти видео. Найди главный плейлист по фильтру <button type="button" class="viewcode" data-hls-filter title="Скопировать фильтр">mime-type:application/x-mpegurl '+ICON_COPY+'</button> или по m3u8. Нажми правой кнопкой → Copy → Copy as cURL (bash). Вернись в Терминал и нажми Enter. Вставлять cURL не нужно.</div>' : ''}
     <div class="cwrap"><pre class="code clamp" data-gout="${n.id}">${esc(o.text)}</pre></div>
     <button type="button" class="btn main gcopy" data-gcopy="${n.id}">Скопировать готовую команду</button></article>`;
 }
@@ -451,8 +454,7 @@ function noteHtml(n0) {
 }
 const terminalInfo = {
   gen2:['Субтитры','Сначала вставь команду в Терминал. Затем скопируй текст субтитров и нажми Enter в Терминале.','#e3b2ff'],
-  seed1:['MyAsianTV · 1','Сначала найди запрос в браузере. Затем выполни две команды в Терминале по порядку.','#93d9ed'],
-  seed3:['MyAsianTV · 2','Использует сохранённый запрос. Выбери сериал, серию и качество видео.','#93d9ed'],
+  seed3:['MyAsianTV','Выбери серию и качество. Скопируй команду и запусти её в Терминале.','#93d9ed'],
   gen5:['KissKH','Вставь ссылку на плейлист m3u8 и выбери качество видео.','#9ae7c5'],
   gen1:['YouTube','Вставь ссылку на видео и проверь номер серии.','#ffb49e'],
   gen4:['Сборка','Проверь сериал и номер серии перед сборкой видео с субтитрами.','#ff8ac4']
@@ -474,12 +476,7 @@ function terminalHtml(list){
       a.querySelector('.nh,.th')?.after(p);
     }
     jump.onclick=()=>{a.focus({preventScroll:true});a.scrollIntoView({block:'start'});};
-    if(n.id==='seed1')a.querySelectorAll('.cdesc').forEach((el,k)=>{
-      const labels=['1 · В поиске сетевых запросов браузера','2 · В Терминале — сохранить запрос из буфера','3 · В Терминале — проверить начало файла'];
-      const b=n.blocks[k];
-      const j=['mime-type:','pbpaste >','head -c'].findIndex(prefix=>b.code.startsWith(prefix));
-      if(j>=0 && el.firstChild?.nodeType===3)el.firstChild.textContent=labels[j];
-    });
+
     if(n.kind!=='gen')return;
     a.querySelectorAll('.gf').forEach((f,j)=>{
       const input=f.querySelector('input,select'); input.id='cmd-'+i+'-'+j; f.querySelector('label').htmlFor=input.id;
@@ -538,7 +535,12 @@ $('chips').addEventListener('click', (e) => {
   const mv = e.target.closest('[data-smv]'); if (mv) { const secs = sections(), i = secs.indexOf(sec), j = i + +mv.dataset.smv; if (i < 0 || j < 0 || j >= secs.length) return; [secs[i], secs[j]] = [secs[j], secs[i]]; const all = secs.flatMap(x => notes.filter(n => n.section === x)).concat(notes.filter(n => !secs.includes(n.section))); notes.splice(0, notes.length, ...all); dirty = true; scheduleSave(); render(); return; }
   if (e.target.closest('#secAdd') && sec === capSec()) { openGen(); return; } if (e.target.closest('#secOrd')) { ordMode = !ordMode; render(); return; } if (e.target.closest('#secAdd')) { const cnt = {}; notes.filter(n => n.section === sec).forEach(n => cnt[n.kind] = (cnt[n.kind] || 0) + 1); const kind = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || 'text'; openEdit(null, { section: sec, kind }); return; } if (e.target.closest('#secEdit')) { $('sName').value = sec; $('sdlg').showModal(); $('sName').select(); return; } const b = e.target.closest('[data-sec]'); if (b) { sec = b.dataset.sec; ls.set('notesSec', sec); if (q) { q = ''; $('q').value = ''; } render(); } });
 $('grid').addEventListener('click', (e) => {
+  if(e.target.closest('[data-hls-filter]')){copy('mime-type:application/x-mpegurl');return;}
   const gc = e.target.closest('[data-gcopy]');
+  if(gc?.dataset.gcopy==='seed3'){
+    const ep=gc.closest('article').querySelector('[data-gep]');
+    if(!ep || !Number.isSafeInteger(+ep.value) || +ep.value<1){toast('Укажи целый номер серии','bad',2500);ep?.focus();return;}
+  }
   if (gc) { const n = notes.find(x => x.id === gc.dataset.gcopy), o = genOut(n); if (o.miss.length) { toast('Заполни: ' + o.miss.join(', '), 'bad', 2500); return; } copy(o.text); return; }
   const mvN = e.target.closest('[data-mv]'), mvB = e.target.closest('[data-bmv]'), mvG = e.target.closest('[data-gmv]');
   const swap = (a, i, d) => { const j = i + d; if (j < 0 || j >= a.length) return false; [a[i], a[j]] = [a[j], a[i]]; return true; };

@@ -264,17 +264,19 @@
     "smwqoeznv": "https://ww19.myasiantv.es/tv/teach-me-touch-me/",
     "smwqoisuc": "https://ww19.myasiantv.es/tv/love-game-with-my-enemy/",
     "smwqopgtl": "https://ww19.myasiantv.es/tv/the-last-lock-of-love-2026/",
-    "smwqorxej": "https://ww19.myasiantv.es/tv/my-secret-boyfriends-2026/",
+    "smwqorxej": "https://ww20.myasiantv.es/tv/my-secret-boyfriends-2026/",
     "smwqp3byh": "https://ww19.myasiantv.es/tv/its-just-business/",
     "smwqp9ciq": "https://ww19.myasiantv.es/tv/the-scent-of-karma/",
-    "smwqp6vy0": "https://ww19.myasiantv.es/tv/the-grim-lover/",
-    "smwqonc4m": "https://ww19.myasiantv.es/tv/gun-shot-2026/",
-    "smwwf2ibc": "https://ww19.myasiantv.es/tv/double-shuffle-2026/",
-    "smwxclp5r": "https://ww19.myasiantv.es/tv/fool-in-love/",
-    "smwz52wsi": "https://ww19.myasiantv.es/tv/lust/",
-    "smxfv8k18": "https://ww19.myasiantv.es/tv/hook-your-heart-2026/",
-    "smxd66vbr": "https://ww19.myasiantv.es/tv/hate-me-love-me/",
-    "smxm910xh": "https://ww19.myasiantv.es/tv/reversed-lovers/"
+    "smwqp6vy0": "https://ww20.myasiantv.es/tv/the-grim-lover/",
+    "smwqonc4m": "https://ww20.myasiantv.es/tv/gun-shot-2026/",
+    "smwwf2ibc": "https://ww20.myasiantv.es/tv/double-shuffle-2026/",
+    "smwxclp5r": "https://ww20.myasiantv.es/tv/fool-in-love/",
+    "smwz52wsi": "https://ww20.myasiantv.es/tv/lust/",
+    "smxfv8k18": "https://ww20.myasiantv.es/tv/hook-your-heart-2026/",
+    "smxd66vbr": "https://ww20.myasiantv.es/tv/hate-me-love-me/",
+    "smxm910xh": "https://ww19.myasiantv.es/tv/reversed-lovers/",
+    "smxovo4zi": "https://ww20.myasiantv.es/tv/decade-of-devotion-2026/",
+    "smxswrjxk": "https://ww20.myasiantv.es/tv/ones-way-home-2026/"
   },
   "down": false,
   "kiss": {
@@ -518,5 +520,122 @@
       "seen": [],
       "error": "HTTP 403"
     }
-  }
+  },
+  "myAsianSub": {
+    "smwqoisuc": {
+      "seen": []
+    },
+    "smwqonc4m": {
+      "seen": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://ww20.myasiantv.es/tv/gun-shot-2026/"
+    },
+    "smwqorxej": {
+      "seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "url": "https://ww20.myasiantv.es/tv/my-secret-boyfriends-2026/"
+    },
+    "smwqp6vy0": {
+      "seen": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "https://ww20.myasiantv.es/tv/the-grim-lover/"
+    },
+    "smwwf2ibc": {
+      "seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://ww20.myasiantv.es/tv/double-shuffle-2026/"
+    },
+    "smwxclp5r": {
+      "seen": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "url": "https://ww20.myasiantv.es/tv/fool-in-love/"
+    },
+    "smwz52wsi": {
+      "seen": [
+        1,
+        2
+      ],
+      "url": "https://ww20.myasiantv.es/tv/lust/"
+    },
+    "smxd66vbr": {
+      "seen": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://ww20.myasiantv.es/tv/hate-me-love-me/"
+    },
+    "smxdhe0ws": {
+      "seen": []
+    },
+    "smxfv8k18": {
+      "seen": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://ww20.myasiantv.es/tv/hook-your-heart-2026/"
+    },
+    "smxojx17u": {
+      "seen": []
+    },
+    "smxovo4zi": {
+      "seen": [
+        1,
+        2
+      ],
+      "url": "https://ww20.myasiantv.es/tv/decade-of-devotion-2026/"
+    },
+    "smxswrjxk": {
+      "seen": [
+        1,
+        2
+      ],
+      "url": "https://ww20.myasiantv.es/tv/ones-way-home-2026/"
+    }
+  },
+  "myAsianReady": true
 }

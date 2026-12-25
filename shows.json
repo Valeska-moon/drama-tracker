@@ -815,8 +815,12 @@
         "10": "2027-02-20"
       },
       "cover": "covers/i-will-always-save-you.jpg",
-      "translated": [],
-      "tlog": {},
+      "translated": [
+        1
+      ],
+      "tlog": {
+        "1": "2026-12-25"
+      },
       "officialUrl": "https://www.oned.net/video/6406830643112",
       "releaseNote": "Здесь расписание oneD: 17:30 по Минску. Эфир GMM25 — по субботам в 16:30. Для 8-й серии oneD указывает вторник, 2 февраля.",
       "mkvUrl": "https://mkvdrama.net/i-will-always-save-you-ve5vasp9",
@@ -841,8 +845,12 @@
       "skipDates": [],
       "overrides": {},
       "cover": "covers/kiss-me-remember.png",
-      "translated": [],
-      "tlog": {},
+      "translated": [
+        1
+      ],
+      "tlog": {
+        "1": "2026-12-25"
+      },
       "officialUrl": "https://www.gmm-tv.com/news/4562/",
       "releaseNote": "По воскресеньям: GMM25 в 16:30, iQIYI в 17:30 по Минску. В календаре указано время онлайн-релиза iQIYI.",
       "ruAliases": [

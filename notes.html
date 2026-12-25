@@ -278,7 +278,7 @@
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="lib.js?v=series-dates-vk"></script>
+<script src="lib.js?v=confirmed-premieres-20261225"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -673,7 +673,7 @@ $('gShow').onchange = () => {
   if (!s) { gLoadCustom(); prev(); return; }
   const nextEpisode = Math.max(0, ...(s.translated || [0])) + 1;
   $('gEp').value = Math.min(nextEpisode, Number(s.totalEpisodes) || nextEpisode);
-  $('gRu').value = s.ruTitle || ''; $('gOrig').value = s.title; $('gYear').value = (s.startDate || '').slice(0, 4) || 2026;
+  $('gRu').value = s.ruTitle || ''; $('gOrig').value = s.title; $('gYear').value = (s.startDate || '').slice(0, 4);
   const c = s.country && s.country !== 'none' ? s.country : autoC[s.id]; if (c && ADJ[c]) $('gType').value = c; gLoadCustom(); prev();
 };
 let gCustom = null, gSaved = null, gEdited = false;
@@ -687,7 +687,13 @@ const caption = () => {
   if (gCustom) return formatCaption(gCustom, captionTotal(), n).replace(/\{\{n\}\}/g, n);
   if (gSaved) return formatCaption(gSaved, captionTotal(), n);
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(), orig = $('gOrig').value.trim() || ru, d = $('gDesc').value.trim();
-  return `${ru} ${n}${captionTotal() ? '/' + captionTotal() : ''} серия | Русские субтитры Lumera\n\n${orig} (${$('gYear').value || ''}) — ${typeText($('gType').value)} с русскими субтитрами от LUMERA.${d ? '\n\n' + d : ''}`;
+  const seen=new Set([gKey(ru),gKey(orig)]);
+  const alt=[...(selectedCaptionShow()?.ruAliases || []), ...(selectedCaptionShow()?.alternateTitles || [])].filter(t=>{
+    const key=gKey(t); if(!key||seen.has(key))return false;
+    seen.add(key);return true;
+  });
+  const aliases=alt.length ? '\n\nДругие названия: '+alt.join(' / ') : '';
+  return `${ru} ${n}${captionTotal() ? '/' + captionTotal() : ''} серия | Русские субтитры Lumera\n\n${orig}${$('gYear').value ? ' (' + $('gYear').value + ')' : ''} — ${typeText($('gType').value)} с русскими субтитрами от LUMERA.${d ? '\n\n' + d : ''}${aliases}`;
 };
 const prev = () => { if (!gEdited) $('gPrev').value = caption(); $('gCust').hidden = !gCustom && !gEdited; };
 const gLoadCustom = () => {
@@ -717,7 +723,8 @@ $('gSave').onclick = () => {
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(); if (!ru) { toast('Впишите название', 'bad', 2000); return; }
   const show = selectedCaptionShow(), ex = existingCaption(show, ru);
   const total = Number(captionTotal());
-  if (!Number.isSafeInteger(total) || total < 1) {
+  const unknown=show?.totalEpisodes===null && !captionTotal();
+  if (!unknown && (!Number.isSafeInteger(total) || total < 1)) {
     $('gMore').open = true;
     $('gTotalBox').hidden = false;
     $('gTotal').focus();
@@ -725,9 +732,9 @@ $('gSave').onclick = () => {
     return;
   }
   const episode = Number($('gEp').value);
-  if (!Number.isSafeInteger(episode) || episode < 1 || episode > total) {
+  if (!Number.isSafeInteger(episode) || episode < 1 || (!unknown && episode > total)) {
     $('gEp').focus();
-    toast('Укажи номер серии от 1 до ' + total, 'bad', 2000);
+    toast(unknown ? 'Укажи положительный номер серии' : 'Укажи номер серии от 1 до ' + total, 'bad', 2000);
     return;
   }
   const text = formatCaption($('gPrev').value.trim() || caption(), total, episode);

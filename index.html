@@ -649,7 +649,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=weekly-stats-20261225"></script>
+<script src="lib.js?v=confirmed-premieres-20261225"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -782,7 +782,7 @@ function heroTitle(value) {
   return match ? `${esc(match[1])} <span class="title-tail">${esc(match[2])}</span>` : esc(title);
 }
 function renderHero() {
-  const now = Date.now(), next = allEpisodes().find(x => x.ms >= now - 3 * 3600e3);
+  const now = Date.now(), next = allEpisodes().find(x => (x.e.time || x.s.time !== '') && x.ms >= now - 3 * 3600e3);
   const cv = next ? coverSrc(next.s) : '';
   const center = cv
     ? `<circle cx="62" cy="62" r="40" fill="#ff8ac4"/><image href="${esc(cv)}" x="22" y="22" width="80" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#cvclip)"/><circle cx="62" cy="62" r="40" fill="none" stroke="#ff8ac4" stroke-width="2"/>`
@@ -807,7 +807,7 @@ function renderHero() {
   }
   $('hero').className = 'hero';
   $('hero').innerHTML = `${orb}<div class="htext"><h2 class="name"><span class="hero-title">${heroTitle(mainName(next.s))}</span><span class="hero-countdown">${val}</span></h2>
-    <div class="meta2"><div class="mc"><i>Серия</i><b>${next.e.n} из ${next.s.totalEpisodes}</b></div><div class="mc"><i>Когда</i><b>${heroWhen(next.e.date)}</b></div><div class="mc"><i>Время</i><b>${next.e.time || next.s.time}</b></div><button type="button" class="heroarrow" data-goto="${next.e.date}" aria-label="Перейти к списку серий" title="К списку серий"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+    <div class="meta2"><div class="mc"><i>Серия</i><b>${next.e.n}${next.s.totalEpisodes ? ` из ${next.s.totalEpisodes}` : ''}</b></div><div class="mc"><i>Когда</i><b>${heroWhen(next.e.date)}</b></div><div class="mc"><i>Время</i><b>${next.e.time || next.s.time}</b></div><button type="button" class="heroarrow" data-goto="${next.e.date}" aria-label="Перейти к списку серий" title="К списку серий"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
     ${epButtons(next.s, next.e.n)}</div>`;
 }
 const episodeDateAction = (s, n) => DramaLib.hasEpisodeDates(s)
@@ -835,7 +835,7 @@ const rowHtml = (x, withBtns = true) => {
   const eps = x.group || [x], n = eps.map(g => g.e.n), lab = episodeRange(n);
   const upc = eps.find(g => upcomingNow(g)) || x;
   return `<div class="row">${thumb(x.s, lab)}
-  <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span><span class="t"><span>${x.e.time || x.s.time}</span><i class="tsep"></i><b class="te">${n.length > 1 ? `серии ${lab}` : `серия ${lab}`}</b></span>${withBtns ? epButtons(x.s, upc.e.n) : ''}</div>`;
+  <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span><span class="t"><span>${x.e.time || x.s.time || 'Время уточняется'}</span><i class="tsep"></i><b class="te">${n.length > 1 ? `серии ${lab}` : `серия ${lab}`}</b></span>${withBtns ? epButtons(x.s, upc.e.n) : ''}</div>`;
 };
 const groupDay = (list) => { const out = []; list.forEach(x => { const g = out.find(o => o.s.id === x.s.id); if (g) g.group.push(x); else out.push({ ...x, group: [x] }); }); return out; };
 function agArrows() {
@@ -858,7 +858,7 @@ function renderUpcoming() {
     return diff === 0 ? 'Сегодня' : diff === 1 ? 'Завтра' : `${DAYN[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTH[d.getUTCMonth()].slice(0, 3)}`; };
   const cards = groups.slice(0, 12).map(g => { const cv = coverSrc(g.s), f = g.eps[0], dn = g.eps.every(x => trOf(g.s).has(+x.e.n)), n = g.eps.map(x => x.e.n), lab = episodeRange(n);
     return `<article class="acard${dn ? ' dn' : ''}"><div class="apic" style="${cv ? bgi(cv) : 'background:' + showColor(g.s)}">${cv ? '' : `<u>${esc([...mainName(g.s).trim()][0] || '')}</u>`}<span>${shortDay(g.date)}</span>${flagSvg(countryOf(g.s), 26, 'af')}<b>${lab}</b></div>
-      <div class="abody"><div class="atitle">${esc(mainName(g.s))}${subName(g.s) ? `<small class="sn">${esc(subName(g.s))}</small>` : ''}</div><div class="atime"><span>${f.e.time || g.s.time}${n.length > 1 ? ` · серии ${lab}` : ` · серия ${lab}`}</span>${capLink(g.s, false)}</div><div class="alinks">${linkBtns(g.s)}</div></div><span class="ra"><button type="button" class="btn small ${dn ? 'ghost' : 'main'}" data-trg="${g.s.id}|${n.join(',')}" title="${dn ? 'Снять отметку' : 'Отметить как переведённое'}">${dn ? '✓ Переведено' : 'Готово'}</button>${dn ? '' : episodeDateAction(g.s, f.e.n)}</span></article>`; }).join('');
+      <div class="abody"><div class="atitle">${esc(mainName(g.s))}${subName(g.s) ? `<small class="sn">${esc(subName(g.s))}</small>` : ''}</div><div class="atime"><span>${f.e.time || g.s.time || 'Время уточняется'}${n.length > 1 ? ` · серии ${lab}` : ` · серия ${lab}`}</span>${capLink(g.s, false)}</div><div class="alinks">${linkBtns(g.s)}</div></div><span class="ra"><button type="button" class="btn small ${dn ? 'ghost' : 'main'}" data-trg="${g.s.id}|${n.join(',')}" title="${dn ? 'Снять отметку' : 'Отметить как переведённое'}">${dn ? '✓ Переведено' : 'Готово'}</button>${dn ? '' : episodeDateAction(g.s, f.e.n)}</span></article>`; }).join('');
   const chev = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   $('upcoming').innerHTML = `<div class="agwrap"><button type="button" class="agarr l" data-ag="-1" aria-label="Назад" hidden>${chev('M15 5l-7 7 7 7')}</button><div class="agenda">${cards}</div><button type="button" class="agarr r" data-ag="1" aria-label="Дальше" hidden>${chev('M9 5l7 7-7 7')}</button></div><div class="agbtns"><button type="button" class="btn small" data-view="cal">Открыть календарь</button></div>`;
   agArrows();
@@ -932,14 +932,14 @@ function renderList() {
   document.querySelectorAll('#lf button').forEach(b => b.classList.toggle('on', b.dataset.f === lf));
   if (!shows.length) { $('list').innerHTML = '<p class="hint">Список пуст. Нажмите «Добавить сериал».</p>'; return; }
   const now = Date.now(), N = tilesN(), q = lq.trim().toLowerCase();
-  const info = shows.map(s => { const eps = generateEpisodes(s), aired = eps.filter(e => epMs(s, e) <= now).length, tset = trOf(s), trN = eps.filter(e => epMs(s, e) <= now && tset.has(+e.n)).length; return { s, eps, aired, trN, tset, done: eps.length > 0 && aired === (DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length) }; });
+  const info = shows.map(s => { const eps = generateEpisodes(s), aired = eps.filter(e => epMs(s, e) <= now).length, tset = trOf(s), trN = eps.filter(e => epMs(s, e) <= now && tset.has(+e.n)).length; return { s, eps, aired, trN, tset, done: +s.totalEpisodes > 0 && eps.length > 0 && aired === (DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length) }; });
   const nRun = info.filter(i => !i.done).length, nDone = info.length - nRun;
   document.querySelector('#lf [data-f="run"]').textContent = `Выходят · ${nRun}`;
   document.querySelector('#lf [data-f="done"]').textContent = `Вышли · ${nDone}`;
-  const vis = info.filter(i => (lf === 'all' || (lf === 'done') === i.done) && (!q || (i.s.title + ' ' + (i.s.ruTitle || '') + ' ' + (i.s.siteName || '') + ' ' + cname(i.s)).toLowerCase().includes(q)));
+  const vis = info.filter(i => (lf === 'all' || (lf === 'done') === i.done) && (!q || [i.s.title, i.s.ruTitle, ...(Array.isArray(i.s.ruAliases) ? i.s.ruAliases : []), ...(Array.isArray(i.s.alternateTitles) ? i.s.alternateTitles : []), i.s.siteName, cname(i.s)].join(' ').toLowerCase().includes(q)));
   if (!vis.length) { $('list').innerHTML = `<p class="hint">${q ? 'Ничего не нашлось.' : lf === 'done' ? 'Завершённых сериалов пока нет.' : 'Сейчас нет идущих сериалов.'}</p>`; return; }
   const cards = vis.map(({ s, eps, aired, trN, tset, done }) => {
-    const tot = (DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length) || 1, isOpen = openId === s.id;
+    const tot = DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length, isOpen = openId === s.id;
     const days = (s.weekdays && s.weekdays.length ? ORDER.filter(d => s.weekdays.includes(d)) : []);
     const ne = eps.find(e => epMs(s, e) > now) || eps[eps.length - 1];
     const dayTxt = ne ? (() => { const d = new Date(ne.date + 'T00:00:00Z'); return `${DAYFULL[d.getUTCDay()].toLowerCase()}, ${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`; })() : days.map(d => DAYN[d]).join(', ');
@@ -947,6 +947,7 @@ function renderList() {
       ...(s.skipDates || []).map(d => `<span class="chip">пропуск ${short(d)}<button data-us="${s.id}|${d}" aria-label="Убрать пропуск">✕</button></span>`),
       ...Object.entries(s.overrides || {}).map(([n, v]) => `<span class="chip">серия ${esc(n)} → ${esc(v)}<button data-uo="${s.id}|${n}" aria-label="Убрать перенос">✕</button></span>`),
     ];
+    const aliases=[...(s.ruAliases || []), ...(s.alternateTitles || [])];
     let body = '';
     if (isOpen) {
       const nxI = eps.findIndex(e => epMs(s, e) > now), ref = nxI < 0 ? Math.max(eps.length - 1, 0) : nxI;
@@ -955,17 +956,21 @@ function renderList() {
         <div class="trow"><button class="tarr" data-win="${s.id}|-1" aria-label="Раньше" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <div class="tiles" style="--n:${N}" data-ref="${Math.max(0, ref - (matchMedia('(max-width: 640px)').matches ? 0 : 2))}" data-sid="${s.id}">${eps.map((e, idx) => { const past = idx < nxI || nxI < 0, t = tset.has(+e.n); return `<div class="tl ${past ? 'past' : idx === nxI ? 'nx' : ''}${past && t ? ' tr' : ''}${past && !t ? ' wait' : ''}"${past ? ` data-tr="${s.id}|${e.n}" title="${t ? 'Переведена: нажмите, чтобы снять отметку' : 'Нажмите, когда переведёте'}"` : ''}><strong>${e.n}</strong><em>${tileDate(e.date)}</em></div>`; }).join('')}</div>
           <button class="tarr" data-win="${s.id}|1" aria-label="Позже" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-        ${!eps.length && DramaLib.hasEpisodeDates(s) ? '<p class="hint">Даты выхода пока не указаны. Их можно добавить в настройках сериала.</p>' : ''}
+         ${s.releaseNote ? '<p class="hint">' + esc(s.releaseNote) + '</p>' : ''}
+        ${aliases.length ? '<p class="hint">Другие названия: ' + aliases.map(esc).join(' / ') + '</p>' : ''}
+        ${s.ruWorkingTitle && s.ruTitle ? '<p class="hint">Русское название рабочее.</p>' : ''}
+        ${okUrl(s.officialUrl) ? '<a class="sl" href="' + esc(okUrl(s.officialUrl)) + '" target="_blank" rel="noopener noreferrer">Официальный источник ↗</a>' : ''}
+        ${!s.releaseNote && !eps.length && DramaLib.hasEpisodeDates(s) ? '<p class="hint">Даты выхода пока не указаны. Их можно добавить в настройках сериала.</p>' : ''}
         ${edits.length ? `<div class="edits"><div class="meta">Правки графика</div><div class="chips">${edits.join('')}</div></div>` : ''}
         ${linkBtns(s) ? `<div class="alinks srl">${linkBtns(s)}${capLink(s, true)}</div>` : (capLink(s, true) ? `<div class="alinks srl">${capLink(s, true)}</div>` : '')}<div class="acts"><button type="button" class="btn small" data-e="${s.id}" aria-label="Изменить сериал">Настройки</button><button class="btn small ghost del" data-d="${s.id}">Удалить</button></div></div></div>`;
     }
     return `<article class="sr${isOpen ? ' open' : ''}">
       <div class="srh" data-tog="${s.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
-        <div class="srp" style="${coverSrc(s) ? bgi(coverSrc(s)) : ''}">${flagSvg(countryOf(s), 22, 'lf')}<b>${tot}</b></div>
+        <div class="srp" style="${coverSrc(s) ? bgi(coverSrc(s)) : ''}">${flagSvg(countryOf(s), 22, 'lf')}${tot ? `<b>${tot}</b>` : ''}</div>
         <div class="srm"><div class="srn">${esc(mainName(s))}<small${subName(s) ? '' : ' class="ph" aria-hidden="true"'}>${subName(s) ? esc(subName(s)) : '&nbsp;'}</small></div>
           <div class="srcols">${cname(s) ? `<span class="cn">${flagSvg(countryOf(s), 15)}${cname(s)}</span>` : ''}${dayTxt ? `<span>${dayTxt}</span>` : ''}<span>${esc(s.time)}</span></div>
-          <div class="bar"><i class="a" style="width:${Math.round(aired / tot * 100)}%"></i><i style="width:${Math.round(trN / tot * 100)}%"></i></div>
-          <div class="prog"><span>${done ? 'Все серии вышли' : `Вышло ${aired} из ${tot}`}</span><i class="psep"></i><span>переведено ${trN}</span></div></div>
+          ${tot ? `<div class="bar"><i class="a" style="width:${Math.round(aired / tot * 100)}%"></i><i style="width:${Math.round(trN / tot * 100)}%"></i></div>` : ''}
+          <div class="prog"><span>${done ? 'Все серии вышли' : tot ? `Вышло ${aired} из ${tot}` : !eps.length ? 'Дата и число серий уточняются' : `Вышло ${aired} · всего пока неизвестно`}</span><i class="psep"></i><span>переведено ${trN}</span></div></div>
         <svg class="srch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </div>${body}</article>`;
   });
@@ -1035,7 +1040,9 @@ function syncReleases(){
   if(start===r.start&&total===r.total){if(!$('rpMonths').children.length)paintReleases();$('releasePicker').hidden=false;return;}
   if(r.start&&r.total)releaseUndo.push(r);
   let dates;
-  if(start!==r.start||!r.total)dates=weeklyTail([],1,start,total);
+  const partial=editing && shows.find(s=>s.id===editing && !s.totalEpisodes);
+  if(partial && !r.total){dates=r.dates.slice(0,total);dates[0]=start;}
+  else if(start!==r.start||!r.total)dates=weeklyTail([],1,start,total);
   else{
     dates=r.dates.slice(0,total);
     if(total>r.total){
@@ -1111,9 +1118,14 @@ function readForm(){
   const common = {
     id: editing || 's' + Date.now().toString(36),
     country: $('country').value, mkvUrl: $('mkvUrl').value.trim(), matvUrl: $('matvUrl').value.trim(), title: $('title').value.trim(), ruTitle: $('ruTitle').value.trim(), ruMain: $('ruMain').checked && !!$('ruTitle').value.trim(), siteName: $('site').value.trim(), kissName: $('kissName').value.trim(),
-    time: $('time').value || '20:00', totalEpisodes: total,
+    time: $('time').value, totalEpisodes: total || null,
   };
   const r=releases,old=shows.find(s=>s.id===editing);
+  if(old&&(!total||!$('start').value)){
+    const start=$('start').value,dates={...(old.episodeDates||{})};
+    if(start) dates[1]=start+(r.times[1]?' '+r.times[1]:''); else delete dates[1];
+    return {...old,...common,startDate:start,episodeDates:dates};
+  }
   if(old&&!r.changed)return {...old,...common};
   const base={...common,startDate:r.start,weekdays:[],premiereBatch:1,perDay:1,skipDates:[],overrides:{}};
   const weekly=weeklyTail([],1,r.start,total);
@@ -1146,6 +1158,7 @@ $('coverFile').onchange = async () => {
 };
 function resetForm() {
   editing=null;pendingCover=null;$('f').reset();setCoverPrev('');
+  for(const id of ['time','start','total']) $(id).required=true;
   $('f').querySelectorAll('details').forEach(el=>el.open=false);
   resetReleases();
   $('formTitle').textContent='Новый сериал';$('saveBtn').textContent='Добавить сериал';
@@ -1237,6 +1250,7 @@ function startEdit(id) {
   const s = shows.find(x => x.id === id); resetForm(); editing = id;
   $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || ''; $('kissName').value = s.kissName || '';
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
+  $('time').required=Boolean(s.time);$('start').required=Boolean(s.startDate);$('total').required=Boolean(s.totalEpisodes);
   resetReleases(s);
   setCoverPrev(coverSrc(s));
   $('formTitle').textContent = 'Изменить сериал'; $('saveBtn').textContent = 'Сохранить изменения';

@@ -46,16 +46,18 @@
   function generateEpisodes(show) {
     const total = parseInt(show.totalEpisodes, 10) || 0;
     const eps = [];
-    if (total < 1) return eps;
     if (hasEpisodeDates(show)) {
-      for (let n = 1; n <= total; n++) {
+      // Для анонса без общего числа берём только опубликованные номера, не достраиваем график.
+      const numbers = Object.keys(show.episodeDates).map(Number)
+        .filter(n => Number.isSafeInteger(n) && n > 0 && (!total || n <= total)).sort((a,b) => a-b);
+      for (const n of numbers) {
         const original = readEpisodeStamp(show.episodeDates[n]);
         if (!original) continue; // ещё не назначенная серия в календарь не попадает
         eps.push({ n, ...original, ...(readEpisodeStamp(show.overrides?.[n]) || {}) });
       }
       return eps;
     }
-    if (!show.startDate) return eps;
+    if (total < 1 || !show.startDate) return eps;
 
     const skip = new Set(show.skipDates || []);
     const batch = Math.max(1, parseInt(show.premiereBatch, 10) || 1); // сколько серий в день премьеры
@@ -105,6 +107,9 @@
   }
 
   function episodeReleaseMs(show, episode) {
+    // Если известен только день, считаем серию прошедшей по окончании дня в Минске.
+    // Это только граница сортировки, не время релиза или напоминания.
+    if (!episode.time && show.time === '') return parseDate(episode.date).getTime() + (24 - TZ_OFFSET_H) * 3600000;
     const [hours, minutes] = (episode.time || show.time || '20:00').split(':').map(Number);
     return parseDate(episode.date).getTime() + ((hours - TZ_OFFSET_H) * 60 + minutes) * 60000;
   }
@@ -120,8 +125,8 @@
     let total = 0, last30 = 0, completed = 0, weekCount = 0;
     for (const show of shows) {
       const count = positiveTotal(show.totalEpisodes);
-      if (!count) continue;
-      const validN = n => Number.isSafeInteger(n) && n >= 1 && n <= count;
+      const published = new Set(generateEpisodes(show).map(e => e.n));
+      const validN = n => Number.isSafeInteger(n) && n >= 1 && (count ? n <= count : published.has(n));
       const translated = new Set((show.translated || []).map(Number).filter(validN));
       const excluded = new Set((show.noTr || []).map(Number).filter(validN));
       total += translated.size;
@@ -132,7 +137,7 @@
       const intended = count - excluded.size;
       let done = 0;
       for (const n of translated) if (!excluded.has(n)) done++;
-      if (intended > 0 && done === intended) completed++;
+      if (count && intended > 0 && done === intended) completed++;
       for (const e of generateEpisodes(show)) {
         if (!excluded.has(e.n) && e.date >= weekStart && e.date <= weekEnd) weekCount++;
       }
@@ -181,6 +186,17 @@
     ];
     for (const show of shows) {
       for (const e of generateEpisodes(show)) {
+        const title = show.ruMain && show.ruTitle ? show.ruTitle : show.title;
+        const numbered = 'серия ' + e.n + (positiveTotal(show.totalEpisodes) ? '/' + show.totalEpisodes : '');
+        if (!e.time && show.time === '') {
+          const label = e.n === 1 ? 'премьера, серия 1' : numbered;
+          L.push('BEGIN:VEVENT', `UID:${show.id}-ep${e.n}@drama-tracker`, `DTSTAMP:${stamp}`,
+            'DTSTART;VALUE=DATE:' + e.date.replace(/-/g,''),
+            'DTEND;VALUE=DATE:' + fmtDate(addDays(parseDate(e.date),1)).replace(/-/g,''),
+            'SUMMARY:' + esc(title + ' — ' + label + ' (время уточняется)'),
+            'TRANSP:TRANSPARENT', 'END:VEVENT');
+          continue;
+        }
         const time = e.time || show.time || '20:00';
         const start = utcStamp(e.date, time);
         const [y, m, d] = e.date.split('-').map(Number);
@@ -198,7 +214,7 @@
           `DTSTAMP:${stamp}`,
           `DTSTART:${start}`,
           `DTEND:${end}`,
-          `SUMMARY:${esc(`${show.ruMain && show.ruTitle ? show.ruTitle : show.title} — серия ${e.n}/${show.totalEpisodes}`)}`,
+          `SUMMARY:${esc(`${title} — ${numbered}`)}`,
           ...(desc ? [`DESCRIPTION:${esc(desc)}`] : []),
           'BEGIN:VALARM',
           'ACTION:DISPLAY',

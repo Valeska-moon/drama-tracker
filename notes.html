@@ -687,13 +687,13 @@ const caption = () => {
   if (gCustom) return formatCaption(gCustom, captionTotal(), n).replace(/\{\{n\}\}/g, n);
   if (gSaved) return formatCaption(gSaved, captionTotal(), n);
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(), orig = $('gOrig').value.trim() || ru, d = $('gDesc').value.trim();
-  const seen=new Set([gKey(ru),gKey(orig)]);
-  const alt=[...(selectedCaptionShow()?.ruAliases || []), ...(selectedCaptionShow()?.alternateTitles || [])].filter(t=>{
+  const show=selectedCaptionShow();
+  const seen=new Set();
+  const titles=[ru, orig, ...(show?.ruAliases || []), ...(show?.alternateTitles || [])].filter(t=>{
     const key=gKey(t); if(!key||seen.has(key))return false;
     seen.add(key);return true;
   });
-  const aliases=alt.length ? '\n\nДругие названия: '+alt.join(' / ') : '';
-  return `${ru} ${n}${captionTotal() ? '/' + captionTotal() : ''} серия | Русские субтитры Lumera\n\n${orig}${$('gYear').value ? ' (' + $('gYear').value + ')' : ''} — ${typeText($('gType').value)} с русскими субтитрами от LUMERA.${d ? '\n\n' + d : ''}${aliases}`;
+  return `${ru} ${n}${captionTotal() ? '/' + captionTotal() : ''} серия | Русские субтитры Lumera\n\n${titles.join(' / ')}${$('gYear').value ? ' (' + $('gYear').value + ')' : ''} — ${typeText($('gType').value)} с русскими субтитрами от LUMERA.${d ? '\n\n' + d : ''}`;
 };
 const prev = () => { if (!gEdited) $('gPrev').value = caption(); $('gCust').hidden = !gCustom && !gEdited; };
 const gLoadCustom = () => {

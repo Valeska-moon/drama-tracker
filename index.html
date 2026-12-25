@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261225-weekly-stats">
+<meta name="build" content="20261225-compact-dashboard">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -75,39 +75,45 @@
   }
 
   /* главный экран — как обложка слайда */
-  .hero { position: relative; overflow: hidden; text-align: left; padding: 20px 24px 22px;
-    border-radius: 30px; border: 1px solid var(--line);
+  .hero { position: relative; overflow: hidden; text-align: left; padding: 14px 18px;
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(72px, 11vw, 94px); align-items: center; gap: 8px 14px;
+    border-radius: 24px; border: 1px solid var(--line);
     background:
       radial-gradient(420px 320px at 100% 0, rgba(210,80,160,.42), transparent 70%),
       radial-gradient(380px 320px at 0 100%, rgba(150,58,122,.40), transparent 70%),
       #0d0a0c; }
-  .orb { width: 114px; height: 114px; margin: 0 0 10px; display: block; }
+  .hero .htext { grid-column: 1; grid-row: 1; min-width: 0; }
+  .orb { grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 1; margin: 0; display: block; }
   .orb .ring { animation: spin 30s linear infinite; transform-origin: 62px 62px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .orb .ring { animation: none; } }
-  .name { font-size: clamp(20px, 3.8vw, 38px); letter-spacing: .025em; line-height: 1.25; margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+  .name { font-size: clamp(18px, 2.8vw, 26px); letter-spacing: .025em; line-height: 1.25; margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
   .name span { color: var(--pink); display: block; }
-  .sub2 { color: rgba(247,241,244,.8); font-size: 15px; margin: 18px 0 0; }
-
-  .meta2 { display: flex; flex-wrap: wrap; row-gap: 8px; align-items: center; margin-top: 14px; }
-  .mc { padding: 0 14px; border-left: 1px solid rgba(255,255,255,.2); text-align: left; min-width: 0; }
+  .sub2 { color: rgba(247,241,244,.8); font-size: 13px; margin: 6px 0 0; }
+  .meta2 { display: flex; flex-wrap: wrap; row-gap: 6px; align-items: center; margin-top: 8px; }
+  .mc { padding: 0 10px; border-left: 1px solid rgba(255,255,255,.2); text-align: left; min-width: 0; }
   .mc:first-child { border-left: 0; padding-left: 0; }
-  .mc i { display: block; font-style: normal; font-size: 11.5px; color: var(--ash); margin-bottom: 2px; }
-  .mc b { display: block; font-size: 14px; font-weight: 600; color: var(--bone); white-space: nowrap; }
+  .mc i { display: block; font-style: normal; font-size: 11px; color: var(--ash); margin-bottom: 1px; }
+  .mc b { display: block; font-size: 13px; font-weight: 600; color: var(--bone); white-space: nowrap; }
   .ws { display: none; }
   @media (max-width: 640px) {
-    .hero { padding: 16px 18px 18px; }
-    .orb { width: 88px; height: 88px; }
+    .hero { padding: 12px 14px; grid-template-columns: minmax(0, 1fr) 68px; gap: 8px; border-radius: 22px; }
+    .hero .htext { display: contents; }
+    .hero .name { grid-column: 1; grid-row: 1; align-self: start; }
+    .hero .orb { align-self: start; justify-self: end; }
+    .hero .meta2, .hero .sub2 { grid-column: 1 / -1; grid-row: 2; margin: 0; }
     .wl { display: none; } .ws { display: inline; }
+  }
+  @media (max-width: 380px) {
+    .hero { padding: 10px 12px; grid-template-columns: minmax(0, 1fr) 60px; }
+    .mc { padding: 0 7px; }
   }
   .hero .ra { display: none; }
   .heroarrow { display: none; }
   @media (min-width: 641px) {
-    .hero .name { font-size: clamp(20px, 3vw, 32px); }
-    .hero .sub2 { margin: 10px 0 0; font-size: 14.5px; }
-    .mc { padding: 0 22px; } .mc b { font-size: 17px; } .mc i { font-size: 12px; }
+    .mc { padding: 0 16px; } .mc b { font-size: 15px; } .mc i { font-size: 11px; }
     .mc:first-child { padding-left: 0; }
-    .heroarrow { display: inline-grid; place-items: center; margin-left: 6px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+    .heroarrow { display: inline-grid; place-items: center; margin-left: 4px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
       background: var(--pink); color: var(--deep); box-shadow: 0 6px 18px rgba(255,138,196,.35); transition: transform .15s, background .15s; }
     .heroarrow:hover { background: var(--pale); transform: translateY(3px); }
   }
@@ -464,17 +470,16 @@
   .row.q .ra { display: flex; align-items: center; }
   .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
-  .topgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 22px; }
-  #stTop { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
-  #stTop h2 { font-size: 15px; margin: 0 0 12px; }
-  .stnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .stnums .stcard { display: grid; align-content: start; gap: 4px; min-width: 0; min-height: 100px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.045); }
+  .topgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin-bottom: 20px; }
+  #stTop { min-width: 0; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
+  #stTop h2 { font-size: 13px; margin: 0 0 7px; }
+  .stnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .stnums .stcard { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.045); }
   .stnums .stcard:last-child { background: linear-gradient(145deg, rgba(255,138,196,.13), rgba(255,138,196,.035)); border-color: rgba(255,138,196,.28); }
-  .stnums b { font-family: var(--display); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--pink); overflow-wrap: anywhere; }
-  .stnums span { font-size: 12px; font-weight: 500; line-height: 1.4; }
-  .stnums small { color: var(--ash); font-size: 10px; line-height: 1.25; }
-  @media (min-width: 641px) { .stnums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .stnums .stcard { padding: 14px; } }
-  @media (max-width: 380px) { #stTop { padding: 12px; } .stnums .stcard { padding: 10px; } }
+  .stnums b { font-family: var(--display); font-size: clamp(22px, 2.7vw, 26px); line-height: 1.12; font-variant-numeric: tabular-nums; color: var(--pink); overflow-wrap: anywhere; }
+  .stnums span { font-size: 11.5px; font-weight: 500; line-height: 1.3; }
+  @media (min-width: 641px) { #stTop { padding: 11px 12px; } .stnums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .stnums .stcard { padding: 8px 11px; } }
+  @media (max-width: 380px) { #stTop { padding: 9px; } .stnums .stcard { padding: 7px 8px; } }
 </style>
 <style>
 #dlg .identity{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:18px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -968,14 +973,12 @@ function initTiles() {
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
 function renderStats() {
   const m = DramaLib.translationStats(shows);
-  const shortDate = d => d.slice(8, 10) + '.' + d.slice(5, 7);
-  const range = shortDate(m.weekStart) + '–' + shortDate(m.weekEnd);
   $('stBody').innerHTML = `
     <div class="stnums">
       <div class="stcard"><b>${m.total}</b><span>Серий переведено всего</span></div>
       <div class="stcard"><b>${m.last30}</b><span>Серий за 30 дней</span></div>
       <div class="stcard" title="Все серии, запланированные к переводу, отмечены «Готово»"><b>${m.completed}</b><span>Сериалов переведено</span></div>
-      <div class="stcard" title="План на календарную неделю: с понедельника по воскресенье по Минску, включая уже переведённые серии"><b>${m.weekCount}</b><span>Серий на этой неделе</span><small>${range} · пн–вс</small></div>
+      <div class="stcard" title="План на календарную неделю: с понедельника по воскресенье по Минску, включая уже переведённые серии"><b>${m.weekCount}</b><span>Серий на этой неделе</span></div>
     </div>`;
 }
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }

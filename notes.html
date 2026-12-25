@@ -278,7 +278,7 @@
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="lib.js?v=confirmed-premieres-20261225"></script>
+<script src="lib.js?v=shows-sync-20261225"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -622,19 +622,19 @@ function hasFinished(show) {
   return Number.isSafeInteger(last) && last > 0 && Array.isArray(show.translated) &&
     show.translated.some(n => Number(n) === last);
 }
-let savedShows = [], showsReady = false;
+let savedShows = [], showsReady = false, showsFromRepo = false;
 function readSnapshot(key) {
   try { return JSON.parse(ls.get(key) || 'null'); } catch { return null; }
 }
 function useRecentSave() {
   const saved = readSnapshot('lastSave');
-  if (Array.isArray(saved?.shows) && Date.now() - saved.t < 20 * 60e3) savedShows = saved.shows;
+  if (Array.isArray(saved?.shows) && Date.now() - saved.t < 20 * 60e3) savedShows = DramaLib.mergeCachedShows(savedShows, saved);
 }
 function refreshNotesShows() {
   // «Готово» сначала меняет черновик на этом устройстве, сохранение в репозиторий асинхронно.
   showsReady = true;
   const draft = readSnapshot('draft');
-  shows = Array.isArray(draft?.shows) ? draft.shows : savedShows;
+  shows = Array.isArray(draft?.shows) ? (showsFromRepo ? DramaLib.mergeShowSnapshots(savedShows, draft.shows, draft.base).shows : DramaLib.mergeCachedShows(savedShows, draft)) : savedShows;
   finishedShows = new Set(shows.filter(hasFinished).map(s => s.id));
   activeShows = shows.filter(s => !finishedShows.has(s.id));
   const select = $('gShow'), prev = select.value;
@@ -656,9 +656,9 @@ $('gType').innerHTML = Object.keys(ADJ).map(k => `<option value="${k}">${typeTex
   let showsFromPages = false;
   const rawGet = async (f) => {
     const repo = ls.get('ghRepo'), token = ls.get('ghToken');
-    if (repo && token) { try { const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (r.ok) return await r.json(); } catch {} }
+    if (repo && token) { try { const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f}?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (f === 'shows.json') showsFromRepo = Array.isArray(j.shows); return j; } } catch {} }
     if (f === 'shows.json') showsFromPages = true;
-    const r = await fetch(f + '?' + Date.now()); return r.ok ? await r.json() : {};
+    const r = await fetch(f + '?' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : {};
   };
   try { savedShows = (await rawGet('shows.json')).shows || []; } catch {}
   if (showsFromPages) useRecentSave();

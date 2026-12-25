@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261225-balanced-hero">
+<meta name="build" content="20261225-shows-sync">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -649,7 +649,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=confirmed-premieres-20261225"></script>
+<script src="lib.js?v=shows-sync-20261225"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -658,7 +658,18 @@ const DAYFULL = ['Воскресенье','Понедельник','Вторни
 const MONTH = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const ORDER = [1,2,3,4,5,6,0];
 const TZ = 3; // Минск, UTC+3
-let shows = [], editing = null, dirty = false;
+let shows = [], baseShows = [], editing = null, dirty = false;
+const copyShows = value => JSON.parse(JSON.stringify(value));
+function adoptShows(next) {
+  // Не меняем ссылки на карточки в уже показанных кнопках «Отменить».
+  const current = new Map(shows.map(s=>[s.id,s]));
+  shows = next.map(n => {
+    const s = current.get(n.id);
+    if (!s || s === n) return n;
+    Object.keys(s).forEach(k => { if (!Object.hasOwn(n,k)) delete s[k]; });
+    return Object.assign(s,n);
+  });
+}
 
 const ls = {
   get: (k) => { try { return localStorage.getItem(k) } catch { return null } },
@@ -1283,7 +1294,7 @@ function toast(t, cls, ms, actLabel, actFn) {
 }
 function markDirty() {
   dirty = true; revision++;
-  const local = ls.set('draft', JSON.stringify({ shows }));
+  const local = ls.set('draft', JSON.stringify({ shows, base: baseShows }));
   if (autoOn()) {
     $('savebar').hidden = true; toast('Сохраняю…');
     clearTimeout(saveTimer); saveTimer = setTimeout(() => doSave(true), 1200);
@@ -1330,30 +1341,59 @@ async function doSave(auto) {
   if (!repo || !token) { $('savebar').hidden = false; return setStatus('Сначала заполните настройки сохранения внизу страницы.', 'bad'); }
   if (saving) return;
   saving = true;
-  const snapshot = shows.slice(), version = revision;
+  const snapshot = copyShows(shows), baseline = copyShows(baseShows), version = revision;
   let retryNewer = false;
   if (!auto) setStatus('Сохраняю…');
   try {
-    // За время двух запросов новая серия может быть уже в черновике.
-    const source = JSON.stringify({ shows: snapshot }, (k, v) => (k[0] === '_' ? undefined : v), 2);
-    const calendar = DramaLib.buildICS(snapshot);
+    // Читаем именно текущую версию репозитория, а не запаздывающую копию Pages.
+    // SHA этой версии защищает от другой записи между чтением и сохранением.
+    const root = `https://api.github.com/repos/${repo}/contents/`;
     const h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
-    const putB64 = async (path, b64) => {
-      const url = `https://api.github.com/repos/${repo}/contents/${path}`;
-      const cur = await fetch(url, { headers: h });
-      const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const response = await fetch(root + 'shows.json?t=' + Date.now(), { headers: h, cache: 'no-store' });
+    if (!response.ok) throw new Error('Не удалось получить актуальный список сериалов (' + response.status + ')');
+    const remoteFile = await response.json();
+    const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(remoteFile.content.replace(/\s/g,'')), c => c.charCodeAt(0)))).shows;
+    if (!remoteFile.sha || !Array.isArray(remote)) throw new Error('Не удалось проверить актуальный список сериалов');
+    const merged = DramaLib.mergeShowSnapshots(remote, snapshot, baseline);
+    if (merged.conflicts.length) {
+      const names = merged.conflicts.map(id => (snapshot.find(s=>s.id===id) || remote.find(s=>s.id===id) || {}).title || id).join(', ');
+      if (auto || !confirm('Одни и те же данные изменились на другом устройстве: ' + names + '. Сохранить именно свои изменения? Остальные данные будут сохранены.')) {
+        $('savebar').hidden = false; $('pushBtn').textContent = 'Проверить и сохранить';
+        setStatus('Есть конфликт изменений: ' + names + '. Черновик сохранён, нажми «Проверить и сохранить».', 'bad');
+        $('toast').hidden = true; return;
+      }
+    }
+    const source = JSON.stringify({ shows: merged.shows }, (k, v) => (k[0] === '_' ? undefined : v), 2);
+    const calendar = DramaLib.buildICS(merged.shows);
+    const putB64 = async (path, b64, knownSha) => {
+      const url = root + path;
+      let sha = knownSha;
+      if (!sha) {
+        const cur = await fetch(url, { headers: h, cache: 'no-store' });
+        if (cur.ok) sha = (await cur.json()).sha;
+        else if (cur.status !== 404) throw new Error('Не удалось проверить ' + path + ' (' + cur.status + ')');
+      }
       const r = await fetch(url, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'Обновлён ' + path, sha, content: b64 }) });
       if (!r.ok) throw new Error((await r.json()).message || r.status);
+      return (await r.json()).content?.sha;
     };
-    const putFile = (path, text) => { let bin = ''; new TextEncoder().encode(text).forEach(b => bin += String.fromCharCode(b)); return putB64(path, btoa(bin)); };
-    for (const s of snapshot) if (s._coverNew && s._coverData) await putB64(s.cover, s._coverData.split(',')[1]);
-    await putFile('shows.json', source);
+    const putFile = (path, text, sha) => { let bin = ''; new TextEncoder().encode(text).forEach(b => bin += String.fromCharCode(b)); return putB64(path, btoa(bin), sha); };
+    for (const s of merged.shows) if (s._coverNew && s._coverData) await putB64(s.cover, s._coverData.split(',')[1]);
+    const savedSha = await putFile('shows.json', source, remoteFile.sha);
+    // В промежутке между двумя файлами не записываем календарь старого списка.
+    const verify = await fetch(root + 'shows.json?t=' + Date.now(), { headers: h, cache: 'no-store' });
+    if (!savedSha || !verify.ok || (await verify.json()).sha !== savedSha) throw new Error('Список сериалов изменился во время сохранения. Повтори сохранение календаря.');
     await putFile('calendar.ics', calendar);
-    const uploadedCovers = new Map(snapshot.filter(s => s._coverNew).map(s => [s.id, s._coverData]));
-    shows.forEach(s => { if (s._coverNew && uploadedCovers.get(s.id) === s._coverData) delete s._coverNew; });
-    ls.set('lastSave', JSON.stringify({ t: Date.now(), shows: JSON.parse(source).shows }));
+    const saved = JSON.parse(source).shows;
+    const uploadedCovers = new Map(merged.shows.filter(s => s._coverNew).map(s => [s.id, s._coverData]));
     retryNewer = version !== revision;
-    if (retryNewer) return;
+    // Новые действия пользователя во время запросов остаются в следующем черновике.
+    adoptShows(retryNewer ? DramaLib.mergeShowSnapshots(saved, shows, snapshot).shows : saved);
+    shows.forEach(s => { if (s._coverNew && uploadedCovers.get(s.id) === s._coverData) { delete s._coverNew; delete s._coverData; } });
+    baseShows = copyShows(saved);
+    ls.set('lastSave', JSON.stringify({ t: Date.now(), shows: saved, base: remote }));
+    if (retryNewer) { ls.set('draft', JSON.stringify({ shows, base: baseShows })); renderAll(); return; }
+    renderAll();
     dirty = false; ls.set('draft', '');
     if (auto) { if (!undoActive) toast('Сохранено, календарь обновится через пару минут', 'ok', 3500); }
     else { setStatus('Сохранено. Календарь обновится в течение пары минут.', 'ok'); setTimeout(() => { if (!dirty) $('savebar').hidden = true; }, 6000); }
@@ -1386,17 +1426,33 @@ $('logoRef').addEventListener('click', (e) => { e.preventDefault(); if (dirty &&
 // ---------- старт ----------
 (async function init() {
   renderSub();
-  try { const r = await fetch('shows.json?' + Date.now()); if (r.ok) shows = (await r.json()).shows || []; } catch {}
-  // GitHub Pages обновляется с задержкой ~1–2 мин: сразу после сохранения берём свою свежую копию, чтобы не потерять отметки
-  try { const L = JSON.parse(ls.get('lastSave') || 'null'); if (L && Date.now() - L.t < 20 * 60e3 && Array.isArray(L.shows)) shows = L.shows; } catch {}
-  try { const r = await fetch('notes.json?' + Date.now()); if (r.ok) { allNotes = (await r.json()).notes || []; caps = allNotes.filter(n => n.kind === 'text' && DramaLib.isVkCaption(n.body)); casts = allNotes.filter(n => n.kind === 'cast'); } } catch {}
-  try { const r = await fetch('state.json?' + Date.now()); if (r.ok) { const j = await r.json(); autoC = j.countries || {}; autoL = j.links || {}; } } catch {}
+  // Репозиторий доступен сразу после записи, Pages может запаздывать.
+  let fromRepo = false, remote = null;
+  try {
+    const repo = ls.get('ghRepo'), token = ls.get('ghToken');
+    if (repo && token) {
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/shows.json?t=${Date.now()}`, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (r.ok) { const j = await r.json(); if (Array.isArray(j.shows)) { remote = j.shows; fromRepo = true; } }
+    }
+  } catch {}
+  if (!fromRepo) try { const r = await fetch('shows.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (Array.isArray(j.shows)) remote = j.shows; } } catch {}
+  shows = remote || [];
+  // В режиме Pages/офлайн старая локальная копия больше не прячет новые id с сервера.
+  if (!fromRepo) try { const L = JSON.parse(ls.get('lastSave') || 'null'); if (L && (remote === null || Date.now() - L.t < 20 * 60e3) && Array.isArray(L.shows)) shows = DramaLib.mergeCachedShows(remote, L); } catch {}
+  baseShows = copyShows(shows);
+  try { const r = await fetch('notes.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { allNotes = (await r.json()).notes || []; caps = allNotes.filter(n => n.kind === 'text' && DramaLib.isVkCaption(n.body)); casts = allNotes.filter(n => n.kind === 'cast'); } } catch {}
+  try { const r = await fetch('state.json?' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); autoC = j.countries || {}; autoL = j.links || {}; } } catch {}
   const draft = ls.get('draft');
   if (draft) {
     try {
-      const d = JSON.parse(draft).shows;
-      if (d && confirm('Найдены несохранённые изменения с прошлого раза. Восстановить?')) { shows = d; markDirty(); }
-      else ls.set('draft', '');
+      const d = JSON.parse(draft);
+      const message = 'Найдены несохранённые изменения с прошлого раза. Восстановить? Новые сериалы с сервера будут сохранены.' + (Array.isArray(d.base) ? '' : ' В старом черновике не сохранена исходная версия: для совпадающих сериалов будут восстановлены локальные данные.');
+      if (Array.isArray(d.shows) && confirm(message)) {
+        shows = fromRepo ? DramaLib.mergeShowSnapshots(shows, d.shows, d.base).shows : DramaLib.mergeCachedShows(shows, d);
+        // Для черновика нового формата сохраняем исходную версию до проверки конфликтов при записи.
+        if (Array.isArray(d.base)) { baseShows = copyShows(d.base); }
+        markDirty();
+      } else ls.set('draft', '');
     } catch {}
   }
   { let ch = false; shows.forEach(x => { if (migrateTr(x)) ch = true; }); if (ch) markDirty(); }

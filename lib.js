@@ -229,7 +229,68 @@
     return L.map(fold).join('\r\n') + '\r\n';
   }
 
-  const api = { generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
+  // Сервер, локальная версия и исходная версия локальных правок.
+  // Старые черновики без исходной версии объединяем без предположений об удалении.
+  function mergeShowSnapshots(remote, local, base) {
+    if (!Array.isArray(remote)) return { shows: local || [], conflicts: [] };
+    if (!Array.isArray(local)) return { shows: remote, conflicts: [] };
+    const byId = list => new Map(list.map(s => [s.id, s]));
+    const rm = byId(remote), lm = byId(local), bm = byId(Array.isArray(base) ? base : []);
+    const ids = [...new Set([...rm.keys(), ...lm.keys()])], conflicts = [];
+    const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    const equal = (a,b) => {
+      if (a === b) return true;
+      if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v,i) => equal(v,b[i]));
+      if (object(a) && object(b)) {
+        const keys = Object.keys(a);
+        return keys.length === Object.keys(b).length && keys.every(k => Object.hasOwn(b,k) && equal(a[k],b[k]));
+      }
+      return false;
+    };
+    function merge(b,l,r,id,key) {
+      if (equal(l,b)) return r;
+      if (equal(r,b) || equal(l,r)) return l;
+      if (['translated','noTr'].includes(key) && [b,l,r].every(Array.isArray)) {
+        // Отметки разных серий не являются конфликтом. Удалённая отметка остаётся снятой.
+        const prev = new Set(b.map(Number)), next = new Set(l.map(Number)), result = new Set(r.map(Number));
+        prev.forEach(n => { if (!next.has(n)) result.delete(n); });
+        next.forEach(n => { if (!prev.has(n)) result.add(n); });
+        return [...result].sort((a,b) => a-b);
+      }
+      if ([b,l,r].every(object)) {
+        const out = {};
+        for (const k of new Set([...Object.keys(r),...Object.keys(l),...Object.keys(b)])) {
+          const value = merge(b[k],l[k],r[k],id,k);
+          if (value !== undefined) out[k] = value;
+        }
+        return out;
+      }
+      conflicts.push(id);
+      // Локальный вариант отображаем, но перед записью конфликт надо подтвердить.
+      return l;
+    }
+    const result = [];
+    for (const id of ids) {
+      const l = lm.get(id), r = rm.get(id);
+      // Без базовой версии нельзя считать отсутствующий id удалённым.
+      const show = Array.isArray(base) ? merge(bm.get(id),l,r,id,'') : (l && r ? { ...r, ...l } : l || r);
+      if (show) result.push(show);
+    }
+    return { shows: result, conflicts: [...new Set(conflicts)] };
+  }
+
+  // При чтении запаздывающего Pages не считаем пропущенную запись удалённой с сервера.
+  // Если есть база локального снимка, известные намеренные локальные удаления учитываем.
+  function mergeCachedShows(remote, snapshot) {
+    if (!Array.isArray(snapshot?.shows)) return remote || [];
+    const result = mergeShowSnapshots(remote, snapshot.shows).shows;
+    if (!Array.isArray(snapshot.base)) return result;
+    const kept = new Set(snapshot.shows.map(s=>s.id));
+    const removed = new Set(snapshot.base.map(s=>s.id).filter(id=>!kept.has(id)));
+    return result.filter(s=>!removed.has(s.id));
+  }
+
+  const api = { mergeCachedShows, mergeShowSnapshots, generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

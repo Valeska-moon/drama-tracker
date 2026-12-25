@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261225-compact-dashboard">
+<meta name="build" content="20261225-compact-side-by-side">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -480,6 +480,14 @@
   .stnums span { font-size: 11.5px; font-weight: 500; line-height: 1.3; }
   @media (min-width: 641px) { #stTop { padding: 11px 12px; } .stnums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .stnums .stcard { padding: 8px 11px; } }
   @media (max-width: 380px) { #stTop { padding: 9px; } .stnums .stcard { padding: 7px 8px; } }
+  /* На широком экране сохраняем исходную композицию: баннер слева, статистика справа. */
+  @media (min-width: 900px) {
+    .topgrid { grid-template-columns: minmax(0, 1fr) minmax(290px, 34%); gap: 12px; align-items: stretch; }
+    #stTop { display: grid; align-content: center; padding: 10px 11px; }
+    .stnums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .stnums .stcard { padding: 7px 8px; }
+    .stnums b { font-size: 24px; }
+  }
 </style>
 <style>
 #dlg .identity{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:18px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}

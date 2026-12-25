@@ -278,7 +278,8 @@
     "smxovo4zi": "https://ww20.myasiantv.es/tv/decade-of-devotion-2026/",
     "smxswrjxk": "https://ww20.myasiantv.es/tv/ones-way-home-2026/",
     "i-will-always-save-you": "https://ww20.myasiantv.es/tv/i-will-always-save-you/",
-    "kiss-me-remember": "https://ww20.myasiantv.es/tv/kiss-me-remember/"
+    "kiss-me-remember": "https://ww20.myasiantv.es/tv/kiss-me-remember/",
+    "love-warriors": "https://ww20.myasiantv.es/tv/love-warriors-2026/"
   },
   "down": false,
   "kiss": {
@@ -606,7 +607,8 @@
         3,
         4,
         5,
-        6
+        6,
+        7
       ],
       "url": "https://ww20.myasiantv.es/tv/hate-me-love-me/"
     },
@@ -639,7 +641,11 @@
       "url": "https://ww20.myasiantv.es/tv/ones-way-home-2026/"
     },
     "love-warriors": {
-      "seen": []
+      "seen": [
+        1,
+        2
+      ],
+      "url": "https://ww20.myasiantv.es/tv/love-warriors-2026/"
     },
     "park-han-hoos-manager": {
       "seen": []

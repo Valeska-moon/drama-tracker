@@ -276,7 +276,9 @@
     "smxd66vbr": "https://ww20.myasiantv.es/tv/hate-me-love-me/",
     "smxm910xh": "https://ww19.myasiantv.es/tv/reversed-lovers/",
     "smxovo4zi": "https://ww20.myasiantv.es/tv/decade-of-devotion-2026/",
-    "smxswrjxk": "https://ww20.myasiantv.es/tv/ones-way-home-2026/"
+    "smxswrjxk": "https://ww20.myasiantv.es/tv/ones-way-home-2026/",
+    "i-will-always-save-you": "https://ww20.myasiantv.es/tv/i-will-always-save-you/",
+    "kiss-me-remember": "https://ww20.myasiantv.es/tv/kiss-me-remember/"
   },
   "down": false,
   "kiss": {
@@ -635,6 +637,30 @@
         2
       ],
       "url": "https://ww20.myasiantv.es/tv/ones-way-home-2026/"
+    },
+    "love-warriors": {
+      "seen": []
+    },
+    "park-han-hoos-manager": {
+      "seen": []
+    },
+    "everlasting-light": {
+      "seen": []
+    },
+    "i-will-always-save-you": {
+      "seen": [
+        1
+      ],
+      "url": "https://ww20.myasiantv.es/tv/i-will-always-save-you/"
+    },
+    "kiss-me-remember": {
+      "seen": [
+        1
+      ],
+      "url": "https://ww20.myasiantv.es/tv/kiss-me-remember/"
+    },
+    "tsunami-lover": {
+      "seen": []
     }
   },
   "myAsianReady": true

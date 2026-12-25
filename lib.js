@@ -109,6 +109,37 @@
     return parseDate(episode.date).getTime() + ((hours - TZ_OFFSET_H) * 60 + minutes) * 60000;
   }
 
+  // Минская календарная неделя, а не скользящие семь дней.
+  // «Не переводить» исключает серию из плана, но не удаляет её из общего календаря.
+  function translationStats(shows, nowMs = Date.now()) {
+    const todayDate = new Date(nowMs + TZ_OFFSET_H * 3600e3);
+    const today = fmtDate(todayDate);
+    const weekStart = fmtDate(addDays(parseDate(today), -((todayDate.getUTCDay() + 6) % 7)));
+    const weekEnd = fmtDate(addDays(parseDate(weekStart), 6));
+    const last30Start = fmtDate(addDays(parseDate(today), -29));
+    let total = 0, last30 = 0, completed = 0, weekCount = 0;
+    for (const show of shows) {
+      const count = positiveTotal(show.totalEpisodes);
+      if (!count) continue;
+      const validN = n => Number.isSafeInteger(n) && n >= 1 && n <= count;
+      const translated = new Set((show.translated || []).map(Number).filter(validN));
+      const excluded = new Set((show.noTr || []).map(Number).filter(validN));
+      total += translated.size;
+      for (const n of translated) {
+        const d = show.tlog?.[n];
+        if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= last30Start && d <= today) last30++;
+      }
+      const intended = count - excluded.size;
+      let done = 0;
+      for (const n of translated) if (!excluded.has(n)) done++;
+      if (intended > 0 && done === intended) completed++;
+      for (const e of generateEpisodes(show)) {
+        if (!excluded.has(e.n) && e.date >= weekStart && e.date <= weekEnd) weekCount++;
+      }
+    }
+    return { total, last30, completed, weekCount, weekStart, weekEnd };
+  }
+
   // --- .ics ---
   const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
@@ -182,7 +213,7 @@
     return L.map(fold).join('\r\n') + '\r\n';
   }
 
-  const api = { generateEpisodes, episodeReleaseMs, buildICS, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
+  const api = { generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261221-series-and-vk">
+<meta name="build" content="20261225-weekly-stats">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -465,29 +465,16 @@
   .skd { margin-top: 12px; font-size: 12.5px; color: var(--ash, #9a9a9a); } .skd summary { cursor: pointer; } .skr { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--line); }
   .acard.dn { border-color: rgba(255,138,196,.45); } .acard.dn .apic, .acard.dn .abody { opacity: .55; }
   .topgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 22px; }
-  #stTop { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
-  #stBody { display: grid; align-content: center; gap: 9px; height: 100%; }
+  #stTop { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(140deg, rgba(255,138,196,.09), transparent 70%), var(--glass); }
+  #stTop h2 { font-size: 15px; margin: 0 0 12px; }
   .stnums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .stnums div { min-width: 0; padding: 6px 9px; border-radius: 12px; background: rgba(255,255,255,.05); }
-  .stnums b { display: block; font-family: var(--display); font-size: 23px; line-height: 1.15; color: var(--pink); overflow-wrap: anywhere; }
-  .stnums span { display: block; font-size: 11px; line-height: 1.35; }
-  .stgoal, .ach-empty { margin: 0; font-size: 11px; line-height: 1.35; }
-  .achlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .achlist li { min-width: 0; }
-  .ac { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 4px 2px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-  .ac:hover, .ac[aria-expanded="true"] { border-color: var(--pink); background: rgba(255,138,196,.08); }
-  .ac .ac-emoji { display: grid; place-items: center; width: min(100%, 42px); aspect-ratio: 1; border-radius: 12px; background: rgba(255,255,255,.06); font: 26px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-  .ac .ac-name { font-size: 10px; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
-  .ach-note { margin: 4px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(255,138,196,.10); font-size: 11px; line-height: 1.4; }
-  .stgoal { display: grid; gap: 5px; }
-  .stgoal progress { width: 100%; height: 6px; border: 0; border-radius: 999px; overflow: hidden; background: var(--glass); accent-color: var(--pink); }
-  .stgoal progress::-webkit-progress-bar { background: rgba(255,255,255,.10); }
-  .stgoal progress::-webkit-progress-value { background: var(--pink); border-radius: 999px; }
-  .stgoal progress::-moz-progress-bar { background: var(--pink); border-radius: 999px; }
-  .ach summary { padding: 4px 0 0; color: var(--pink); font-size: 11px; cursor: pointer; }
-  .ach details .achlist { max-height: 186px; overflow-y: auto; margin-top: 5px; }
-  @media (min-width: 900px) { .topgrid { grid-template-columns: minmax(0, 1fr) minmax(295px, 36%); } }
-  @media (max-width: 350px) { .achlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .stnums .stcard { display: grid; align-content: start; gap: 4px; min-width: 0; min-height: 100px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.045); }
+  .stnums .stcard:last-child { background: linear-gradient(145deg, rgba(255,138,196,.13), rgba(255,138,196,.035)); border-color: rgba(255,138,196,.28); }
+  .stnums b { font-family: var(--display); font-size: clamp(24px, 3vw, 30px); line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--pink); overflow-wrap: anywhere; }
+  .stnums span { font-size: 12px; font-weight: 500; line-height: 1.4; }
+  .stnums small { color: var(--ash); font-size: 10px; line-height: 1.25; }
+  @media (min-width: 641px) { .stnums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .stnums .stcard { padding: 14px; } }
+  @media (max-width: 380px) { #stTop { padding: 12px; } .stnums .stcard { padding: 10px; } }
 </style>
 <style>
 #dlg .identity{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:18px;align-items:center;margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
@@ -528,7 +515,7 @@
     <div class="topacts"><a class="btn nbtn" href="notes.html" aria-label="Заметки"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Заметки</span></a><button class="btn main" id="addBtn" type="button">+ Добавить сериал</button></div>
   </div>
 
-  <div class="topgrid"><div class="hero" id="hero"></div><section id="stTop"><div id="stBody"></div></section></div>
+  <div class="topgrid"><div class="hero" id="hero"></div><section id="stTop" aria-labelledby="stTitle"><h2 id="stTitle">Статистика</h2><div id="stBody"></div></section></div>
 
   <div class="sub" id="subCard"></div>
 
@@ -645,7 +632,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=series-dates-vk"></script>
+<script src="lib.js?v=weekly-stats-20261225"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -979,122 +966,21 @@ function initTiles() {
   });
 }
 $('list').addEventListener('scroll', (ev) => { const sc = ev.target; if (sc.classList && sc.classList.contains('tiles')) { tw[sc.dataset.sid] = sc.scrollLeft; tileArrows(sc); } }, true);
-const TOTAL_ACH = [
-  [1, 'Сабы вылупились', 'За первую переведённую серию', '🐣'],
-  [10, 'Я только попробовать', 'За 10 переведённых серий', '🍬'],
-  [25, 'Мама, я в титрах', 'За 25 переведённых серий', '🎬'],
-  [50, 'Пульт, живи', 'За 50 переведённых серий', '🍿'],
-  [100, 'Сабам слово не давали', 'За 100 переведённых серий', '😼'],
-  [150, 'Корона из таймкодов', 'За 150 переведённых серий', '👑'],
-  [250, 'Словарь просит автограф', 'За 250 переведённых серий', '📚']
-];
-// [название, условие, эмоджи, проверка]
-const ACH = [
-  ...TOTAL_ACH.map(([target, ...badge]) => [...badge, (m) => m.total >= target]),
-  ['Чай опять остыл', 'Переводила 3 дня подряд', '☕', (m) => m.streak >= 3],
-  ['Суббота? Знакомы?', 'Переводила 7 дней подряд', '🫢', (m) => m.streak >= 7],
-  ['Лапки на клавиатуре', 'Переводила 14 дней подряд', '🐾', (m) => m.streak >= 14],
-  ['Клавиатура зовёт мамой', 'Переводила 30 дней подряд', '💅', (m) => m.streak >= 30],
-  ['Жжж, сабы готовы', '3 серии за один день', '🐝', (m) => m.bestDay >= 3],
-  ['Клавиатура дымится', '5 серий за один день', '🚀', (m) => m.bestDay >= 5],
-  ['Плед с таймкодами', '5 серий за 7 дней', '🧸', (m) => m.w >= 5],
-  ['Призрак дедлайна', '10 серий за 7 дней', '👻', (m) => m.w >= 10],
-  ['Вишенка на сабах', '10 серий за 30 дней', '🍒', (m) => m.m >= 10],
-  ['Режим турбопупс', '25 серий за 30 дней', '⚡', (m) => m.m >= 25],
-  ['Несите салфетки', 'Закончила перевод сериала', '🥹', (m) => m.closed >= 1],
-  ['Три финала, я держусь', 'Закончила перевод 3 сериалов', '🍿', (m) => m.closed >= 3],
-  ['Пока титры горячие', 'Перевела серию в день её выхода', '🌶️', (m) => m.onDay >= 1],
-  ['Сабы уже на пороге', '5 серий переведено в день их выхода', '🛎️', (m) => m.onDay >= 5],
-  ['Молчу про спойлеры', 'Перевела серию до её выхода', '🤫', (m) => m.early >= 1],
-  ['Субтитры из будущего', '5 серий переведено до выхода', '🔮', (m) => m.early >= 5],
-  ['Тихо. Подозрительно.', 'Очередь «Ждут перевода» пуста', '🧘', (m) => m.total > 0 && m.queue === 0],
-  ['Сабы в пижамке', '3 серии, отмеченные в выходные', '🧦', (m) => m.weekend >= 3],
-  ['Половинка пирожка', 'Половина сериала переведена', '🥐', (m) => m.half >= 1],
-  ['У меня их трое', 'Перевела серии в 3 разных сериалах', '💌', (m) => m.touched >= 3],
-  ['У каждого свой таймкод', 'Перевела серии в 6 разных сериалах', '💞', (m) => m.touched >= 6],
-  ['Сабы прописались', '20 дней, когда ты что-то переводила', '🪴', (m) => m.activeDays >= 20],
-  ['Паспорт в запятых', 'Перевела серии из четырёх разных стран', '🧳', (m) => m.countries >= 4],
-  ['Вернулась с печеньками', 'Вернулась к переводу после недели без отметок', '🍪', (m) => m.backAfterBreak],
-  ['Плед был в деле', 'Переводила в субботу и в следующее за ней воскресенье', '🛋️', (m) => m.fullWeekend],
-  ['Многосабочность', 'В один день перевела серии трёх разных сериалов', '🐙', (m) => m.bestMix >= 3]
-];
-const seriesPlural = new Intl.PluralRules('ru');
-const seriesWord = (count) => ({ one: 'серия', few: 'серии', many: 'серий' }[seriesPlural.select(count)] || 'серии');
-function achievementList(badges) {
-  return `<div class="ach-group"><ul class="achlist">${badges.map(([title, condition, emoji]) =>
-    `<li><button type="button" class="ac" data-condition="${esc(condition)}" aria-expanded="false">
-      <span class="ac-emoji" aria-hidden="true">${emoji}</span>
-      <span class="ac-name">${esc(title)}</span>
-    </button></li>`
-  ).join('')}</ul><p class="ach-note" aria-live="polite" hidden></p></div>`;
-}
 function renderStats() {
-  const days = {}, countries = new Set(), titlesByDay = new Map();
-  const m = { total: 0, onDay: 0, early: 0, weekend: 0, queue: $('trq').querySelectorAll('.qrow').length, half: 0, touched: 0, closed: 0 };
-  shows.forEach(s => { const t = trOf(s), log = s.tlog || {}; m.total += t.size;
-    if (t.size) {
-      m.touched++;
-      if (s.country && s.country !== 'none') countries.add(s.country);
-    }
-    if (s.totalEpisodes) { if (t.size >= s.totalEpisodes) m.closed++; if (t.size * 2 >= s.totalEpisodes) m.half++; }
-    const air = {}; generateEpisodes(s).forEach(e => { air[e.n] = e.date; });
-    t.forEach(n => {
-      const d = log[n];
-      if (!d) return;
-      days[d] = (days[d] || 0) + 1;
-      if (!titlesByDay.has(d)) titlesByDay.set(d, new Set());
-      titlesByDay.get(d).add(s.id);
-      if (air[n] === d) m.onDay++;
-      if (air[n] && d < air[n]) m.early++;
-      const wd = DramaLib.parseDate(d).getUTCDay();
-      if (wd === 0 || wd === 6) m.weekend++;
-    });
-  });
-  const today = todayStr(), todayMs = DramaLib.parseDate(today).getTime();
-  const dn = (d) => Math.round((todayMs - DramaLib.parseDate(d).getTime()) / 864e5);
-  const activeDates = Object.keys(days).filter(d => dn(d) >= 0).sort();
-  m.countries = countries.size;
-  m.backAfterBreak = activeDates.some((d, i) => i > 0 && dn(activeDates[i - 1]) - dn(d) >= 8);
-  m.fullWeekend = activeDates.some((d, i) => i > 0 && DramaLib.parseDate(d).getUTCDay() === 0 &&
-    dn(activeDates[i - 1]) - dn(d) === 1);
-  m.bestMix = Math.max(0, ...activeDates.map(d => titlesByDay.get(d).size));
-  const inLast = (k) => Object.entries(days).filter(([d]) => dn(d) >= 0 && dn(d) < k).reduce((a, [, c]) => a + c, 0);
-  m.w = inLast(7); m.m = inLast(30); m.activeDays = Object.keys(days).length; m.bestDay = Math.max(0, ...Object.values(days));
-  m.streak = 0; for (let k = days[today] ? 0 : 1; days[DramaLib.fmtDate(new Date(DramaLib.parseDate(today).getTime() - k * 864e5))]; k++) m.streak++;
-  const earned = ACH.filter(([, , , isEarned]) => isEarned(m));
-  const featured = earned.slice(-4).reverse();
-  const next = TOTAL_ACH.find(([target]) => target > m.total);
-  const remaining = next ? next[0] - m.total : 0;
-  const collectionOpen = $('stBody').querySelector('details')?.open;
+  const m = DramaLib.translationStats(shows);
+  const shortDate = d => d.slice(8, 10) + '.' + d.slice(5, 7);
+  const range = shortDate(m.weekStart) + '–' + shortDate(m.weekEnd);
   $('stBody').innerHTML = `
     <div class="stnums">
-      <div><b>${m.total}</b><span>Серий переведено всего</span></div>
-      <div><b>${m.m}</b><span>Серий за 30 дней</span></div>
-    </div>
-    <div class="ach">
-      ${earned.length ? achievementList(featured) : '<p class="ach-empty">Первая ачивка ждёт первую серию 🐣</p>'}
-      ${earned.length > 4 ? `<details${collectionOpen ? ' open' : ''}><summary>Остальные ачивки</summary>${achievementList(earned.slice(0, -4).reverse())}</details>` : ''}
-    </div>
-    ${next ? `<p class="stgoal">
-      <span>До следующей ачивки ещё ${remaining} ${seriesWord(remaining)}</span>
-      <progress aria-label="Прогресс до следующей ачивки" value="${m.total}" max="${next[0]}"></progress>
-    </p>` : ''}`;
+      <div class="stcard"><b>${m.total}</b><span>Серий переведено всего</span></div>
+      <div class="stcard"><b>${m.last30}</b><span>Серий за 30 дней</span></div>
+      <div class="stcard" title="Все серии, запланированные к переводу, отмечены «Готово»"><b>${m.completed}</b><span>Сериалов переведено</span></div>
+      <div class="stcard" title="План на календарную неделю: с понедельника по воскресенье по Минску, включая уже переведённые серии"><b>${m.weekCount}</b><span>Серий на этой неделе</span><small>${range} · пн–вс</small></div>
+    </div>`;
 }
-$('stBody').addEventListener('click', (event) => {
-  const button = event.target.closest('.ac');
-  if (!button) return;
-  const group = button.closest('.ach-group');
-  const note = group.querySelector('.ach-note');
-  const wasOpen = button.getAttribute('aria-expanded') === 'true';
-  group.querySelector('[aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
-  note.hidden = wasOpen;
-  if (wasOpen) return;
-
-  button.setAttribute('aria-expanded', 'true');
-  note.textContent = button.dataset.condition;
-});
 function renderAll() { renderHero(); renderQueue(); renderUpcoming(); renderList(); renderStats(); }
-setInterval(renderHero, 60000);
+setInterval(() => { renderHero(); renderStats(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') renderStats(); });
 
 // ---------- форма ----------
 $('country').innerHTML = '<option value="">Определить автоматически</option>' + Object.entries(COUNTRIES).map(([c, v]) => `<option value="${c}">${v[0]}</option>`).join('') + '<option value="none">Не показывать</option>';

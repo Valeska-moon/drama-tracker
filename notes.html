@@ -278,7 +278,7 @@
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<script src="lib.js?v=shows-sync-20261225"></script>
+<script src="lib.js?v=specials-20261225"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -393,6 +393,18 @@ const gState = {}; // id -> { series, ep, v: {поле: значение} }
 function genVars(tpl) { const out = [], seen = {}; String(tpl).replace(/\{\{\s*([^}=\s]+)\s*(?:=([^}]*))?\}\}/g, (m, k, d) => { if (!seen[k]) { seen[k] = 1; out.push({ k, d: (d || '').trim() }); } return m; }); return out; }
 const pad2 = (n) => String(n).padStart(2, '0');
 const showName = (s) => s.ruMain && s.ruTitle ? s.ruTitle : s.title;
+function nextGeneratorEp(s) {
+  const keys=DramaLib.specialKeys(s);
+  if(!keys.length) return Math.max(0,...(s.translated || [0]))+1;
+  for(let n=1;n<=+s.totalEpisodes;n++) if(!DramaLib.specialDone(s,n)) return n;
+  return keys.find(n=>!DramaLib.specialDone(s,n)) || keys[0];
+}
+function genEpisodeControl(n,st) {
+  const sh=activeShows.find(s=>s.id===st.series), keys=DramaLib.specialKeys(sh);
+  if(!keys.length) return `<input type="number" min="1" inputmode="numeric" data-gep="${n.id}" value="${st.ep}">`;
+  const options=Array.from({length:+sh.totalEpisodes},(_,i)=>i+1).concat(keys);
+  return `<select data-gep="${n.id}">${options.map(k=>`<option value="${k}"${+st.ep===k?' selected':''}>${DramaLib.isSpecialEpisode(sh,k)?'Спецвыпуск':k}</option>`).join('')}</select>`;
+}
 function genSt(n) {
   if (!gState[n.id]) gState[n.id] = { series: ls.get('gs_' + n.id) || '', ep: 0, v: {} };
   const st = gState[n.id];
@@ -400,7 +412,7 @@ function genSt(n) {
   const sh = activeShows.find(x => x.id === st.series) || activeShows[0];
   const sid = sh?.id || '';
   if (st.series !== sid) { st.series = sid; st.ep = 0; }
-  if (!st.ep && sh) st.ep = Math.max(0, ...(sh.translated || [0])) + 1;
+  if (sh && (!st.ep || (DramaLib.specialKeys(sh).length && +st.ep > +sh.totalEpisodes && !DramaLib.isSpecialEpisode(sh,st.ep)))) st.ep = nextGeneratorEp(sh);
   if (!st.ep) st.ep = 1; return st;
 }
 function genValues(n) {
@@ -408,7 +420,7 @@ function genValues(n) {
   genVars(n.body).forEach(({ k, d }) => {
     if (k === 'name' && sh) v[k] = sh.title.replace(/[’'`]/g, '').replace(/[^A-Za-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '') + '.E' + pad2(st.ep);
     else if (k === 'series' && sh) v[k] = sh.title.replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ').replace(/\s+/g, ' ').trim();
-    else if (k === 'title' && sh) v[k] = (sh.ruTitle || sh.title) + ' - S01E' + pad2(st.ep);
+    else if (k === 'title' && sh) v[k] = (sh.ruTitle || sh.title) + (DramaLib.isSpecialEpisode(sh,st.ep) ? ' - Спецвыпуск' : ' - S01E' + pad2(st.ep));
     else v[k] = (st.v[k] ?? d.split('|')[0] ?? '').trim();
   });
   return v;
@@ -416,7 +428,7 @@ function genValues(n) {
 function genOut(n) { const v = genValues(n); let miss = []; const text = String(n.body).replace(/\{\{\s*([^}=\s]+)\s*(?:=([^}]*))?\}\}/g, (m, k) => { if (v[k]) return n.id==='seed3' ? JSON.stringify(String(v[k])).slice(1,-1) : v[k]; miss.push(GLBL[k] || k); return '{{' + k + '}}'; }); return { text, miss: [...new Set(miss)] }; }
 function genHtml(n, editBtn) {
   const st = genSt(n), ks = genVars(n.body), auto = ks.some(x => ['name', 'title', 'series'].includes(x.k)), o = genOut(n);
-  const fields = (auto ? `<div class="gf"><label>Сериал</label><select data-gsel="${n.id}">${activeShows.map(s => `<option value="${esc(s.id)}" ${s.id === st.series ? 'selected' : ''}>${esc(showName(s))}</option>`).join('')}</select></div><div class="gf sm"><label>Серия</label><input type="number" min="1" inputmode="numeric" data-gep="${n.id}" value="${st.ep}"></div>` : '')
+  const fields = (auto ? `<div class="gf"><label>Сериал</label><select data-gsel="${n.id}">${activeShows.map(s => `<option value="${esc(s.id)}" ${s.id === st.series ? 'selected' : ''}>${esc(showName(s))}</option>`).join('')}</select></div><div class="gf sm"><label>Серия</label>${genEpisodeControl(n,st)}</div>` : '')
     + ks.filter(x => !['name', 'title', 'series'].includes(x.k)).map(x => x.d.includes('|') ? `<div class="gf sm"><label>${esc(n.id==="seed3" && x.k==="height"?"Качество":GLBL[x.k] || x.k)}</label><select data-gopt="${n.id}|${esc(x.k)}">${x.d.split('|').map(o => `<option ${o.trim() === (st.v[x.k] ?? x.d.split('|')[0]).trim() ? 'selected' : ''}>${esc(o.trim())}</option>`).join('')}</select></div>` : `<div class="gf"><label>${esc(GLBL[x.k] || x.k)}</label><input type="text" data-gin="${n.id}|${esc(x.k)}" value="${esc(st.v[x.k] ?? x.d)}" placeholder="${esc(GLBL[x.k] || x.k)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join('');
   return `<article class="note wide gen" data-id="${n.id}"><div class="nh"><h3>${hl(n.title)}</h3><div class="nact">${ordMode && !words().length ? `<button type="button" class="ib sm" data-mv="${n.id}|-1">←</button><button type="button" class="ib sm" data-mv="${n.id}|1">→</button>` : ''}${editBtn}</div></div>
     <div class="gfields">${fields}</div>
@@ -431,7 +443,10 @@ const skey = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, 
 function showOf(n) { if (n.kind === 'text' && isCap(n)) return DramaLib.showForVkCaption(n, shows); const linked = n.showId && shows.find(s => s.id === n.showId); if (linked) return linked; const k = skey(n.title), b = skey(n.body); return shows.find(s => k && (k === skey(s.ruTitle) || k === skey(s.title))) || shows.find(s => s.title && b.includes(skey(s.title) + '20')); }
 const noteVisible = (n) => {
   const show = showOf(n);
-  return !show || !finishedShows.has(show.id);
+  if(!show)return true;
+  if(n.specialEpisode && DramaLib.isSpecialEpisode(show,n.specialEpisode)) return !DramaLib.specialDone(show,n.specialEpisode);
+  if(n.kind==='text' && isCap(n) && DramaLib.specialKeys(show).length) return !mainFinished(show);
+  return !finishedShows.has(show.id);
 };
 // Меняем только номер в заголовке, чтобы сохранить описание и ручные правки.
 const formatCaption = DramaLib.formatVkCaption;
@@ -526,7 +541,7 @@ function render() {
 }
 matchMedia('(min-width: 861px)').addEventListener('change', render);
 $('grid').addEventListener('input', (e) => { const t = e.target; if (t.dataset.gep) { gState[t.dataset.gep].ep = Math.max(1, +t.value || 1); genRefresh(t.dataset.gep); } else if (t.dataset.gin) { const [id, k] = t.dataset.gin.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); } });
-$('grid').addEventListener('change', (e) => { const t = e.target; if (t.dataset.gopt) { const [id, k] = t.dataset.gopt.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); return; } if (t.dataset.gsel) { const st = gState[t.dataset.gsel]; st.series = t.value; ls.set('gs_' + t.dataset.gsel, t.value); const sh = activeShows.find(x => x.id === t.value); st.ep = sh ? Math.max(0, ...(sh.translated || [0])) + 1 : 1; const ep=t.closest("article").querySelector("[data-gep]"); if(ep) ep.value=st.ep; genRefresh(t.dataset.gsel); } });
+$('grid').addEventListener('change', (e) => { const t = e.target; if(t.dataset.gep && t.tagName==='SELECT'){gState[t.dataset.gep].ep=+t.value;genRefresh(t.dataset.gep);return;} if (t.dataset.gopt) { const [id, k] = t.dataset.gopt.split('|'); genSt({ id }); gState[id].v[k] = t.value; genRefresh(id); return; } if (t.dataset.gsel) { const st = gState[t.dataset.gsel]; st.series = t.value; ls.set('gs_' + t.dataset.gsel, t.value); const sh = activeShows.find(x => x.id === t.value); st.ep = sh ? nextGeneratorEp(sh) : 1; const ep=t.closest('article').querySelector('[data-gep]'); if(DramaLib.specialKeys(sh).length || ep?.tagName==='SELECT')render(); else if(ep)ep.value=st.ep; genRefresh(t.dataset.gsel); } });
 $('q').addEventListener('input', (e) => { q = e.target.value; render(); });
 
 $('chips').addEventListener('click', (e) => {
@@ -604,6 +619,7 @@ $('f').addEventListener('submit', (e) => {
   const i = notes.findIndex(x => x.id === n.id), original = notes[i];
   if (kind === 'text' && isCap(n)) {
     if (original?.showId) n.showId = original.showId;
+    if (original?.specialEpisode && DramaLib.isVkSpecialCaption(n.body)) n.specialEpisode = original.specialEpisode;
     if (typeof original?.custom === 'string') n.custom = original.custom;
     n.body = captionBody(n);
   }
@@ -617,11 +633,12 @@ const ADJ = { TH: 'тайский', JP: 'японская', CN: 'китайск�
 const typeText = (c) => c === 'TH' ? 'тайский лакорн / дорама' : `${ADJ[c]} дорама / лакорн`;
 let shows = [], activeShows = [], finishedShows = new Set(), autoC = {};
 // Для переводчика сериал закончен только после отметки «Готово» на финале.
-function hasFinished(show) {
+function mainFinished(show) {
   const last = Number(show.totalEpisodes);
   return Number.isSafeInteger(last) && last > 0 && Array.isArray(show.translated) &&
     show.translated.some(n => Number(n) === last);
 }
+function hasFinished(show) { return mainFinished(show) && DramaLib.specialKeys(show).every(n=>DramaLib.specialDone(show,n)); }
 let savedShows = [], showsReady = false, showsFromRepo = false;
 function readSnapshot(key) {
   try { return JSON.parse(ls.get(key) || 'null'); } catch { return null; }
@@ -637,9 +654,9 @@ function refreshNotesShows() {
   shows = Array.isArray(draft?.shows) ? (showsFromRepo ? DramaLib.mergeShowSnapshots(savedShows, draft.shows, draft.base).shows : DramaLib.mergeCachedShows(savedShows, draft)) : savedShows;
   finishedShows = new Set(shows.filter(hasFinished).map(s => s.id));
   activeShows = shows.filter(s => !finishedShows.has(s.id));
-  const select = $('gShow'), prev = select.value;
-  select.innerHTML = '<option value="">Выбери сериал</option>' + activeShows.map(s => `<option value="${esc(s.id)}">${esc(showName(s))}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
-  if (prev === '__manual' || activeShows.some(s => s.id === prev)) select.value = prev;
+  const select = $('gShow'), prev = select.value, captionShows=activeShows.filter(s=>!mainFinished(s));
+  select.innerHTML = '<option value="">Выбери сериал</option>' + captionShows.map(s => `<option value="${esc(s.id)}">${esc(showName(s))}</option>`).join('') + '<option value="__manual">Другой (вписать вручную)</option>';
+  if (prev === '__manual' || captionShows.some(s => s.id === prev)) select.value = prev;
   if (notes.length) render();
 }
 window.addEventListener('storage', e => {
@@ -670,6 +687,7 @@ $('gShow').onchange = () => {
   const s = activeShows.find(x => x.id === $('gShow').value);
   $('gTotalBox').hidden = Boolean(s);
   $('gTotal').value = s?.totalEpisodes || '';
+  if(DramaLib.specialKeys(s).length) $('gEp').max=s.totalEpisodes; else $('gEp').removeAttribute('max');
   if (!s) { gLoadCustom(); prev(); return; }
   const nextEpisode = Math.max(0, ...(s.translated || [0])) + 1;
   $('gEp').value = Math.min(nextEpisode, Number(s.totalEpisodes) || nextEpisode);
@@ -679,11 +697,12 @@ $('gShow').onchange = () => {
 let gCustom = null, gSaved = null, gEdited = false;
 const selectedCaptionShow = () => shows.find(s => s.id === $('gShow').value);
 const captionTotal = () => selectedCaptionShow()?.totalEpisodes || $('gTotal').value;
-const existingCaption = (show, title) => notes.find(n => n.kind === 'text' && isCap(n) &&
+const existingCaption = (show, title) => notes.find(n => n.kind === 'text' && isCap(n) && !DramaLib.isVkSpecialCaption(n.body) &&
   (show ? DramaLib.showForVkCaption(n, shows)?.id === show.id : gKey(n.title) === gKey(title)));
 const gKey = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
 const caption = () => {
-  const n = $('gEp').value || 1;
+  const sh=selectedCaptionShow();
+  const n = DramaLib.specialKeys(sh).length ? Math.min(+sh.totalEpisodes,Math.max(1,+$('gEp').value||1)) : ($('gEp').value || 1);
   if (gCustom) return formatCaption(gCustom, captionTotal(), n).replace(/\{\{n\}\}/g, n);
   if (gSaved) return formatCaption(gSaved, captionTotal(), n);
   const ru = $('gRu').value.trim() || $('gOrig').value.trim(), orig = $('gOrig').value.trim() || ru, d = $('gDesc').value.trim();
@@ -703,6 +722,7 @@ const gLoadCustom = () => {
 };
 ['gRu', 'gOrig', 'gYear', 'gDesc', 'gType'].forEach(i => $(i).addEventListener('input', () => { gSaved = null; prev(); }));
 ['gEp', 'gTotal'].forEach(id => $(id).addEventListener('input', () => {
+  const sh=selectedCaptionShow(); if(DramaLib.specialKeys(sh).length && +$('gEp').value>+sh.totalEpisodes) $('gEp').value=sh.totalEpisodes;
   if (gEdited) $('gPrev').value = formatCaption($('gPrev').value, captionTotal(), $('gEp').value || 1);
   prev();
 }));
@@ -711,7 +731,7 @@ $('gReset').onclick = () => { gCustom = null; gSaved = null; gEdited = false; pr
 const openGen = () => {
   const have = new Set(notes.filter(n => n.section === capSec()).map(n => n.title.toLowerCase().replace(/[^a-zа-яё0-9]+/g, '')));
   const nm = (s) => (s.ruTitle || s.title).toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
-  const fresh = activeShows.find(s => !have.has(nm(s))) || activeShows[0];
+  const candidates=activeShows.filter(s=>!mainFinished(s)); const fresh = candidates.find(s => !have.has(nm(s))) || candidates[0];
   if (fresh && !$('gShow').value) { $('gShow').value = fresh.id; $('gShow').onchange(); }
   $('gDesc').value = ''; gLoadCustom(); prev(); $('gdlg').showModal(); setTimeout(() => $('gDesc').focus(), 60);
 };

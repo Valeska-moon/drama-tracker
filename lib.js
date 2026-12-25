@@ -21,7 +21,9 @@
 
   // Подписи ВК: изменяем только номер в первой строке, не описание.
   const vkTitle = /^([^\r\n]*?)(\d+|\{\{n\}\})(?:[ \t]*\/[ \t]*(\d+))?([ \t]+серия[ \t]*\|[ \t]*Русские субтитры)/i;
-  const isVkCaption = (body) => vkTitle.test(String(body || ''));
+  const vkSpecialTitle = /^[^\r\n]+[ \t]+[—–-][ \t]+спецвыпуск[ \t]*\|[ \t]*Русские субтитры/i;
+  const isVkSpecialCaption = body => vkSpecialTitle.test(String(body || ''));
+  const isVkCaption = (body) => vkTitle.test(String(body || '')) || isVkSpecialCaption(body);
   const positiveTotal = n => Number.isSafeInteger(Number(n)) && +n > 0 ? Number(n) : 0;
   function formatVkCaption(body, total, episode) {
     return String(body || '').replace(vkTitle, (_, title, current, previousTotal, suffix) => {
@@ -42,6 +44,20 @@
     return undefined;
   }
 
+  // Спецвыпуски — отдельно от общего числа. Стабильный числовой ключ
+  // нужен только для старых отметок, имён локальных файлов и UID календаря.
+  const specialKeys = show => Object.keys(show?.specialEpisodes || {}).map(Number)
+    .filter(n => Number.isSafeInteger(n) && n > 0).sort((a,b)=>a-b);
+  const isSpecialEpisode = (show,n) => specialKeys(show).includes(Number(n));
+  const episodeLabel = (show,n) => isSpecialEpisode(show,n) ? 'спецвыпуск' : 'серия ' + n;
+  const specialDone = (show,n) => [...(show.translated || []), ...(show.noTr || [])].some(v=>+v===+n);
+  function appendSpecials(show, eps) {
+    for (const n of specialKeys(show)) {
+      const original = readEpisodeStamp(show.specialEpisodes[n]);
+      if (original) eps.push({ n, ...original, ...(readEpisodeStamp(show.overrides?.[n]) || {}), special: true });
+    }
+    return eps;
+  }
   // Возвращает [{n, date:'YYYY-MM-DD'}] для одного сериала.
   function generateEpisodes(show) {
     const total = parseInt(show.totalEpisodes, 10) || 0;
@@ -49,15 +65,15 @@
     if (hasEpisodeDates(show)) {
       // Для анонса без общего числа берём только опубликованные номера, не достраиваем график.
       const numbers = Object.keys(show.episodeDates).map(Number)
-        .filter(n => Number.isSafeInteger(n) && n > 0 && (!total || n <= total)).sort((a,b) => a-b);
+        .filter(n => Number.isSafeInteger(n) && n > 0 && (!total || n <= total) && !isSpecialEpisode(show,n)).sort((a,b) => a-b);
       for (const n of numbers) {
         const original = readEpisodeStamp(show.episodeDates[n]);
         if (!original) continue; // ещё не назначенная серия в календарь не попадает
         eps.push({ n, ...original, ...(readEpisodeStamp(show.overrides?.[n]) || {}) });
       }
-      return eps;
+      return appendSpecials(show,eps);
     }
-    if (total < 1 || !show.startDate) return eps;
+    if (total < 1 || !show.startDate) return appendSpecials(show,eps);
 
     const skip = new Set(show.skipDates || []);
     const batch = Math.max(1, parseInt(show.premiereBatch, 10) || 1); // сколько серий в день премьеры
@@ -103,7 +119,7 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) e.date = d;
       if (t && /^\d{1,2}:\d{2}$/.test(t)) e.time = t;
     }
-    return eps;
+    return appendSpecials(show,eps.filter(e=>!isSpecialEpisode(show,e.n)));
   }
 
   function episodeReleaseMs(show, episode) {
@@ -126,7 +142,7 @@
     for (const show of shows) {
       const count = positiveTotal(show.totalEpisodes);
       const published = new Set(generateEpisodes(show).map(e => e.n));
-      const validN = n => Number.isSafeInteger(n) && n >= 1 && (count ? n <= count : published.has(n));
+      const validN = n => Number.isSafeInteger(n) && n >= 1 && (isSpecialEpisode(show,n) || (count ? n <= count : published.has(n)));
       const translated = new Set((show.translated || []).map(Number).filter(validN));
       const excluded = new Set((show.noTr || []).map(Number).filter(validN));
       total += translated.size;
@@ -134,9 +150,9 @@
         const d = show.tlog?.[n];
         if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= last30Start && d <= today) last30++;
       }
-      const intended = count - excluded.size;
+      const intended = count - [...excluded].filter(n=>n<=count&&!isSpecialEpisode(show,n)).length;
       let done = 0;
-      for (const n of translated) if (!excluded.has(n)) done++;
+      for (const n of translated) if (n<=count && !isSpecialEpisode(show,n) && !excluded.has(n)) done++;
       if (count && intended > 0 && done === intended) completed++;
       for (const e of generateEpisodes(show)) {
         if (!excluded.has(e.n) && e.date >= weekStart && e.date <= weekEnd) weekCount++;
@@ -187,9 +203,9 @@
     for (const show of shows) {
       for (const e of generateEpisodes(show)) {
         const title = show.ruMain && show.ruTitle ? show.ruTitle : show.title;
-        const numbered = 'серия ' + e.n + (positiveTotal(show.totalEpisodes) ? '/' + show.totalEpisodes : '');
+        const numbered = e.special ? 'спецвыпуск' : 'серия ' + e.n + (positiveTotal(show.totalEpisodes) ? '/' + show.totalEpisodes : '');
         if (!e.time && show.time === '') {
-          const label = e.n === 1 ? 'премьера, серия 1' : numbered;
+          const label = !e.special && e.n === 1 ? 'премьера, серия 1' : numbered;
           L.push('BEGIN:VEVENT', `UID:${show.id}-ep${e.n}@drama-tracker`, `DTSTAMP:${stamp}`,
             'DTSTART;VALUE=DATE:' + e.date.replace(/-/g,''),
             'DTEND;VALUE=DATE:' + fmtDate(addDays(parseDate(e.date),1)).replace(/-/g,''),
@@ -218,7 +234,7 @@
           ...(desc ? [`DESCRIPTION:${esc(desc)}`] : []),
           'BEGIN:VALARM',
           'ACTION:DISPLAY',
-          `DESCRIPTION:${esc(`Через час: ${show.ruMain && show.ruTitle ? show.ruTitle : show.title}, серия ${e.n}`)}`,
+          `DESCRIPTION:${esc(`Через час: ${show.ruMain && show.ruTitle ? show.ruTitle : show.title}, ${episodeLabel(show,e.n)}`)}`,
           `TRIGGER:-PT${REMIND_MINUTES}M`,
           'END:VALARM',
           'END:VEVENT'
@@ -274,6 +290,17 @@
       const l = lm.get(id), r = rm.get(id);
       // Без базовой версии нельзя считать отсутствующий id удалённым.
       const show = Array.isArray(base) ? merge(bm.get(id),l,r,id,'') : (l && r ? { ...r, ...l } : l || r);
+      // Старый lastSave/черновик до разделения спецвыпуска может ещё считать его
+      // обычной серией. Не возвращаем старый знаменатель при такой миграции.
+      const keys=specialKeys(r);
+      if(show && r && l && !Array.isArray(base) && keys.length && !specialKeys(l).length &&
+         +l.totalEpisodes===+r.totalEpisodes+keys.length && keys.every(n=>n>+r.totalEpisodes&&n<=+l.totalEpisodes)) {
+        show.totalEpisodes=r.totalEpisodes;
+        if(hasEpisodeDates(show)){
+          show.episodeDates={...show.episodeDates};
+          keys.forEach(n=>delete show.episodeDates[n]);
+        }
+      }
       if (show) result.push(show);
     }
     return { shows: result, conflicts: [...new Set(conflicts)] };
@@ -290,7 +317,7 @@
     return result.filter(s=>!removed.has(s.id));
   }
 
-  const api = { mergeCachedShows, mergeShowSnapshots, generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
+  const api = { specialKeys, isSpecialEpisode, episodeLabel, specialDone, isVkSpecialCaption, mergeCachedShows, mergeShowSnapshots, generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

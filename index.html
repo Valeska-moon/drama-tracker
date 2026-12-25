@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0809">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark">
-<meta name="build" content="20261225-shows-sync">
+<meta name="build" content="20261225-specials">
 <title>Lumera Subs · график серий</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -345,6 +345,10 @@
   .tl.past { opacity: .45; }
   .tl.nx { background: var(--pink); border-color: var(--pink); color: var(--deep); }
   .tl.nx em { color: #5a2f47; }
+  .specialRow { margin-top:12px; padding:12px; border:1px solid var(--line); border-radius:13px; background:var(--glass); }
+  .sphead, .spactions { display:flex; flex-wrap:wrap; gap:7px 12px; align-items:center; }
+  .sphead b { color:var(--pink); } .sphead small, .spcompact { color:var(--ash); font-size:12px; }
+  .spactions { margin-top:8px; } .spcompact { margin-top:4px; }
   .srx .acts { margin-top: 14px; }
   .srx .srl { margin-top: 14px; gap: 6px 16px; }
   .srx .srl + .acts { margin-top: 12px; }
@@ -649,7 +653,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=shows-sync-20261225"></script>
+<script src="lib.js?v=specials-20261225"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -696,9 +700,12 @@ const matvUrl = (s) => okUrl(s.matvUrl) || okUrl(autoL[s.id]);
 const mkvUrl = (s) => okUrl(s.mkvUrl);
 let caps = [], casts = [], allNotes = [];
 const nrm = (t) => String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, '');
-const capOf = (s) => caps.find(c => DramaLib.showForVkCaption(c, shows)?.id === s.id);
+const capOf = (s,n) => caps.find(c => DramaLib.showForVkCaption(c, shows)?.id === s.id &&
+  (DramaLib.isSpecialEpisode(s,n) ? +c.specialEpisode === +n : !DramaLib.isVkSpecialCaption(c.body)));
+const episodeLabel = DramaLib.episodeLabel;
+const epBadge = (s,n) => DramaLib.isSpecialEpisode(s,n) ? 'СП' : n;
 const castOf = (s) => { const ks = [s.ruTitle, s.title].map(nrm).filter(k => k.length >= 4); return casts.find(c => { const t = nrm(c.title); return ks.some(k => t === k || t.includes(k) || k.includes(t)); }); };
-const capLink = (s, full) => { const c = capOf(s); return c ? `<a class="sl cap" href="notes.html?note=${esc(c.id)}" title="Подпись к видео">${full ? 'Подпись к видео' : '✎'}</a>` : ''; };
+const capLink = (s, full, n) => { const c = capOf(s,n); return c ? `<a class="sl cap" href="notes.html?note=${esc(c.id)}" title="Подпись к видео">${full ? 'Подпись к видео' : '✎'}</a>` : ''; };
 const linkBtns = (s, cls = 'sl') => [[matvUrl(s), 'Субтитры'], [mkvUrl(s), 'Скачать видео']].filter(l => l[0]).map(l => `<a class="${cls}" href="${esc(l[0])}" target="_blank" rel="noopener noreferrer">${l[1]}<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`).join('');
 const cname = (s) => (COUNTRIES[countryOf(s)] || [''])[0];
 const mainName = (s) => (s.ruMain && s.ruTitle ? s.ruTitle : s.title);
@@ -734,7 +741,7 @@ function short(dateStr) { const d = new Date(dateStr + 'T00:00:00Z'); return `${
 const yday = () => fmtDate(new Date(DramaLib.parseDate(todayStr()).getTime() - 864e5));
 function migrateTr(s) { // перенос старых отметок: финалу всегда нужно явное «Готово»
   if (Array.isArray(s.translated)) return false;
-  const y = yday(); s.translated = generateEpisodes(s).filter(e => e.date < y && +e.n !== +s.totalEpisodes).map(e => +e.n); return true;
+  const y = yday(); s.translated = generateEpisodes(s).filter(e => !e.special && e.date < y && +e.n !== +s.totalEpisodes).map(e => +e.n); return true;
 }
 const skOf = (s) => new Set((s.noTr || []).map(Number));
 const trOf = (s) => new Set((s.translated || []).map(Number));
@@ -744,7 +751,7 @@ function setTr(id, n, on) {
 }
 function markTranslated(id, n) {
   const s = shows.find(x => x.id === id); setTr(id, n, true); undoActive = true;
-  toast(`«${mainName(s)}», серия ${n} переведена`, 'ok', 7000, 'Отменить', () => { setTr(id, n, false); toast('Возвращено в очередь', 'ok', 2000); });
+  toast(`«${mainName(s)}», ${episodeLabel(s,n)} ${DramaLib.isSpecialEpisode(s,n)?'переведён':'переведена'}`, 'ok', 7000, 'Отменить', () => { setTr(id, n, false); toast('Возвращено в очередь', 'ok', 2000); });
 }
 function relDay(ds) { const d = Math.round((DramaLib.parseDate(todayStr()) - DramaLib.parseDate(ds)) / 864e5); return d <= 0 ? 'вышла сегодня' : d === 1 ? 'вышла вчера' : `вышла ${d} дн. назад`; }
 function renderQueue() {
@@ -752,16 +759,16 @@ function renderQueue() {
   shows.forEach(s => { const t = trOf(s), sk = skOf(s); generateEpisodes(s).forEach(e => { if (epMs(s, e) <= now && !t.has(+e.n)) { if (sk.has(+e.n)) skipped.push({ s, e }); else q.push({ s, e, ms: epMs(s, e) }); } }); });
   q.sort((a, b) => a.ms - b.ms);
   $('trSec').hidden = !q.length; $('trN').textContent = q.length ? '· ' + q.length : '';
-  $('trq').innerHTML = q.map(x => `<div class="row q qrow" data-qs="${x.s.id}" data-qn="${x.e.n}">${thumb(x.s, x.e.n)}
+  $('trq').innerHTML = q.map(x => `<div class="row q qrow" data-qs="${x.s.id}" data-qn="${x.e.n}">${thumb(x.s, epBadge(x.s,x.e.n))}
     <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span>
-    <span class="t"><span class="qd">${relDay(x.e.date)}</span><i class="tsep"></i><b class="te">серия ${x.e.n}</b></span><span class="ra"><button type="button" class="btn small main" data-trd="${x.s.id}|${x.e.n}" title="Отметить как переведённое">Готово</button><button type="button" class="skipx" data-trs="${x.s.id}|${x.e.n}" title="Не буду переводить эту серию">не буду</button></span></div>`).join('');
+    <span class="t"><span class="qd">${x.e.special ? relDay(x.e.date).replace('вышла','вышел') : relDay(x.e.date)}</span><i class="tsep"></i><b class="te">${episodeLabel(x.s,x.e.n)}</b></span><span class="ra"><button type="button" class="btn small main" data-trd="${x.s.id}|${x.e.n}" title="Отметить как переведённое">Готово</button><button type="button" class="skipx" data-trs="${x.s.id}|${x.e.n}" title="Не буду переводить эту серию">не буду</button></span></div>`).join('');
 }
 $('trq').addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-trd]'); if (b) { const [id, n] = b.dataset.trd.split('|'); markTranslated(id, n); return; }
   const sx = ev.target.closest('[data-trs]');
   if (sx) { const on = !!sx.dataset.trs, [id, n] = (sx.dataset.trs || sx.dataset.trb).split('|'), s = shows.find(x => x.id === id); if (!s) return;
     const set = (v) => { const k = skOf(s); v ? k.add(+n) : k.delete(+n); s.noTr = [...k].sort((a, b) => a - b); markDirty(); renderAll(); };
-    set(on); if (on) toast(`«${mainName(s)}», серия ${n}: не буду переводить`, 'ok', 6000, 'Отменить', () => set(false)); return; }
+    set(on); if (on) toast(`«${mainName(s)}», ${episodeLabel(s,n)}: не буду переводить`, 'ok', 6000, 'Отменить', () => set(false)); return; }
   if (ev.target.closest('a, button')) return;
   if (String(window.getSelection()).trim()) return; // выделяет текст, чтобы скопировать, — не открываем окно
   const r = ev.target.closest('[data-qs]'); if (r) openQuick(r.dataset.qs, r.dataset.qn);
@@ -769,9 +776,9 @@ $('trq').addEventListener('click', (ev) => {
 async function copyText(t, msg) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(msg, 'ok', 1800); }
 function openQuick(id, n) {
   const sh = shows.find(x => x.id === id); if (!sh) return;
-  const cap = capOf(sh), cs = castOf(sh), folder = String(sh.title).replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ');
+  const cap = capOf(sh,n), cs = castOf(sh), folder = String(sh.title).replace(/’/g, "'").replace(/[\/\\:"`$]+/g, ' ');
   const capText = cap ? DramaLib.formatVkCaption(cap.body, sh.totalEpisodes, n) : '', i = capText.indexOf('\n\n');
-  $('qdTitle').textContent = mainName(sh); $('qdSub').innerHTML = `серия ${n}${sh.title !== mainName(sh) ? `<small class="qen">${esc(sh.title)}</small>` : ''}`;
+  $('qdTitle').textContent = mainName(sh); $('qdSub').innerHTML = `${episodeLabel(sh,n)}${sh.title !== mainName(sh) ? `<small class="qen">${esc(sh.title)}</small>` : ''}`;
   const ic = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   $('qdBody').innerHTML = cap ? [[capText.slice(0, i < 0 ? undefined : i), 't', 'Название'], [i < 0 ? '' : capText.slice(i + 2), 'r', 'Описание']].filter(c => c[0]).map(c => `<div class="qcell${c[1] === 'r' ? ' long' : ''}" data-q="${c[1]}" title="Скопировать"><span>${esc(c[0])}</span><i>${ic}</i></div>`).join('') : `<p class="hint">Подписи для этого сериала ещё нет. Создай её в заметках.</p>`;
   $('qdBody').onclick = (e) => { const k = e.target.closest('[data-q]'); if (!k) return; const q = k.dataset.q;
@@ -818,10 +825,10 @@ function renderHero() {
   }
   $('hero').className = 'hero';
   $('hero').innerHTML = `${orb}<div class="htext"><h2 class="name"><span class="hero-title">${heroTitle(mainName(next.s))}</span><span class="hero-countdown">${val}</span></h2>
-    <div class="meta2"><div class="mc"><i>Серия</i><b>${next.e.n}${next.s.totalEpisodes ? ` из ${next.s.totalEpisodes}` : ''}</b></div><div class="mc"><i>Когда</i><b>${heroWhen(next.e.date)}</b></div><div class="mc"><i>Время</i><b>${next.e.time || next.s.time}</b></div><button type="button" class="heroarrow" data-goto="${next.e.date}" aria-label="Перейти к списку серий" title="К списку серий"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+    <div class="meta2"><div class="mc"><i>${next.e.special?'Выпуск':'Серия'}</i><b>${next.e.special ? 'Спецвыпуск' : next.e.n + (next.s.totalEpisodes ? ` из ${next.s.totalEpisodes}` : '')}</b></div><div class="mc"><i>Когда</i><b>${heroWhen(next.e.date)}</b></div><div class="mc"><i>Время</i><b>${next.e.time || next.s.time}</b></div><button type="button" class="heroarrow" data-goto="${next.e.date}" aria-label="Перейти к списку серий" title="К списку серий"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
     ${epButtons(next.s, next.e.n)}</div>`;
 }
-const episodeDateAction = (s, n) => DramaLib.hasEpisodeDates(s)
+const episodeDateAction = (s, n) => DramaLib.isSpecialEpisode(s,n) || DramaLib.hasEpisodeDates(s)
   ? '<button type="button" class="skipb" data-move="' + esc(s.id) + '|' + n + '">Дата выхода</button>'
   : '<button type="button" class="skipb" data-skip="' + esc(s.id) + '|' + n + '" title="Серия не выйдет, график сдвинется">не выйдет</button>';
 const epButtons = (s, n) => '<span class="ra">' + episodeDateAction(s, n) + '</span>';
@@ -843,12 +850,12 @@ function renderSub() {
 
 // ---------- списки ----------
 const rowHtml = (x, withBtns = true) => {
-  const eps = x.group || [x], n = eps.map(g => g.e.n), lab = episodeRange(n);
+  const eps = x.group || [x], n = eps.map(g => g.e.n), lab = x.e.special ? 'СП' : episodeRange(n);
   const upc = eps.find(g => upcomingNow(g)) || x;
   return `<div class="row">${thumb(x.s, lab)}
-  <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span><span class="t"><span>${x.e.time || x.s.time || 'Время уточняется'}</span><i class="tsep"></i><b class="te">${n.length > 1 ? `серии ${lab}` : `серия ${lab}`}</b></span>${withBtns ? epButtons(x.s, upc.e.n) : ''}</div>`;
+  <span class="n"><b>${cname(x.s) ? flagSvg(countryOf(x.s), 16, 'sm') : ''}${esc(mainName(x.s))}</b>${subName(x.s) ? `<small class="sn">${esc(subName(x.s))}</small>` : ''}${linkBtns(x.s) ? `<span class="alinks">${linkBtns(x.s)}</span>` : ''}</span><span class="t"><span>${x.e.time || x.s.time || 'Время уточняется'}</span><i class="tsep"></i><b class="te">${x.e.special ? 'спецвыпуск' : n.length > 1 ? `серии ${lab}` : `серия ${lab}`}</b></span>${withBtns ? epButtons(x.s, upc.e.n) : ''}</div>`;
 };
-const groupDay = (list) => { const out = []; list.forEach(x => { const g = out.find(o => o.s.id === x.s.id); if (g) g.group.push(x); else out.push({ ...x, group: [x] }); }); return out; };
+const groupDay = (list) => { const out = []; list.forEach(x => { const g = out.find(o => o.s.id === x.s.id && Boolean(o.e.special)===Boolean(x.e.special)); if (g) g.group.push(x); else out.push({ ...x, group: [x] }); }); return out; };
 function agArrows() {
   const sc = document.querySelector('.agenda'); if (!sc) return;
   const l = document.querySelector('.agarr.l'), r = document.querySelector('.agarr.r');
@@ -864,12 +871,12 @@ function renderUpcoming() {
   if (view === 'cal') return renderCal();
   const items = allEpisodes().filter(upcomingNow);
   if (!items.length) { $('upcoming').innerHTML = '<p class="hint">Здесь появятся ближайшие серии.</p>'; return; }
-  const groups = []; items.forEach(x => { let g = groups.find(g => g.s.id === x.s.id && g.date === x.e.date); if (!g) groups.push(g = { s: x.s, date: x.e.date, eps: [] }); g.eps.push(x); });
+  const groups = []; items.forEach(x => { let g = groups.find(g => g.s.id === x.s.id && g.date === x.e.date && g.special===Boolean(x.e.special)); if (!g) groups.push(g = { s: x.s, date: x.e.date, special:Boolean(x.e.special), eps: [] }); g.eps.push(x); });
   const shortDay = (ds) => { const d = new Date(ds + 'T00:00:00Z'), diff = Math.round((d - new Date(todayStr() + 'T00:00:00Z')) / 864e5);
     return diff === 0 ? 'Сегодня' : diff === 1 ? 'Завтра' : `${DAYN[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTH[d.getUTCMonth()].slice(0, 3)}`; };
-  const cards = groups.slice(0, 12).map(g => { const cv = coverSrc(g.s), f = g.eps[0], dn = g.eps.every(x => trOf(g.s).has(+x.e.n)), n = g.eps.map(x => x.e.n), lab = episodeRange(n);
+  const cards = groups.slice(0, 12).map(g => { const cv = coverSrc(g.s), f = g.eps[0], dn = g.eps.every(x => trOf(g.s).has(+x.e.n)), n = g.eps.map(x => x.e.n), lab = g.special ? 'СП' : episodeRange(n);
     return `<article class="acard${dn ? ' dn' : ''}"><div class="apic" style="${cv ? bgi(cv) : 'background:' + showColor(g.s)}">${cv ? '' : `<u>${esc([...mainName(g.s).trim()][0] || '')}</u>`}<span>${shortDay(g.date)}</span>${flagSvg(countryOf(g.s), 26, 'af')}<b>${lab}</b></div>
-      <div class="abody"><div class="atitle">${esc(mainName(g.s))}${subName(g.s) ? `<small class="sn">${esc(subName(g.s))}</small>` : ''}</div><div class="atime"><span>${f.e.time || g.s.time || 'Время уточняется'}${n.length > 1 ? ` · серии ${lab}` : ` · серия ${lab}`}</span>${capLink(g.s, false)}</div><div class="alinks">${linkBtns(g.s)}</div></div><span class="ra"><button type="button" class="btn small ${dn ? 'ghost' : 'main'}" data-trg="${g.s.id}|${n.join(',')}" title="${dn ? 'Снять отметку' : 'Отметить как переведённое'}">${dn ? '✓ Переведено' : 'Готово'}</button>${dn ? '' : episodeDateAction(g.s, f.e.n)}</span></article>`; }).join('');
+      <div class="abody"><div class="atitle">${esc(mainName(g.s))}${subName(g.s) ? `<small class="sn">${esc(subName(g.s))}</small>` : ''}</div><div class="atime"><span>${f.e.time || g.s.time || 'Время уточняется'}${g.special ? ' · спецвыпуск' : n.length > 1 ? ` · серии ${lab}` : ` · серия ${lab}`}</span>${capLink(g.s, false, f.e.n)}</div><div class="alinks">${linkBtns(g.s)}</div></div><span class="ra"><button type="button" class="btn small ${dn ? 'ghost' : 'main'}" data-trg="${g.s.id}|${n.join(',')}" title="${dn ? 'Снять отметку' : 'Отметить как переведённое'}">${dn ? '✓ Переведено' : 'Готово'}</button>${dn ? '' : episodeDateAction(g.s, f.e.n)}</span></article>`; }).join('');
   const chev = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   $('upcoming').innerHTML = `<div class="agwrap"><button type="button" class="agarr l" data-ag="-1" aria-label="Назад" hidden>${chev('M15 5l-7 7 7 7')}</button><div class="agenda">${cards}</div><button type="button" class="agarr r" data-ag="1" aria-label="Дальше" hidden>${chev('M9 5l7 7-7 7')}</button></div><div class="agbtns"><button type="button" class="btn small" data-view="cal">Открыть календарь</button></div>`;
   agArrows();
@@ -888,11 +895,11 @@ function renderCal() {
   for (let i = 0; i < count; i++) {
     const d = new Date(base + i * 864e5), ds = fmtDate(d), list = by[ds] || [];
     // одна плитка на сериал: если в день выходит несколько серий, на плитке номера «5–7»
-    const groups = []; list.forEach(x => { let g = groups.find(g => g.s.id === x.s.id); if (!g) groups.push(g = { s: x.s, eps: [] }); g.eps.push(x); });
-    const rng = (a) => { const n = a.map(x => x.e.n).sort((p, q) => p - q); return n.length === 1 ? n[0] : n.every((v, k) => k === 0 || v === n[k - 1] + 1) ? n[0] + '–' + n[n.length - 1] : n.join(','); };
+    const groups = []; list.forEach(x => { let g = groups.find(g => g.s.id === x.s.id && g.special===Boolean(x.e.special)); if (!g) groups.push(g = { s: x.s, special:Boolean(x.e.special), eps: [] }); g.eps.push(x); });
+    const rng = (a) => { if(a[0]?.e.special)return 'СП'; const n = a.map(x => x.e.n).sort((p, q) => p - q); return n.length === 1 ? n[0] : n.every((v, k) => k === 0 || v === n[k - 1] + 1) ? n[0] + '–' + n[n.length - 1] : n.join(','); };
     const gv = groups.length > 4 ? groups.slice(0, 3) : groups;
     const minis = gv.map(g => { const cv = coverSrc(g.s), past = g.eps.every(x => x.ms < now);
-      return `<span class="tile${past ? ' past' : ''}${cv ? '' : ' nocv'}" style="${cv ? bgi(cv) : 'background:' + showColor(g.s)}" title="${esc(mainName(g.s))}">${cv ? '' : `<u>${esc([...mainName(g.s).trim()][0] || '')}</u>`}<b>${rng(g.eps)}</b></span>`; }).join('')
+      return `<span class="tile${past ? ' past' : ''}${cv ? '' : ' nocv'}" style="${cv ? bgi(cv) : 'background:' + showColor(g.s)}" title="${esc(mainName(g.s)+(g.special?' — Спецвыпуск':''))}">${cv ? '' : `<u>${esc([...mainName(g.s).trim()][0] || '')}</u>`}<b>${rng(g.eps)}</b></span>`; }).join('')
       + (groups.length > 4 ? `<span class="more">+${groups.length - 3}</span>` : '');
     const label = list.length ? `, серий: ${list.length}` : '';
     cells += `<button type="button" class="cell${!weeks && d.getUTCMonth() !== calM ? ' out' : ''}${ds === t ? ' today' : ''}${ds === calSel ? ' sel' : ''}" data-date="${ds}" aria-label="${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}${label}"><span class="d">${d.getUTCDate()}</span><span class="minis n${Math.min(groups.length, 4)}" style="--c:${groups.length > 1 ? 2 : 1}">${minis}</span></button>`;
@@ -939,24 +946,30 @@ $('upcoming').addEventListener('click', (ev) => {
 const tileDate = (ds) => { const d = new Date(ds + 'T00:00:00Z'); return `<span>${DAYN[d.getUTCDay()]}</span><u> · </u><span>${d.getUTCDate()} ${MON3[d.getUTCMonth()]}</span>`; };
 let lf = 'run', lq = '', openId = null; const tw = {};
 const tilesN = () => matchMedia('(max-width: 640px)').matches ? 4 : 6;
+function specialRow(s,e,now) {
+  const tr=trOf(s).has(+e.n), skip=skOf(s).has(+e.n), aired=epMs(s,e)<=now;
+  const state=tr ? 'Переведён' : skip ? 'Не переводить' : aired ? 'Вышел' : 'Запланирован';
+  return `<div class="specialRow"><div class="sphead"><b>Спецвыпуск</b><span>${short(e.date)} · ${e.time || s.time || 'Время уточняется'}</span><small>${state}</small></div><div class="spactions">${capLink(s,true,e.n)}${episodeDateAction(s,e.n)}${aired || tr || skip ? `<button type="button" class="btn small ${tr?'ghost':'main'}" data-sptr="${s.id}|${e.n}">${tr?'✓ Переведён':'Готово'}</button><button type="button" class="skipx" data-spskip="${s.id}|${e.n}">${skip?'Вернуть в перевод':'не буду'}</button>`:''}</div></div>`;
+}
 function renderList() {
   document.querySelectorAll('#lf button').forEach(b => b.classList.toggle('on', b.dataset.f === lf));
   if (!shows.length) { $('list').innerHTML = '<p class="hint">Список пуст. Нажмите «Добавить сериал».</p>'; return; }
   const now = Date.now(), N = tilesN(), q = lq.trim().toLowerCase();
-  const info = shows.map(s => { const eps = generateEpisodes(s), aired = eps.filter(e => epMs(s, e) <= now).length, tset = trOf(s), trN = eps.filter(e => epMs(s, e) <= now && tset.has(+e.n)).length; return { s, eps, aired, trN, tset, done: +s.totalEpisodes > 0 && eps.length > 0 && aired === (DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length) }; });
+  const info = shows.map(s => { const all = generateEpisodes(s), eps = all.filter(e=>!e.special), specials = all.filter(e=>e.special), aired = eps.filter(e => epMs(s, e) <= now).length, tset = trOf(s), trN = eps.filter(e => epMs(s, e) <= now && tset.has(+e.n)).length; return { s, eps, specials, aired, trN, tset, done: +s.totalEpisodes > 0 && eps.length > 0 && aired === (DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length) && specials.every(e=>epMs(s,e)<=now) }; });
   const nRun = info.filter(i => !i.done).length, nDone = info.length - nRun;
   document.querySelector('#lf [data-f="run"]').textContent = `Выходят · ${nRun}`;
   document.querySelector('#lf [data-f="done"]').textContent = `Вышли · ${nDone}`;
   const vis = info.filter(i => (lf === 'all' || (lf === 'done') === i.done) && (!q || [i.s.title, i.s.ruTitle, ...(Array.isArray(i.s.ruAliases) ? i.s.ruAliases : []), ...(Array.isArray(i.s.alternateTitles) ? i.s.alternateTitles : []), i.s.siteName, cname(i.s)].join(' ').toLowerCase().includes(q)));
   if (!vis.length) { $('list').innerHTML = `<p class="hint">${q ? 'Ничего не нашлось.' : lf === 'done' ? 'Завершённых сериалов пока нет.' : 'Сейчас нет идущих сериалов.'}</p>`; return; }
-  const cards = vis.map(({ s, eps, aired, trN, tset, done }) => {
+  const cards = vis.map(({ s, eps, specials, aired, trN, tset, done }) => {
     const tot = DramaLib.hasEpisodeDates(s) ? +s.totalEpisodes : eps.length, isOpen = openId === s.id;
     const days = (s.weekdays && s.weekdays.length ? ORDER.filter(d => s.weekdays.includes(d)) : []);
-    const ne = eps.find(e => epMs(s, e) > now) || eps[eps.length - 1];
+    const ordered=specials.length?[...eps,...specials].sort((a,b)=>epMs(s,a)-epMs(s,b)):eps;
+    const ne = ordered.find(e => epMs(s,e)>now) || ordered.at(-1);
     const dayTxt = ne ? (() => { const d = new Date(ne.date + 'T00:00:00Z'); return `${DAYFULL[d.getUTCDay()].toLowerCase()}, ${d.getUTCDate()} ${MONTH[d.getUTCMonth()]}`; })() : days.map(d => DAYN[d]).join(', ');
     const edits = [
       ...(s.skipDates || []).map(d => `<span class="chip">пропуск ${short(d)}<button data-us="${s.id}|${d}" aria-label="Убрать пропуск">✕</button></span>`),
-      ...Object.entries(s.overrides || {}).map(([n, v]) => `<span class="chip">серия ${esc(n)} → ${esc(v)}<button data-uo="${s.id}|${n}" aria-label="Убрать перенос">✕</button></span>`),
+      ...Object.entries(s.overrides || {}).map(([n, v]) => `<span class="chip">${esc(episodeLabel(s,n))} → ${esc(v)}<button data-uo="${s.id}|${n}" aria-label="Убрать перенос">✕</button></span>`),
     ];
     const aliases=[...(s.ruAliases || []), ...(s.alternateTitles || [])];
     let body = '';
@@ -967,6 +980,7 @@ function renderList() {
         <div class="trow"><button class="tarr" data-win="${s.id}|-1" aria-label="Раньше" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
           <div class="tiles" style="--n:${N}" data-ref="${Math.max(0, ref - (matchMedia('(max-width: 640px)').matches ? 0 : 2))}" data-sid="${s.id}">${eps.map((e, idx) => { const past = idx < nxI || nxI < 0, t = tset.has(+e.n); return `<div class="tl ${past ? 'past' : idx === nxI ? 'nx' : ''}${past && t ? ' tr' : ''}${past && !t ? ' wait' : ''}"${past ? ` data-tr="${s.id}|${e.n}" title="${t ? 'Переведена: нажмите, чтобы снять отметку' : 'Нажмите, когда переведёте'}"` : ''}><strong>${e.n}</strong><em>${tileDate(e.date)}</em></div>`; }).join('')}</div>
           <button class="tarr" data-win="${s.id}|1" aria-label="Позже" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        ${specials.map(e=>specialRow(s,e,now)).join('')}
          ${s.releaseNote ? '<p class="hint">' + esc(s.releaseNote) + '</p>' : ''}
         ${aliases.length ? '<p class="hint">Другие названия: ' + aliases.map(esc).join(' / ') + '</p>' : ''}
         ${s.ruWorkingTitle && s.ruTitle ? '<p class="hint">Русское название рабочее.</p>' : ''}
@@ -981,7 +995,7 @@ function renderList() {
         <div class="srm"><div class="srn">${esc(mainName(s))}<small${subName(s) ? '' : ' class="ph" aria-hidden="true"'}>${subName(s) ? esc(subName(s)) : '&nbsp;'}</small></div>
           <div class="srcols">${cname(s) ? `<span class="cn">${flagSvg(countryOf(s), 15)}${cname(s)}</span>` : ''}${dayTxt ? `<span>${dayTxt}</span>` : ''}<span>${esc(s.time)}</span></div>
           ${tot ? `<div class="bar"><i class="a" style="width:${Math.round(aired / tot * 100)}%"></i><i style="width:${Math.round(trN / tot * 100)}%"></i></div>` : ''}
-          <div class="prog"><span>${done ? 'Все серии вышли' : tot ? `Вышло ${aired} из ${tot}` : !eps.length ? 'Дата и число серий уточняются' : `Вышло ${aired} · всего пока неизвестно`}</span><i class="psep"></i><span>переведено ${trN}</span></div></div>
+          <div class="prog"><span>${done ? 'Все серии вышли' : tot ? `Вышло ${aired} из ${tot}` : !eps.length ? 'Дата и число серий уточняются' : `Вышло ${aired} · всего пока неизвестно`}</span><i class="psep"></i><span>переведено ${trN}</span></div>${specials.length?'<div class="spcompact">+ '+specials.length+' спецвыпуск'+(specials.length>1?'а':'')+'</div>':''}</div>
         <svg class="srch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </div>${body}</article>`;
   });
@@ -1033,7 +1047,7 @@ function weeklyTail(entries,n,date,total){
 function resetReleases(show){
   releaseUndo=[];monthCount=0;
   const dates=[],times={};
-  if(show)for(const e of generateEpisodes(show)){dates[e.n-1]=e.date;if(e.time)times[e.n]=e.time;}
+  if(show)for(const e of generateEpisodes(show).filter(e=>!e.special)){dates[e.n-1]=e.date;if(e.time)times[e.n]=e.time;}
   const total=releaseTotal(),start=$('start').value;
   const first=show?Math.max(2,Math.max(0,...trOf(show))+1):2;
   releases={dates,times,total,start,next:Math.min(first,total+1),changed:false};
@@ -1169,7 +1183,7 @@ $('coverFile').onchange = async () => {
 };
 function resetForm() {
   editing=null;pendingCover=null;$('f').reset();setCoverPrev('');
-  for(const id of ['time','start','total']) $(id).required=true;
+  for(const id of ['time','start','total']) $(id).required=true; $('total').max=200;
   $('f').querySelectorAll('details').forEach(el=>el.open=false);
   resetReleases();
   $('formTitle').textContent='Новый сериал';$('saveBtn').textContent='Добавить сериал';
@@ -1187,7 +1201,7 @@ function nextReleaseDate(s, from) {
 }
 function skipEpisode(id, n) {
   const { s, e } = epOf(id, n);
-  if (!s || !e || DramaLib.hasEpisodeDates(s)) return;
+  if (!s || !e || e.special || DramaLib.hasEpisodeDates(s)) return;
   const snap = JSON.stringify({ startDate: s.startDate, skipDates: s.skipDates || [], overrides: s.overrides || {} });
   s.overrides = s.overrides || {};
   let date = e.date;
@@ -1206,9 +1220,9 @@ function skipEpisode(id, n) {
 let mvTarget = null;
 function openMove(id, n) {
   const { s, e } = epOf(id, n); mvTarget = { id, n };
-  $('mvTitle').textContent = `${mainName(s)}, серия ${n}`;
+  $('mvTitle').textContent = `${mainName(s)}, ${episodeLabel(s,n)}`;
   $('mvDate').value = e.date; $('mvTime').value = e.time || s.time;
-  $('mvReset').hidden = DramaLib.hasEpisodeDates(s) || !(s.overrides && s.overrides[n]);
+  $('mvReset').hidden = e.special || DramaLib.hasEpisodeDates(s) || !(s.overrides && s.overrides[n]);
   $('mv').showModal();
 }
 $('mvCancel').onclick = () => $('mv').close();
@@ -1217,7 +1231,10 @@ $('mvf').addEventListener('submit', (ev) => {
   const s = shows.find(x => x.id === mvTarget.id);
   if (!s) return;
   const stamp = $('mvDate').value + ' ' + $('mvTime').value;
-  if (DramaLib.hasEpisodeDates(s)) {
+  if (DramaLib.isSpecialEpisode(s,mvTarget.n)) {
+    s.specialEpisodes={...s.specialEpisodes,[mvTarget.n]:stamp};
+    if(s.overrides?.[mvTarget.n]) delete s.overrides[mvTarget.n];
+  } else if (DramaLib.hasEpisodeDates(s)) {
     s.episodeDates = { ...s.episodeDates, [mvTarget.n]: stamp };
     if (s.overrides?.[mvTarget.n]) delete s.overrides[mvTarget.n];
     s.startDate = earliestDateFrom(s.episodeDates);
@@ -1235,7 +1252,7 @@ function onEpClick(ev) {
     const el = document.querySelector('.daypanel') || $('upcoming'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1500); return;
   }
-  if (b.dataset.trg) { const [id, ns] = b.dataset.trg.split('|'), sh = shows.find(x => x.id === id), t = trOf(sh), list = ns.split(',').map(Number), all = list.every(k => t.has(k)); list.forEach(k => all ? t.delete(k) : t.add(k)); sh.translated = [...t].sort((a, b) => a - b); markDirty(); renderAll(); undoActive = true; toast(all ? 'Отметка снята' : `«${mainName(sh)}», ${list.length > 1 ? 'серии' : 'серия'} ${list.join(', ')} — переведено`, 'ok', 5000, 'Отменить', () => { list.forEach(k => all ? t.add(k) : t.delete(k)); sh.translated = [...t].sort((a, b) => a - b); markDirty(); renderAll(); }); }
+  if (b.dataset.trg) { const [id, ns] = b.dataset.trg.split('|'), sh = shows.find(x => x.id === id), t = trOf(sh), list = ns.split(',').map(Number), all = list.every(k => t.has(k)); if(list.length===1 && DramaLib.isSpecialEpisode(sh,list[0])){all?setTr(id,list[0],false):markTranslated(id,list[0]);return;} list.forEach(k => all ? t.delete(k) : t.add(k)); sh.translated = [...t].sort((a, b) => a - b); markDirty(); renderAll(); undoActive = true; toast(all ? 'Отметка снята' : `«${mainName(sh)}», ${list.length > 1 ? 'серии' : 'серия'} ${list.join(', ')} — переведено`, 'ok', 5000, 'Отменить', () => { list.forEach(k => all ? t.add(k) : t.delete(k)); sh.translated = [...t].sort((a, b) => a - b); markDirty(); renderAll(); }); }
   if (b.dataset.skip) { const [id, n] = b.dataset.skip.split('|'); skipEpisode(id, n); }
   if (b.dataset.move) { const [id, n] = b.dataset.move.split('|'); openMove(id, n); }
 }
@@ -1245,7 +1262,11 @@ $('hero').addEventListener('click', onEpClick);
 $('list').addEventListener('click', (ev) => {
   const t = ev.target, q = (sel) => t.closest(sel);
   const us = q('[data-us]'), uo = q('[data-uo]'), eb = q('[data-e]'), db = q('[data-d]'), wb = q('[data-win]'), tg = q('[data-tog]');
-  if (us) { const [id, date] = us.dataset.us.split('|'); const s = shows.find(x => x.id === id); s.skipDates = (s.skipDates || []).filter(x => x !== date); markDirty(); renderAll(); }
+  const sptr=q('[data-sptr]'), spskip=q('[data-spskip]'), spmove=q('.specialRow [data-move]');
+  if(sptr){ const [id,n]=sptr.dataset.sptr.split('|'), sh=shows.find(x=>x.id===id); trOf(sh).has(+n)?setTr(id,n,false):markTranslated(id,n); }
+  else if(spskip){const [id,n]=spskip.dataset.spskip.split('|'),sh=shows.find(x=>x.id===id),k=skOf(sh); k.has(+n)?k.delete(+n):k.add(+n);sh.noTr=[...k].sort((a,b)=>a-b);markDirty();renderAll();}
+  else if(spmove){const [id,n]=spmove.dataset.move.split('|');openMove(id,n);}
+  else if (us) { const [id, date] = us.dataset.us.split('|'); const s = shows.find(x => x.id === id); s.skipDates = (s.skipDates || []).filter(x => x !== date); markDirty(); renderAll(); }
   else if (uo) { const [id, n] = uo.dataset.uo.split('|'); const s = shows.find(x => x.id === id); delete s.overrides[n]; markDirty(); renderAll(); }
   else if (ev.target.closest('[data-tr]')) { const el = ev.target.closest('[data-tr]'), [id, n] = el.dataset.tr.split('|'); setTr(id, n, !trOf(shows.find(x => x.id === id)).has(+n)); }
   else if (eb) startEdit(eb.dataset.e);
@@ -1262,6 +1283,7 @@ function startEdit(id) {
   $('country').value = s.country || ''; $('mkvUrl').value = s.mkvUrl || ''; $('matvUrl').value = s.matvUrl || ''; $('title').value = s.title; $('ruTitle').value = s.ruTitle || ''; $('ruMain').checked = !!s.ruMain; $('site').value = s.siteName || ''; $('kissName').value = s.kissName || '';
   $('start').value = s.startDate; $('time').value = s.time; $('total').value = s.totalEpisodes;
   $('time').required=Boolean(s.time);$('start').required=Boolean(s.startDate);$('total').required=Boolean(s.totalEpisodes);
+  if(DramaLib.specialKeys(s).length) $('total').max=Math.min(200,DramaLib.specialKeys(s)[0]-1);
   resetReleases(s);
   setCoverPrev(coverSrc(s));
   $('formTitle').textContent = 'Изменить сериал'; $('saveBtn').textContent = 'Сохранить изменения';

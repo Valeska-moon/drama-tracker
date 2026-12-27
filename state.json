@@ -279,7 +279,8 @@
     "smxswrjxk": "https://ww20.myasiantv.es/tv/ones-way-home-2026/",
     "i-will-always-save-you": "https://ww20.myasiantv.es/tv/i-will-always-save-you/",
     "kiss-me-remember": "https://ww20.myasiantv.es/tv/kiss-me-remember/",
-    "love-warriors": "https://ww20.myasiantv.es/tv/love-warriors-2026/"
+    "love-warriors": "https://ww20.myasiantv.es/tv/love-warriors-2026/",
+    "smxojx17u": "https://ww20.myasiantv.es/tv/new-born-2026/"
   },
   "down": false,
   "kiss": {
@@ -555,7 +556,8 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "url": "https://ww20.myasiantv.es/tv/the-grim-lover/"
     },
@@ -624,7 +626,13 @@
       "url": "https://ww20.myasiantv.es/tv/hook-your-heart-2026/"
     },
     "smxojx17u": {
-      "seen": []
+      "seen": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "https://ww20.myasiantv.es/tv/new-born-2026/"
     },
     "smxovo4zi": {
       "seen": [
@@ -655,7 +663,8 @@
     },
     "i-will-always-save-you": {
       "seen": [
-        1
+        1,
+        2
       ],
       "url": "https://ww20.myasiantv.es/tv/i-will-always-save-you/"
     },

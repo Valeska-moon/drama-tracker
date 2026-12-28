@@ -869,24 +869,27 @@
       "ruWorkingTitle": true,
       "siteName": "",
       "startDate": "2026-12-30",
-      "time": "",
+      "time": "12:00",
       "totalEpisodes": null,
       "weekdays": [],
-      "premiereBatch": 1,
+      "premiereBatch": 3,
       "perDay": 1,
       "skipDates": [],
       "overrides": {},
       "episodeDates": {
-        "1": "2026-12-30"
+        "1": "2026-12-30",
+        "2": "2026-12-30",
+        "3": "2026-12-30"
       },
       "translated": [],
       "tlog": {},
-      "officialUrl": "https://x.com/Gagaoolala_Thai/status/2135978285892870493",
-      "releaseNote": "GagaOOLala объявила премьеру на 30 декабря. Время, число серий и дальнейший график пока не подтверждены.",
+      "officialUrl": "https://www.gagaoolala.com/en/videos/10482/everlasting-light-2026",
+      "releaseNote": "Премьера 30 декабря в 12:00 по Минску (17:00 GMT+8) — серии 1–3. Общее число серий и дальнейший график пока официально не подтверждены.",
       "cover": "covers/everlasting-light.jpg",
       "alternateTitles": [
         "Dark River, Ever Bright"
-      ]
+      ],
+      "coverV": 1798453552829
     },
     {
       "id": "i-will-always-save-you",

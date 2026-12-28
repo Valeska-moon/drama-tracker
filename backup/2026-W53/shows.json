@@ -1,0 +1,996 @@
+{
+  "shows": [
+    {
+      "id": "smwqoeznv",
+      "country": "TH",
+      "mkvUrl": "https://mkvdrama.net/teach-me-touch-me-26kcfzlw",
+      "matvUrl": "",
+      "title": "Teach Me, Touch Me",
+      "ruTitle": "Научи меня, прикоснись ко мне",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-10-14",
+      "time": "16:00",
+      "totalEpisodes": 10,
+      "weekdays": [
+        3
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqoeznv.jpg",
+      "coverV": 1795281775627,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tlog": {
+        "8": "2026-12-02",
+        "9": "2026-12-09",
+        "10": "2026-12-16"
+      },
+      "ruAliases": [
+        "Научи меня, коснись меня: Почувствовать Кантхи"
+      ]
+    },
+    {
+      "id": "smwqoisuc",
+      "country": "",
+      "mkvUrl": "https://www.youtube.com/@vivian_entertainment",
+      "matvUrl": "",
+      "title": "Love Game with My Enemy",
+      "ruTitle": "Игра в любовь с моим врагом",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-11-17",
+      "time": "20:00",
+      "totalEpisodes": 14,
+      "weekdays": [
+        1
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqoisuc.jpg",
+      "coverV": 1795281953413,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tlog": {
+        "4": "2026-12-10",
+        "6": "2026-12-22"
+      },
+      "kissName": "",
+      "ruAliases": [
+        "Любовная игра с врагом",
+        "Игра в любовь с врагом",
+        "Любовная игра с моим врагом"
+      ]
+    },
+    {
+      "id": "smwqonc4m",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/gunshot-7fich7vq",
+      "matvUrl": "",
+      "title": "Gunshot",
+      "ruTitle": "Выстрел",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "Gunshot",
+      "startDate": "2026-11-23",
+      "time": "16:30",
+      "totalEpisodes": 10,
+      "weekdays": [
+        1
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqonc4m.jpg",
+      "coverV": 1795282165030,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tlog": {
+        "2": "2026-11-30",
+        "3": "2026-12-07",
+        "4": "2026-12-15",
+        "5": "2026-12-22"
+      },
+      "ruAliases": [
+        "Ганшот",
+        "Выстрел: Влюблён в убийцу",
+        "Выстрел из пистолета",
+        "Выстрел: Я влюбился в убийцу"
+      ],
+      "alternateTitles": [
+        "Gun Shot"
+      ]
+    },
+    {
+      "id": "smwqopgtl",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/the-last-lock-of-love-1zkhaqh1",
+      "matvUrl": "",
+      "title": "The Last Lock of Love",
+      "ruTitle": "Последний замок любви",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-11-03",
+      "time": "18:30",
+      "totalEpisodes": 8,
+      "weekdays": [
+        2
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqopgtl.jpg",
+      "coverV": 1795282264425,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tlog": {
+        "5": "2026-12-02",
+        "6": "2026-12-09",
+        "7": "2026-12-16",
+        "8": "2026-12-25"
+      }
+    },
+    {
+      "id": "smwqorxej",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/my-secret-boyfriends-f5yxip4j",
+      "matvUrl": "",
+      "title": "My Secret Boyfriends",
+      "ruTitle": "Мои тайные парни",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-11-11",
+      "time": "16:00",
+      "totalEpisodes": 12,
+      "weekdays": [
+        3
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqorxej.jpg",
+      "coverV": 1795282379227,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tlog": {
+        "4": "2026-12-02",
+        "5": "2026-12-10",
+        "6": "2026-12-16",
+        "7": "2026-12-24"
+      },
+      "ruAliases": [
+        "Мои тайные отношения",
+        "Тайный возлюбленный, сэр"
+      ]
+    },
+    {
+      "id": "smwqp3byh",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/it5nrgfi2a",
+      "matvUrl": "",
+      "title": "It’s Just Business",
+      "ruTitle": "Потому что это бизнес",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "It's Strictly Business",
+      "startDate": "2026-11-04",
+      "time": "18:30",
+      "totalEpisodes": 8,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqp3byh.jpg",
+      "coverV": 1795282911305,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tlog": {
+        "5": "2026-12-03",
+        "6": "2026-12-10",
+        "7": "2026-12-17",
+        "8": "2026-12-24"
+      },
+      "ruAliases": [
+        "Это просто бизнес"
+      ]
+    },
+    {
+      "id": "smwqp6vy0",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/the-grim-lover-avezm3v3",
+      "matvUrl": "",
+      "title": "The Grim Lover",
+      "ruTitle": "Мрачный возлюбленный",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-11-28",
+      "time": "18:15",
+      "totalEpisodes": 13,
+      "weekdays": [
+        6
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [
+        "2027-01-02"
+      ],
+      "overrides": {},
+      "cover": "covers/smwqp6vy0.jpg",
+      "coverV": 1795283077176,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tlog": {
+        "1": "2026-11-29",
+        "2": "2026-12-06",
+        "3": "2026-12-13",
+        "4": "2026-12-21",
+        "5": "2026-12-27"
+      },
+      "ruAliases": [
+        "Мрачный возлюбленный: Любовь сильнее смерти",
+        "Мрачный возлюбленный: Любовь, неподвластная смерти",
+        "Любимый жнец: Люби, забудь, умри"
+      ]
+    },
+    {
+      "id": "smwqp9ciq",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/the-scent-of-karma-vwya3g8p",
+      "matvUrl": "",
+      "title": "The Scent of Karma",
+      "ruTitle": "Аромат кармы",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-11-22",
+      "time": "19:00",
+      "totalEpisodes": 12,
+      "weekdays": [
+        0
+      ],
+      "premiereBatch": 3,
+      "perDay": 2,
+      "scheduleChanges": [
+        {
+          "fromEpisode": 10,
+          "weekdays": [
+            0
+          ],
+          "perDay": 3
+        }
+      ],
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwqp9ciq.jpg",
+      "coverV": 1795283191970,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "tlog": {
+        "4": "2026-11-29",
+        "5": "2026-11-29",
+        "6": "2026-12-06",
+        "7": "2026-12-06",
+        "8": "2026-12-14",
+        "9": "2026-12-14",
+        "10": "2026-12-21",
+        "11": "2026-12-21",
+        "12": "2026-12-21"
+      },
+      "ruAliases": [
+        "Запах кармы"
+      ]
+    },
+    {
+      "id": "smwwf2ibc",
+      "country": "TW",
+      "mkvUrl": "https://mkvdrama.net/double-shuffle-uugjo77h",
+      "matvUrl": "",
+      "title": "Double Shuffle",
+      "ruTitle": "Двойное перемешивание",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "Shinji: Double Shuffle",
+      "startDate": "2026-11-25",
+      "time": "15:00",
+      "totalEpisodes": 12,
+      "weekdays": [
+        3
+      ],
+      "premiereBatch": 2,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwwf2ibc.jpg",
+      "coverV": 1795628873784,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tlog": {
+        "3": "2026-12-02",
+        "4": "2026-12-09",
+        "5": "2026-12-16",
+        "6": "2026-12-23"
+      },
+      "alternateTitles": [
+        "Shinji: Double Shuffle"
+      ]
+    },
+    {
+      "id": "smwxclp5r",
+      "country": "TH",
+      "mkvUrl": "https://mkvdrama.net/fool-in-love-nfss8rro",
+      "matvUrl": "",
+      "title": "Fool in Love",
+      "ruTitle": "Влюблённый глупец",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "Fool in Love (Uncut ver.)",
+      "startDate": "2026-10-08",
+      "time": "16:00",
+      "totalEpisodes": 20,
+      "weekdays": [
+        4,
+        0
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smwxclp5r.jpg",
+      "coverV": 1795685196447,
+      "translated": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "tlog": {
+        "16": "2026-11-29",
+        "17": "2026-12-06",
+        "18": "2026-12-07",
+        "19": "2026-12-10",
+        "20": "2026-12-13"
+      },
+      "noTr": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ruAliases": [
+        "Влюблённый дурак: По-глупому влюблённый идиот"
+      ]
+    },
+    {
+      "id": "smwz52wsi",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/lust-fu5mwldn",
+      "matvUrl": "",
+      "title": "Lust",
+      "ruTitle": "Похоть",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-12-17",
+      "time": "16:00",
+      "totalEpisodes": 12,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1,
+        2
+      ],
+      "cover": "covers/smwz52wsi.jpg",
+      "coverV": 1795793494915,
+      "tlog": {
+        "1": "2026-12-18",
+        "2": "2026-12-24"
+      },
+      "kissName": "",
+      "ruAliases": [
+        "Страстное желание",
+        "Одержимость",
+        "Вожделение",
+        "Одержимые страстью"
+      ]
+    },
+    {
+      "id": "smxd66vbr",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/hyhgn7ywb",
+      "matvUrl": "",
+      "title": "Hate Me Love Me",
+      "ruTitle": "Ненавидь меня, люби меня",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-10",
+      "time": "15:00",
+      "totalEpisodes": 16,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smxd66vbr.jpg",
+      "coverV": 1796641885719,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tlog": {
+        "1": "2026-12-11",
+        "2": "2026-12-11",
+        "3": "2026-12-11",
+        "4": "2026-12-18",
+        "5": "2026-12-25",
+        "6": "2026-12-25",
+        "7": "2026-12-26"
+      },
+      "episodeDates": {
+        "1": "2026-12-10",
+        "2": "2026-12-10",
+        "3": "2026-12-10",
+        "4": "2026-12-17",
+        "5": "2026-12-18",
+        "6": "2026-12-24",
+        "7": "2026-12-25",
+        "8": "2026-12-31",
+        "9": "2027-01-01",
+        "10": "2027-01-07",
+        "11": "2027-01-07",
+        "12": "2027-01-14",
+        "13": "2027-01-14",
+        "14": "2027-01-21",
+        "15": "2027-01-21",
+        "16": "2027-01-21"
+      },
+      "ruAliases": [
+        "Фонарь над обнажённым клинком",
+        "Пронзающий свет"
+      ]
+    },
+    {
+      "id": "smxdhe0ws",
+      "country": "TH",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Project Alpha New Clan",
+      "ruTitle": "Проект Альфа: Новый клан",
+      "ruMain": false,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-10-18",
+      "time": "16:00",
+      "totalEpisodes": 11,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smxdhe0ws.jpg",
+      "coverV": 1796660723268,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tlog": {
+        "4": "2026-12-09",
+        "5": "2026-12-09",
+        "6": "2026-12-09",
+        "7": "2026-12-09",
+        "8": "2026-12-10",
+        "9": "2026-12-14",
+        "10": "2026-12-22"
+      }
+    },
+    {
+      "id": "smxfv8k18",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/hook-your-heart-fhyon8m2",
+      "matvUrl": "",
+      "title": "Hook Your Heart",
+      "ruTitle": "Битва за сердце",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-08",
+      "time": "16:00",
+      "totalEpisodes": 8,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1,
+        2,
+        3
+      ],
+      "cover": "covers/smxfv8k18.jpg",
+      "coverV": 1796804887149,
+      "tlog": {
+        "1": "2026-12-09",
+        "2": "2026-12-15",
+        "3": "2026-12-22"
+      },
+      "ruAliases": [
+        "Хук в твоё сердце"
+      ]
+    },
+    {
+      "id": "smxhnoh24",
+      "country": "KR",
+      "mkvUrl": "",
+      "matvUrl": "",
+      "title": "Twisted Tie (Uncensored)",
+      "ruTitle": "Перекрученный галстук (без цензуры)",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-10",
+      "time": "20:00",
+      "totalEpisodes": 5,
+      "weekdays": [],
+      "premiereBatch": 5,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/smxhnoh24.jpg",
+      "coverV": 1796913125212,
+      "translated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "tlog": {
+        "1": "2026-12-11",
+        "2": "2026-12-11",
+        "3": "2026-12-11",
+        "4": "2026-12-11",
+        "5": "2026-12-11"
+      },
+      "ruAliases": [
+        "Запутанная связь",
+        "Запутанный узел"
+      ]
+    },
+    {
+      "id": "smxojx17u",
+      "country": "",
+      "mkvUrl": "https://mkvdrama.net/v4o43y9b",
+      "matvUrl": "",
+      "title": "New Born",
+      "ruTitle": "Новорождённый",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-26",
+      "time": "14:00",
+      "totalEpisodes": 21,
+      "weekdays": [],
+      "premiereBatch": 4,
+      "perDay": 2,
+      "scheduleChanges": [
+        {
+          "fromEpisode": 7,
+          "weekdays": [
+            5
+          ],
+          "perDay": 2
+        }
+      ],
+      "skipDates": [],
+      "overrides": {
+        "1": "2026-12-26 14:00",
+        "2": "2026-12-26 14:00",
+        "3": "2026-12-26 14:00",
+        "4": "2026-12-26 14:00",
+        "21": "2027-02-19 14:00"
+      },
+      "cover": "covers/smxojx17u.jpg",
+      "coverV": 1797330069354,
+      "translated": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ruAliases": [
+        "Перерождение",
+        "Моральное разложение"
+      ],
+      "tlog": {
+        "1": "2026-12-27",
+        "2": "2026-12-27",
+        "3": "2026-12-27",
+        "4": "2026-12-27"
+      }
+    },
+    {
+      "id": "smxovo4zi",
+      "country": "CN",
+      "mkvUrl": "https://mkvdrama.net/ctxmalhv",
+      "matvUrl": "",
+      "title": "Decade of Devotion",
+      "ruTitle": "Десять лет моей любви к тебе",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-24",
+      "time": "15:00",
+      "totalEpisodes": 12,
+      "weekdays": [],
+      "premiereBatch": 2,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1,
+        2
+      ],
+      "cover": "covers/smxovo4zi.jpg",
+      "coverV": 1797349809726,
+      "tlog": {
+        "1": "2026-12-24",
+        "2": "2026-12-24"
+      },
+      "ruAliases": [
+        "Десять лет, когда я любил тебя сильнее всего",
+        "Десятилетие преданности"
+      ]
+    },
+    {
+      "id": "smxswrjxk",
+      "country": "CN",
+      "mkvUrl": "https://mkvdrama.net/one-s-way-home-tcu6knha",
+      "matvUrl": "",
+      "title": "One's Way Home",
+      "ruTitle": "Путь домой",
+      "ruMain": true,
+      "siteName": "",
+      "kissName": "",
+      "startDate": "2026-12-24",
+      "time": "13:18",
+      "totalEpisodes": 12,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "translated": [
+        1,
+        2
+      ],
+      "cover": "covers/smxswrjxk.jpg",
+      "coverV": 1797593513384,
+      "episodeDates": {
+        "1": "2026-12-24",
+        "2": "2026-12-24",
+        "3": "2026-12-31",
+        "4": "2026-12-31",
+        "5": "2027-01-07",
+        "6": "2027-01-07",
+        "7": "2027-01-14",
+        "8": "2027-01-14",
+        "9": "2027-01-21",
+        "10": "2027-01-21",
+        "11": "2027-01-28",
+        "12": "2027-02-04"
+      },
+      "tlog": {
+        "1": "2026-12-24",
+        "2": "2026-12-24"
+      },
+      "ruAliases": [
+        "Летящие чайки никогда не приземляются"
+      ]
+    },
+    {
+      "id": "love-warriors",
+      "country": "CN",
+      "title": "Love Warriors",
+      "ruTitle": "Воины любви",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-12-25",
+      "time": "14:00",
+      "totalEpisodes": 12,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {
+        "1": "2026-12-25 15:00",
+        "2": "2026-12-25 15:15",
+        "3": "2027-01-01 14:00",
+        "4": "2027-01-01 14:00",
+        "5": "2027-01-08 14:00",
+        "6": "2027-01-08 14:00",
+        "7": "2027-01-15 14:00",
+        "8": "2027-01-15 14:00",
+        "9": "2027-01-22 14:00",
+        "10": "2027-01-22 14:00",
+        "11": "2027-01-29 14:00",
+        "12": "2027-01-29 14:00"
+      },
+      "translated": [
+        1,
+        2
+      ],
+      "tlog": {
+        "1": "2026-12-26",
+        "2": "2026-12-26"
+      },
+      "officialUrl": "https://www.youtube.com/watch?v=-3crBhlTCgU",
+      "releaseNote": "12 основных серий. Отдельно: спецвыпуск 5 февраля. По официальному календарю: по две серии в пятницу в 14:00 по Минску. Фактическая премьера на Midnight BL Club 25 декабря: 1-я — 15:00, 2-я — 15:15. Время последующих серий указано по анонсу.",
+      "cover": "covers/love-warriors.png",
+      "specialEpisodes": {
+        "13": "2027-02-05 14:00"
+      }
+    },
+    {
+      "id": "park-han-hoos-manager",
+      "country": "KR",
+      "title": "Park Han-hoo's Manager",
+      "ruTitle": "Менеджер Пак Хан Ху",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-12-29",
+      "time": "18:00",
+      "totalEpisodes": 10,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {
+        "1": "2026-12-29",
+        "2": "2026-12-29"
+      },
+      "cover": "covers/park-han-hoos-manager.jpg",
+      "translated": [],
+      "tlog": {},
+      "officialUrl": "https://www.gagaoolala.com/en/videos/10543/park-han-hoos-manager-2026",
+      "releaseNote": "На GagaOOLala премьера 29 декабря, 18:00 по Минску; в Корее в этот момент уже 30 декабря. Даты следующих серий уточняются."
+    },
+    {
+      "id": "everlasting-light",
+      "country": "CN",
+      "title": "Everlasting Light",
+      "ruTitle": "Вечный свет",
+      "ruMain": false,
+      "ruWorkingTitle": true,
+      "siteName": "",
+      "startDate": "2026-12-30",
+      "time": "",
+      "totalEpisodes": null,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {
+        "1": "2026-12-30"
+      },
+      "translated": [],
+      "tlog": {},
+      "officialUrl": "https://x.com/Gagaoolala_Thai/status/2135978285892870493",
+      "releaseNote": "GagaOOLala объявила премьеру на 30 декабря. Время, число серий и дальнейший график пока не подтверждены.",
+      "cover": "covers/everlasting-light.jpg",
+      "alternateTitles": [
+        "Dark River, Ever Bright"
+      ]
+    },
+    {
+      "id": "i-will-always-save-you",
+      "country": "TH",
+      "title": "I Will Always Save You",
+      "ruTitle": "Я всегда буду спасать тебя",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-12-19",
+      "time": "17:30",
+      "totalEpisodes": 10,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {
+        "1": "2026-12-19",
+        "2": "2026-12-26",
+        "3": "2027-01-02",
+        "4": "2027-01-09",
+        "5": "2027-01-16",
+        "6": "2027-01-23",
+        "7": "2027-01-30",
+        "8": "2027-02-02",
+        "9": "2027-02-13",
+        "10": "2027-02-20"
+      },
+      "cover": "covers/i-will-always-save-you.jpg",
+      "translated": [
+        1,
+        2
+      ],
+      "tlog": {
+        "1": "2026-12-25",
+        "2": "2026-12-27"
+      },
+      "officialUrl": "https://www.oned.net/video/6406830643112",
+      "releaseNote": "Здесь расписание oneD: 17:30 по Минску. Эфир GMM25 — по субботам в 16:30. Для 8-й серии oneD указывает вторник, 2 февраля.",
+      "mkvUrl": "https://mkvdrama.net/i-will-always-save-you-ve5vasp9",
+      "matvUrl": "",
+      "kissName": "",
+      "ruAliases": [
+        "Я всегда буду тебя защищать",
+        "Я всегда тебя спасу: Оставайся под защитой Понгпына"
+      ]
+    },
+    {
+      "id": "kiss-me-remember",
+      "country": "TH",
+      "title": "Kiss Me, Remember?",
+      "ruTitle": "В плену поцелуя",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "2026-12-20",
+      "time": "17:30",
+      "totalEpisodes": 10,
+      "weekdays": [
+        0
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "cover": "covers/kiss-me-remember.png",
+      "translated": [
+        1
+      ],
+      "tlog": {
+        "1": "2026-12-25"
+      },
+      "officialUrl": "https://www.gmm-tv.com/news/4562/",
+      "releaseNote": "По воскресеньям: GMM25 в 16:30, iQIYI в 17:30 по Минску. В календаре указано время онлайн-релиза iQIYI.",
+      "ruAliases": [
+        "Поцелуй меня, помнишь?",
+        "Ты поцеловал меня, помнишь?",
+        "Целуя меня, помнишь?",
+        "Поцелуй как ключ к воспоминаниям"
+      ],
+      "mkvUrl": "https://mkvdrama.net/kiss-me-remember-24429m5w",
+      "matvUrl": "",
+      "kissName": ""
+    },
+    {
+      "id": "tsunami-lover",
+      "country": "CN",
+      "title": "Tsunami Lover",
+      "ruTitle": "Южное цунами",
+      "ruMain": true,
+      "siteName": "",
+      "startDate": "",
+      "time": "",
+      "totalEpisodes": null,
+      "weekdays": [],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {},
+      "translated": [],
+      "tlog": {},
+      "officialUrl": "https://x.com/TsunamiLover520/status/2133809485386842400",
+      "releaseNote": "Проект анонсирован. Дата премьеры и число серий уточняются.",
+      "cover": "covers/tsunami-lover.jpg"
+    }
+  ]
+}

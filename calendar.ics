@@ -1913,7 +1913,7 @@ UID:smxdhe0ws-ep1@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261018T130000Z
 DTEND:20261018T140000Z
-SUMMARY:Project Alpha New Clan — серия 1/11
+SUMMARY:Project Alpha New Clan — серия 1/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 1
@@ -1925,7 +1925,7 @@ UID:smxdhe0ws-ep2@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261025T130000Z
 DTEND:20261025T140000Z
-SUMMARY:Project Alpha New Clan — серия 2/11
+SUMMARY:Project Alpha New Clan — серия 2/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 2
@@ -1937,7 +1937,7 @@ UID:smxdhe0ws-ep3@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261101T130000Z
 DTEND:20261101T140000Z
-SUMMARY:Project Alpha New Clan — серия 3/11
+SUMMARY:Project Alpha New Clan — серия 3/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 3
@@ -1949,7 +1949,7 @@ UID:smxdhe0ws-ep4@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261108T130000Z
 DTEND:20261108T140000Z
-SUMMARY:Project Alpha New Clan — серия 4/11
+SUMMARY:Project Alpha New Clan — серия 4/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 4
@@ -1961,7 +1961,7 @@ UID:smxdhe0ws-ep5@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261115T130000Z
 DTEND:20261115T140000Z
-SUMMARY:Project Alpha New Clan — серия 5/11
+SUMMARY:Project Alpha New Clan — серия 5/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 5
@@ -1973,7 +1973,7 @@ UID:smxdhe0ws-ep6@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261122T130000Z
 DTEND:20261122T140000Z
-SUMMARY:Project Alpha New Clan — серия 6/11
+SUMMARY:Project Alpha New Clan — серия 6/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 6
@@ -1985,7 +1985,7 @@ UID:smxdhe0ws-ep7@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261129T130000Z
 DTEND:20261129T140000Z
-SUMMARY:Project Alpha New Clan — серия 7/11
+SUMMARY:Project Alpha New Clan — серия 7/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 7
@@ -1997,7 +1997,7 @@ UID:smxdhe0ws-ep8@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261206T130000Z
 DTEND:20261206T140000Z
-SUMMARY:Project Alpha New Clan — серия 8/11
+SUMMARY:Project Alpha New Clan — серия 8/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 8
@@ -2009,7 +2009,7 @@ UID:smxdhe0ws-ep9@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261213T130000Z
 DTEND:20261213T140000Z
-SUMMARY:Project Alpha New Clan — серия 9/11
+SUMMARY:Project Alpha New Clan — серия 9/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 9
@@ -2021,7 +2021,7 @@ UID:smxdhe0ws-ep10@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261220T130000Z
 DTEND:20261220T140000Z
-SUMMARY:Project Alpha New Clan — серия 10/11
+SUMMARY:Project Alpha New Clan — серия 10/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 10
@@ -2033,10 +2033,22 @@ UID:smxdhe0ws-ep11@drama-tracker
 DTSTAMP:20261228T090000Z
 DTSTART:20261227T130000Z
 DTEND:20261227T140000Z
-SUMMARY:Project Alpha New Clan — серия 11/11
+SUMMARY:Project Alpha New Clan — серия 11/12
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Через час: Project Alpha New Clan\, серия 11
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:smxdhe0ws-ep12@drama-tracker
+DTSTAMP:20261228T090000Z
+DTSTART:20270110T130000Z
+DTEND:20270110T140000Z
+SUMMARY:Project Alpha New Clan — серия 12/12
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через час: Project Alpha New Clan\, серия 12
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT

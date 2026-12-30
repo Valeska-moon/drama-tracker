@@ -900,7 +900,7 @@
       "country": "CN",
       "title": "Everlasting Light",
       "ruTitle": "Вечный свет",
-      "ruMain": false,
+      "ruMain": true,
       "ruWorkingTitle": true,
       "siteName": "",
       "startDate": "2026-12-30",

@@ -281,7 +281,8 @@
     "kiss-me-remember": "https://ww20.myasiantv.es/tv/kiss-me-remember/",
     "love-warriors": "https://ww20.myasiantv.es/tv/love-warriors-2026/",
     "smxojx17u": "https://ww20.myasiantv.es/tv/new-born-2026/",
-    "park-han-hoos-manager": "https://ww20.myasiantv.es/tv/park-han-hoos-manager/"
+    "park-han-hoos-manager": "https://ww20.myasiantv.es/tv/park-han-hoos-manager/",
+    "everlasting-light": "https://ww20.myasiantv.es/tv/everlasting-light/"
   },
   "down": false,
   "kiss": {
@@ -665,7 +666,10 @@
       "url": "https://ww20.myasiantv.es/tv/park-han-hoos-manager/"
     },
     "everlasting-light": {
-      "seen": []
+      "seen": [
+        1
+      ],
+      "url": "https://ww20.myasiantv.es/tv/everlasting-light/"
     },
     "i-will-always-save-you": {
       "seen": [

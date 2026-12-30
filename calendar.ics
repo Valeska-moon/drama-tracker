@@ -3074,10 +3074,10 @@ UID:everlasting-light-ep1@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20261230T090000Z
 DTEND:20261230T100000Z
-SUMMARY:Everlasting Light — серия 1
+SUMMARY:Вечный свет — серия 1
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 1
+DESCRIPTION:Через час: Вечный свет\, серия 1
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3086,10 +3086,10 @@ UID:everlasting-light-ep2@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20261230T090000Z
 DTEND:20261230T100000Z
-SUMMARY:Everlasting Light — серия 2
+SUMMARY:Вечный свет — серия 2
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 2
+DESCRIPTION:Через час: Вечный свет\, серия 2
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3098,10 +3098,10 @@ UID:everlasting-light-ep3@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20261230T090000Z
 DTEND:20261230T100000Z
-SUMMARY:Everlasting Light — серия 3
+SUMMARY:Вечный свет — серия 3
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 3
+DESCRIPTION:Через час: Вечный свет\, серия 3
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3110,10 +3110,10 @@ UID:everlasting-light-ep4@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270108T090000Z
 DTEND:20270108T100000Z
-SUMMARY:Everlasting Light — серия 4
+SUMMARY:Вечный свет — серия 4
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 4
+DESCRIPTION:Через час: Вечный свет\, серия 4
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3122,10 +3122,10 @@ UID:everlasting-light-ep5@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270108T090000Z
 DTEND:20270108T100000Z
-SUMMARY:Everlasting Light — серия 5
+SUMMARY:Вечный свет — серия 5
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 5
+DESCRIPTION:Через час: Вечный свет\, серия 5
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3134,10 +3134,10 @@ UID:everlasting-light-ep6@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270115T090000Z
 DTEND:20270115T100000Z
-SUMMARY:Everlasting Light — серия 6
+SUMMARY:Вечный свет — серия 6
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 6
+DESCRIPTION:Через час: Вечный свет\, серия 6
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3146,10 +3146,10 @@ UID:everlasting-light-ep7@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270115T090000Z
 DTEND:20270115T100000Z
-SUMMARY:Everlasting Light — серия 7
+SUMMARY:Вечный свет — серия 7
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 7
+DESCRIPTION:Через час: Вечный свет\, серия 7
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3158,10 +3158,10 @@ UID:everlasting-light-ep8@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270122T090000Z
 DTEND:20270122T100000Z
-SUMMARY:Everlasting Light — серия 8
+SUMMARY:Вечный свет — серия 8
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 8
+DESCRIPTION:Через час: Вечный свет\, серия 8
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3170,10 +3170,10 @@ UID:everlasting-light-ep9@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270122T090000Z
 DTEND:20270122T100000Z
-SUMMARY:Everlasting Light — серия 9
+SUMMARY:Вечный свет — серия 9
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 9
+DESCRIPTION:Через час: Вечный свет\, серия 9
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3182,10 +3182,10 @@ UID:everlasting-light-ep10@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270129T090000Z
 DTEND:20270129T100000Z
-SUMMARY:Everlasting Light — серия 10
+SUMMARY:Вечный свет — серия 10
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 10
+DESCRIPTION:Через час: Вечный свет\, серия 10
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -3194,10 +3194,10 @@ UID:everlasting-light-ep11@drama-tracker
 DTSTAMP:20261230T090000Z
 DTSTART:20270129T090000Z
 DTEND:20270129T100000Z
-SUMMARY:Everlasting Light — серия 11
+SUMMARY:Вечный свет — серия 11
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Через час: Everlasting Light\, серия 11
+DESCRIPTION:Через час: Вечный свет\, серия 11
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT

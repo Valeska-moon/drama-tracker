@@ -1107,6 +1107,41 @@
       ],
       "cover": "covers/write-you-again.jpg",
       "coverSource": "https://x.com/GMMTV/status/2137473641923465697"
+    },
+    {
+      "id": "the-voice-teens-thailand",
+      "country": "TH",
+      "title": "The Voice Teens Thailand",
+      "ruTitle": "Голос. Подростки (Таиланд)",
+      "ruMain": false,
+      "siteName": "",
+      "startDate": "2027-01-16",
+      "time": "16:00",
+      "totalEpisodes": null,
+      "weekdays": [
+        6
+      ],
+      "premiereBatch": 1,
+      "perDay": 1,
+      "skipDates": [],
+      "overrides": {},
+      "episodeDates": {
+        "1": "2027-01-16"
+      },
+      "translated": [],
+      "tlog": {},
+      "officialUrl": "https://entertainment.trueid.net/detail/0o8YQeQzb8m6",
+      "releaseNote": "Тайское музыкальное шоу для участников 13–19 лет. Джефф Сатур — один из четырёх наставников вместе с Ink Waruntorn, Bowkylion и The Toys. Личный интерес, возможен перевод для себя. Премьера 16 января 2027, по субботам в 16:00 по Минску (20:00 в Таиланде) на TrueVisions NOW. Первый бесплатный ТВ-показ — 17 января в 14:00 по Минску (18:00 в Таиланде) на True4U, канал 24. Число выпусков пока не объявлено.",
+      "alternateTitles": [
+        "The Voice Teens",
+        "The Voice Teens Presented by True5G"
+      ],
+      "ruAliases": [
+        "Голос: Подростки",
+        "Голос подростков (Таиланд)"
+      ],
+      "cover": "covers/the-voice-teens-thailand.jpg",
+      "coverSource": "https://truevisions.co.th/static/fd9232d2-dec4-41fc-a1dd-82605652163c.jpg"
     }
   ]
 }

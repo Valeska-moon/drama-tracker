@@ -902,7 +902,8 @@
       ],
       "alternateTitles": [
         "Park Hanhoo's Manager",
-        "박한후의 매니저"
+        "박한후의 매니저",
+        "Park Hanhoos Manager"
       ],
       "scheduleUrl": "https://www.oakcompany.co.kr/DRAMA",
       "mkvUrl": "https://mkvdrama.net/nodk2lvy",
@@ -960,7 +961,13 @@
       "scheduleUrl": "https://x.com/ELDrama2026/status/2137775624106172637",
       "mkvUrl": "https://mkvdrama.net/rf736g29",
       "matvUrl": "",
-      "kissName": ""
+      "kissName": "",
+      "ruAliases": [
+        "Негасимый свет"
+      ],
+      "searchOnlyAliases": [
+        "An Du Chang Ming"
+      ]
     },
     {
       "id": "i-will-always-save-you",

@@ -19,6 +19,18 @@
     return { date: m[1], ...(m[2] ? { time: pad(m[2]) + ':' + m[3] } : {}) };
   };
 
+  // Публичные варианты только для строки названий. Оригиналы остаются в поиске.
+  function displayTitles(values, searchOnly = []) {
+    const key = t => t.trim().normalize('NFC').replace(/\s+/g,' ').toLowerCase();
+    const seen = new Set(searchOnly.map(key));
+    return values.filter(t => {
+      if (typeof t !== 'string' || !t.trim() || !/[\p{L}\d]/u.test(t)) return false;
+      if ([...t].some(c => /\p{L}/u.test(c) && !/[\p{Script=Latin}А-Яа-яЁё]/u.test(c))) return false;
+      const k = key(t); if (seen.has(k)) return false;
+      seen.add(k); return true;
+    });
+  }
+
   // Подписи ВК: изменяем только номер в первой строке, не описание.
   const vkTitle = /^([^\r\n]*?)(\d+|\{\{n\}\})(?:[ \t]*\/[ \t]*(\d+))?([ \t]+серия[ \t]*\|[ \t]*Русские субтитры)/i;
   const vkSpecialTitle = /^[^\r\n]+[ \t]+[—–-][ \t]+спецвыпуск[ \t]*\|[ \t]*Русские субтитры/i;
@@ -317,7 +329,7 @@
     return result.filter(s=>!removed.has(s.id));
   }
 
-  const api = { specialKeys, isSpecialEpisode, episodeLabel, specialDone, isVkSpecialCaption, mergeCachedShows, mergeShowSnapshots, generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
+  const api = { displayTitles, specialKeys, isSpecialEpisode, episodeLabel, specialDone, isVkSpecialCaption, mergeCachedShows, mergeShowSnapshots, generateEpisodes, episodeReleaseMs, buildICS, translationStats, fmtDate, parseDate, hasEpisodeDates, readEpisodeStamp, isVkCaption, formatVkCaption, showForVkCaption };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DramaLib = api;
 })(typeof self !== 'undefined' ? self : this);

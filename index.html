@@ -661,7 +661,7 @@
   </form>
 </dialog>
 
-<script src="lib.js?v=specials-20261225"></script>
+<script src="lib.js?v=titles-20261231"></script>
 <script>
 const { generateEpisodes, fmtDate } = DramaLib;
 const $ = (id) => document.getElementById(id);
@@ -713,7 +713,7 @@ const capOf = (s,n) => caps.find(c => DramaLib.showForVkCaption(c, shows)?.id ==
 const episodeLabel = DramaLib.episodeLabel;
 const epBadge = (s,n) => DramaLib.isSpecialEpisode(s,n) ? 'СП' : n;
 const castOf = (s) => { const ks = [s.ruTitle, s.title].map(nrm).filter(k => k.length >= 4); return casts.find(c => { const t = nrm(c.title); return ks.some(k => t === k || t.includes(k) || k.includes(t)); }); };
-const capLink = (s, full, n) => { const c = capOf(s,n); return c ? `<a class="sl cap" href="notes.html?note=${esc(c.id)}" title="Подпись к видео">${full ? 'Подпись к видео' : '✎'}</a>` : ''; };
+const capLink = (s, full, n) => { const c = capOf(s,n); return c ? `<a class="sl cap" href="notes.html?note=${esc(c.id)}${Number.isSafeInteger(+n) && +n > 0 ? '&amp;ep=' + Number(n) : ''}" title="Подпись к видео">${full ? 'Подпись к видео' : '✎'}</a>` : ''; };
 const linkBtns = (s, cls = 'sl') => [[matvUrl(s), 'Субтитры'], [mkvUrl(s), 'Скачать видео']].filter(l => l[0]).map(l => `<a class="${cls}" href="${esc(l[0])}" target="_blank" rel="noopener noreferrer">${l[1]}<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`).join('');
 const cname = (s) => (COUNTRIES[countryOf(s)] || [''])[0];
 const mainName = (s) => (s.ruMain && s.ruTitle ? s.ruTitle : s.title);
@@ -979,7 +979,7 @@ function renderList() {
       ...(s.skipDates || []).map(d => `<span class="chip">пропуск ${short(d)}<button data-us="${s.id}|${d}" aria-label="Убрать пропуск">✕</button></span>`),
       ...Object.entries(s.overrides || {}).map(([n, v]) => `<span class="chip">${esc(episodeLabel(s,n))} → ${esc(v)}<button data-uo="${s.id}|${n}" aria-label="Убрать перенос">✕</button></span>`),
     ];
-    const aliases=[...(s.ruAliases || []), ...(s.alternateTitles || [])];
+    const aliases=DramaLib.displayTitles([...(s.ruAliases || []), ...(s.alternateTitles || [])], s.searchOnlyAliases);
     let body = '';
     if (isOpen) {
       const nxI = eps.findIndex(e => epMs(s, e) > now), ref = nxI < 0 ? Math.max(eps.length - 1, 0) : nxI;
@@ -1001,7 +1001,7 @@ function renderList() {
       <div class="srh" data-tog="${s.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
         <div class="srp" style="${coverSrc(s) ? bgi(coverSrc(s)) : ''}">${flagSvg(countryOf(s), 22, 'lf')}${tot ? `<b>${tot}</b>` : ''}</div>
         <div class="srm"><div class="srn">${esc(mainName(s))}<small${subName(s) ? '' : ' class="ph" aria-hidden="true"'}>${subName(s) ? esc(subName(s)) : '&nbsp;'}</small></div>
-          <div class="srcols">${cname(s) ? `<span class="cn">${flagSvg(countryOf(s), 15)}${cname(s)}</span>` : ''}${dayTxt ? `<span>${dayTxt}</span>` : ''}<span>${esc(s.time)}</span></div>
+          <div class="srcols">${cname(s) ? `<span class="cn">${flagSvg(countryOf(s), 15)}${cname(s)}</span>` : ''}${dayTxt ? `<span>${dayTxt}</span>` : ''}<span>${esc(ne?.time || s.time)}</span></div>
           ${tot ? `<div class="bar"><i class="a" style="width:${Math.round(aired / tot * 100)}%"></i><i style="width:${Math.round(trN / tot * 100)}%"></i></div>` : ''}
           <div class="prog"><span>${done ? 'Все серии вышли' : tot ? `Вышло ${aired} из ${tot}` : !eps.length ? 'Дата и число серий уточняются' : `Вышло ${aired} · всего пока неизвестно`}</span><i class="psep"></i><span>переведено ${trN}</span></div>${specials.length?'<div class="spcompact">+ '+specials.length+' спецвыпуск'+(specials.length>1?'а':'')+'</div>':''}</div>
         <svg class="srch" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>

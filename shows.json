@@ -482,7 +482,9 @@
       "weekdays": [],
       "premiereBatch": 1,
       "perDay": 1,
-      "skipDates": [],
+      "skipDates": [
+        "2026-12-31"
+      ],
       "overrides": {},
       "translated": [
         1,
